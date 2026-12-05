@@ -1,0 +1,89 @@
+using System.Text;
+using GT1.Editor.Presets.Parsing;
+using Xunit;
+
+namespace GT1.Editor.Tests.Presets;
+
+public sealed class Gt1TslParserTests
+{
+    private readonly Gt1TslParser _parser = new();
+
+    [Fact]
+    public void Parse_RecognizesSinglePatchLiveSetAndPreservesSource()
+    {
+        const string json = """
+        {
+          "device": "GT-1",
+          "version": "1.0.0",
+          "liveSetData": { "name": "Test LiveSet" },
+          "patchList": [
+            {
+              "name": "Clean  ",
+              "patchNo": "U01",
+              "category": "STUDIO",
+              "category2": "CLEAN",
+              "params": {
+                "patchname": "Clean",
+                "chainParams": { "positionList": [1,2,3,4] },
+                "level": 50
+              }
+            }
+          ]
+        }
+        """;
+        var bytes = Encoding.UTF8.GetBytes(json);
+
+        var result = _parser.Parse(bytes);
+
+        Assert.NotNull(result.TslMetadata);
+        Assert.Equal("GT-1", result.TslMetadata.Device);
+        Assert.Equal("Test LiveSet", result.TslMetadata.LiveSetName);
+        var patch = Assert.Single(result.TslMetadata.Patches);
+        Assert.Equal("Clean", patch.Name);
+        Assert.Equal("U01", patch.PatchNumber);
+        Assert.Equal("STUDIO", patch.Category);
+        Assert.Equal(3, patch.ParameterFieldCount);
+        Assert.Equal(4, patch.ChainPositionCount);
+        Assert.False(result.Document.IsComplete);
+        Assert.Empty(result.Document.Blocks);
+        Assert.Equal(bytes, result.Document.SourceBytes.ToArray());
+        Assert.Equal(bytes, result.Document.UnparsedRecords[0].Bytes.ToArray());
+    }
+
+    [Fact]
+    public void Parse_RecognizesAllPatchesInMultiPatchLiveSet()
+    {
+        const string json = """
+        {
+          "device": "GT-1",
+          "patchList": [
+            { "name": "One", "patchNo": "U01", "params": { "patchname": "One" } },
+            { "name": "Two", "patchNo": "U02", "params": { "patchname": "Two" } },
+            { "name": "Three", "patchNo": "U03", "params": { "patchname": "Three" } }
+          ]
+        }
+        """;
+
+        var result = _parser.Parse(Encoding.UTF8.GetBytes(json));
+
+        Assert.NotNull(result.TslMetadata);
+        Assert.Equal(new[] { "One", "Two", "Three" }, result.TslMetadata.Patches.Select(p => p.Name));
+        Assert.Equal(new[] { "U01", "U02", "U03" }, result.TslMetadata.Patches.Select(p => p.PatchNumber));
+    }
+
+    [Theory]
+    [InlineData("{ invalid json")]
+    [InlineData("{ \"device\": \"SY-300\", \"patchList\": [] }")]
+    [InlineData("{ \"device\": \"GT-1\", \"patchList\": [] }")]
+    public void Parse_UnknownOrInvalidContainerFallsBackToOpaquePreservation(string json)
+    {
+        var bytes = Encoding.UTF8.GetBytes(json);
+
+        var result = _parser.Parse(bytes);
+
+        Assert.Null(result.TslMetadata);
+        Assert.False(result.Document.IsComplete);
+        Assert.Equal(bytes, result.Document.SourceBytes.ToArray());
+        Assert.NotEmpty(result.Warnings);
+    }
+}
