@@ -95,8 +95,8 @@ public sealed class EffectCatalogLoader
     }
 
     private static string ToId(string value) =>
-        new(value.Trim().ToUpperInvariant().Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray())
-            .Trim('_');
+        new string(value.Trim().ToUpperInvariant()
+            .Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray()).Trim('_');
 
     private static void EnsureUnique(IEnumerable<string> values, string kind)
     {
