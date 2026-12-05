@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.IO;
 using Microsoft.Win32;
 using GT1.Editor.Presets.Inspection;
 
