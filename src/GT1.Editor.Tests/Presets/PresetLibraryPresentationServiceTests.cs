@@ -59,7 +59,7 @@ public sealed class PresetLibraryPresentationServiceTests
             groupByFolder: false);
 
         Assert.Equal(2, result.TotalCount);
-        Assert.Equal(1, result.Items.Count);
+        Assert.Single(result.Items);
         Assert.Equal("Clean.TSL", Assert.Single(result.Items).FileName);
         Assert.True(result.Items[0].IsSelected);
         Assert.Empty(result.Groups);
