@@ -45,6 +45,9 @@
 - The resolver rejects traversal/directory components and non-PNG names, and reports missing files so the UI can use a generic fallback without failing preset editing.
 - Asset view metadata now validates the current `unverified` value used by the manifest.
 - xUnit tests added for safe resolution, missing assets, traversal rejection and ignoring manifest source paths. Tests remain unexecuted locally.
+- A read-only, bounded-memory PNG structural inspector validates signature, chunk boundaries, CRC-32, IHDR format/dimensions, IDAT/IEND structure and trailing bytes.
+- PNG inspection reports dimensions, bit depth, color type, interlace method, file length and chunk count; it does not decompress pixel data and therefore is not a complete image decoder.
+- xUnit tests cover valid structure, invalid signature, CRC corruption, truncation, invalid dimensions and trailing data. Tests remain unexecuted locally.
 - xUnit tests added for all 38 current manifest entries, category totals, empty/unreviewed mappings, duplicate IDs, unsafe policy and approval/evidence requirements. These tests are committed but have not yet been executed in a local .NET environment.
 
 ## Deliberately not implemented yet
