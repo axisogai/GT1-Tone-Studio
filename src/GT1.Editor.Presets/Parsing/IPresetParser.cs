@@ -14,4 +14,5 @@ public interface IPresetParser
 public sealed record PresetParseResult(
     PresetDocument Document,
     string ParserVersion,
-    IReadOnlyList<string> Warnings);
+    IReadOnlyList<string> Warnings,
+    Gt1TslMetadata? TslMetadata = null);
