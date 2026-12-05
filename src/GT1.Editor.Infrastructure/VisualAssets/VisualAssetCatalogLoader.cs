@@ -15,7 +15,7 @@ public sealed class VisualAssetCatalogLoader
     private static readonly HashSet<string> Approvals = new(StringComparer.Ordinal)
         { "unreviewed", "approved", "rejected" };
     private static readonly HashSet<string> Views = new(StringComparer.Ordinal)
-        { "top", "front", "perspective", "any" };
+        { "top", "front", "perspective", "any", "unverified" };
 
     public VisualAssetCatalog Load(string manifestJson, string bindingsJson)
     {
@@ -44,6 +44,8 @@ public sealed class VisualAssetCatalogLoader
             if (!Categories.Contains(category))
                 throw new InvalidDataException($"Asset '{id}' has unsupported category '{category}'.");
             var view = OptionalString(item, "view") ?? "unverified";
+            if (!Views.Contains(view))
+                throw new InvalidDataException($"Asset '{id}' has unsupported view '{view}'.");
             var auditStatus = OptionalString(item, "auditStatus") ?? "metadata-pending";
             return new VisualAsset(id, fileName, sourcePath, category, view, auditStatus);
         }).ToArray();
