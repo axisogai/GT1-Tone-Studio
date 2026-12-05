@@ -43,6 +43,23 @@ public sealed class Gt1TslPatchRowViewModel
     public int ChainPositions { get; }
 }
 
+public sealed class Gt1TslEffectRowViewModel
+{
+    public Gt1TslEffectRowViewModel(string patchName, string patchNumber, Gt1TslEffectSummary effect)
+    {
+        PatchName = patchName;
+        PatchNumber = patchNumber;
+        Module = effect.Module;
+        EffectName = effect.EffectName;
+        TypeValue = effect.TypeValue?.ToString() ?? "—";
+    }
+    public string PatchName { get; }
+    public string PatchNumber { get; }
+    public string Module { get; }
+    public string EffectName { get; }
+    public string TypeValue { get; }
+}
+
 public sealed class PresetImportViewModel : ObservableObject
 {
     private string _filePath = string.Empty;
@@ -65,6 +82,7 @@ public sealed class PresetImportViewModel : ObservableObject
     public ObservableCollection<PresetRawRecordRowViewModel> RawRecords { get; } = [];
     public ObservableCollection<string> Diagnostics { get; } = [];
     public ObservableCollection<Gt1TslPatchRowViewModel> Patches { get; } = [];
+    public ObservableCollection<Gt1TslEffectRowViewModel> ActiveEffects { get; } = [];
     public string LiveSetName { get; private set; } = "—";
     public string PatchCount { get; private set; } = "—";
 
@@ -120,11 +138,17 @@ public sealed class PresetImportViewModel : ObservableObject
                 : "Nenhuma sequência repetida";
             ParserVersion = result.ParserVersion;
             Patches.Clear();
+            ActiveEffects.Clear();
             LiveSetName = result.TslMetadata?.LiveSetName ?? "—";
             PatchCount = result.TslMetadata?.Patches.Count.ToString("N0") ?? "—";
             if (result.TslMetadata is not null)
                 foreach (var patch in result.TslMetadata.Patches)
+                {
                     Patches.Add(new Gt1TslPatchRowViewModel(patch));
+                    foreach (var effect in patch.ActiveEffects)
+                        ActiveEffects.Add(new Gt1TslEffectRowViewModel(
+                            patch.Name, patch.PatchNumber ?? "—", effect));
+                }
             OnPropertyChanged(nameof(LiveSetName));
             OnPropertyChanged(nameof(PatchCount));
 
