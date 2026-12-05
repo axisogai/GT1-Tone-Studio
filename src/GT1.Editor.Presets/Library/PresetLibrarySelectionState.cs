@@ -41,7 +41,11 @@ public sealed class PresetLibrarySelectionState
     public bool Toggle(string fullPath)
     {
         AddValidated(fullPath);
-        return _selectedPaths.Remove(fullPath) || _selectedPaths.Add(fullPath);
+        if (_selectedPaths.Remove(fullPath))
+            return false;
+
+        _selectedPaths.Add(fullPath);
+        return true;
     }
 
     public int SelectMany(IEnumerable<string> fullPaths)
