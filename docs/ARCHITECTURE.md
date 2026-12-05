@@ -54,7 +54,11 @@ A Signal Chain será uma representação semântica da ordem dos blocos e seus e
 
 Os vetores fornecidos pelo usuário serão tratados como assets externos versionados. O catálogo visual deve guardar referência ao asset, fabricante/modelo, vista, dimensões e licença/proveniência quando aplicável. Não substituir assets reais por imagens genéricas sem autorização.
 
-## 7. Limites de segurança
+## 7. Contrato visual da Studio View
+
+A Studio View e a Signal Chain são projeções do mesmo PatchDocument e compartilham seleção e comandos de edição. Assets são metadados de apresentação, não identidade de efeito nem estado do domínio. Associações exatas exigem evidência e aprovação; imagens ilustrativas devem ser rotuladas como tal. Consulte `docs/STUDIO_VIEW_VISUAL_CONTRACT.md`.
+
+## 8. Limites de segurança
 - Modo offline como padrão.
 - Nenhuma escrita no GT-1 durante desenvolvimento e testes atuais.
 - Testes com arquivos de preset locais.
