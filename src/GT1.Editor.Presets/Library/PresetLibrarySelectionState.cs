@@ -14,7 +14,10 @@ public sealed class PresetLibrarySelectionState
         if (initialPaths is not null)
         {
             foreach (var path in initialPaths)
+            {
                 AddValidated(path);
+                _selectedPaths.Add(path);
+            }
         }
     }
 
