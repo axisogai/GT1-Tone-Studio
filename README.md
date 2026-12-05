@@ -10,7 +10,17 @@ Aplicativo Windows independente para edição local de patches do BOSS GT-1.
 - Separar a camada de comunicação com o equipamento da edição offline.
 
 ## Estado do projeto
-Esta é a fundação documental e de domínio. A implementação de interface, codec de preset e comunicação ainda está pendente de validação técnica.
+A fundação de domínio e serviços locais está implementada, junto de uma primeira janela WPF para indexar, pesquisar, filtrar e selecionar presets locais. O codec GT-1, editor de parâmetros, Signal Chain, Studio View e comunicação com o equipamento ainda dependem de validação técnica.
+
+
+## Executar a aplicação WPF (Windows)
+Com o .NET 8 SDK instalado, abra um terminal na raiz do repositório e execute:
+
+```powershell
+dotnet run --project .\src\GT1.Editor.App\GT1.Editor.App.csproj
+```
+
+Na janela inicial, informe o caminho da pasta que contém os arquivos `.TSL` e clique em **Indexar pasta**. A indexação é recursiva e somente leitura; o índice auxiliar é salvo em `%LOCALAPPDATA%\GT1-Tone-Studio\Library\preset-library-index.json`. A primeira versão filtra a extensão `.TSL`; não renomeie os arquivos para fazê-los aparecer.
 
 ## Arquitetura planejada
 - `src/GT1.Editor.App` — inicialização e composição WPF.
