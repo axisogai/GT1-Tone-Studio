@@ -54,15 +54,12 @@ foreach ($asset in $manifest.assets) {
     $bitmap = $null
     try {
         $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
-        $bitmap = New-Object System.Drawing.Bitmap($file.FullName)
+        $bitmap = New-Object -TypeName System.Drawing.Bitmap -ArgumentList $file.FullName
         $w = $bitmap.Width
         $h = $bitmap.Height
         $left = $w; $top = $h; $right = -1; $bottom = -1
         $hasTransparent = $false
-        $hasAlphaChannel = (($bitmap.PixelFormat -band [System.Drawing.Imaging.PixelFormat]::Alpha) -ne 0) -or
-                           (($bitmap.PixelFormat -band [System.Drawing.Imaging.PixelFormat]::PAlpha) -ne 0) -or
-                           (($bitmap.PixelFormat -band [System.Drawing.Imaging.PixelFormat]::Format32bppArgb) -eq [System.Drawing.Imaging.PixelFormat]::Format32bppArgb) -or
-                           (($bitmap.PixelFormat -band [System.Drawing.Imaging.PixelFormat]::Format32bppPArgb) -eq [System.Drawing.Imaging.PixelFormat]::Format32bppPArgb)
+        $hasAlphaChannel = (($bitmap.Flags -band [int][System.Drawing.Imaging.ImageFlags]::HasAlpha) -ne 0)
 
         for ($y = 0; $y -lt $h; $y++) {
             for ($x = 0; $x -lt $w; $x++) {
