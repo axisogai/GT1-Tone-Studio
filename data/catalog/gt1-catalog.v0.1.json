@@ -1,0 +1,450 @@
+{
+  "schemaVersion": "0.1.0",
+  "product": {
+    "manufacturer": "BOSS / Roland",
+    "model": "GT-1",
+    "sourceYear": 2016
+  },
+  "status": "partial",
+  "sources": [
+    {
+      "id": "parameter-guide",
+      "file": "GT-1_parameter_e01.pdf",
+      "title": "GT-1 Parameter Guide / Sound List",
+      "authority": "primary"
+    },
+    {
+      "id": "owners-manual",
+      "file": "GT-1_eng02_W.pdf",
+      "title": "GT-1 Owner's Manual",
+      "authority": "primary"
+    },
+    {
+      "id": "tone-studio-manual",
+      "file": "BTS_GT-1_e01_W.pdf",
+      "title": "BOSS TONE STUDIO for GT-1",
+      "authority": "primary"
+    }
+  ],
+  "blockFamilies": [
+    {
+      "id": "FX1",
+      "label": "FX1",
+      "kind": "multi-effect",
+      "status": "documented"
+    },
+    {
+      "id": "OD_DS",
+      "label": "OD/DS",
+      "kind": "distortion",
+      "status": "documented"
+    },
+    {
+      "id": "PREAMP",
+      "label": "PREAMP",
+      "kind": "amp-model",
+      "status": "documented"
+    },
+    {
+      "id": "FX2",
+      "label": "FX2",
+      "kind": "multi-effect",
+      "status": "documented"
+    },
+    {
+      "id": "DELAY",
+      "label": "DELAY",
+      "kind": "delay",
+      "status": "documented"
+    },
+    {
+      "id": "REVERB",
+      "label": "REVERB",
+      "kind": "reverb",
+      "status": "documented"
+    },
+    {
+      "id": "PEDAL_FX",
+      "label": "PEDAL FX",
+      "kind": "expression-effect",
+      "status": "documented"
+    },
+    {
+      "id": "FOOT_VOL",
+      "label": "FOOT VOL",
+      "kind": "volume",
+      "status": "documented"
+    },
+    {
+      "id": "NS",
+      "label": "NS",
+      "kind": "noise-suppression",
+      "status": "documented"
+    },
+    {
+      "id": "MASTER",
+      "label": "MASTER",
+      "kind": "global-eq-level",
+      "status": "documented"
+    },
+    {
+      "id": "CONTROLLERS",
+      "label": "Controllers",
+      "kind": "control-assignment",
+      "status": "documented"
+    }
+  ],
+  "effects": [
+    {
+      "name": "COMP",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "LIMITER",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "T.WAH",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "GEQ",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "PEQ",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "TONE MOD",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "GUITAR SIM",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "A.GUITAR SIM",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "SLOW GEAR",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "OCTAVE",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "PITCH SHIFT",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "HARMONIST",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "OVERTONE",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "FEEDBACKER",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "PHASER",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "FLANGER",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "TREMOLO",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "ROTARY",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "UNI-V",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "VIBRATO",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "CHORUS",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "SUB DELAY",
+      "blocks": [
+        "FX1",
+        "FX2"
+      ],
+      "status": "family-listed",
+      "parameters": []
+    },
+    {
+      "name": "OD/DS",
+      "blocks": [
+        "OD_DS"
+      ],
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "ON/OFF",
+          "type": "boolean",
+          "values": [
+            "OFF",
+            "ON"
+          ],
+          "status": "documented"
+        },
+        {
+          "name": "TYPE",
+          "type": "enum",
+          "status": "documented",
+          "enumSource": "OD/DS TYPE table"
+        },
+        {
+          "name": "DRIVE",
+          "type": "integer",
+          "min": 0,
+          "max": 120,
+          "status": "documented"
+        },
+        {
+          "name": "TONE",
+          "type": "integer",
+          "min": -50,
+          "max": 50,
+          "status": "documented"
+        },
+        {
+          "name": "E.LEVEL",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented"
+        },
+        {
+          "name": "BOTTOM",
+          "type": "integer",
+          "min": -50,
+          "max": 50,
+          "status": "documented"
+        },
+        {
+          "name": "D.LEVEL",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented"
+        }
+      ]
+    },
+    {
+      "name": "PREAMP",
+      "blocks": [
+        "PREAMP"
+      ],
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "ON/OFF",
+          "type": "boolean",
+          "values": [
+            "OFF",
+            "ON"
+          ],
+          "status": "documented"
+        },
+        {
+          "name": "TYPE",
+          "type": "enum",
+          "status": "documented",
+          "enumSource": "PREAMP TYPE table"
+        },
+        {
+          "name": "GAIN",
+          "type": "integer",
+          "min": 0,
+          "max": 120,
+          "status": "documented"
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented"
+        },
+        {
+          "name": "BASS",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented"
+        },
+        {
+          "name": "MIDDLE",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented"
+        },
+        {
+          "name": "TREBLE",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented"
+        },
+        {
+          "name": "PRESENCE",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented"
+        },
+        {
+          "name": "BRIGHT",
+          "type": "boolean",
+          "values": [
+            "OFF",
+            "ON"
+          ],
+          "availability": "selected PREAMP TYPE only",
+          "status": "conditional"
+        },
+        {
+          "name": "SP TYPE",
+          "type": "enum",
+          "status": "documented",
+          "enumSource": "speaker type table"
+        }
+      ]
+    }
+  ],
+  "parameterRules": [
+    "Do not assume identical parameter sets across FX1 and FX2.",
+    "Type-dependent parameters must be represented as conditional.",
+    "BPM-synchronized values must retain their unit/mode semantics.",
+    "Unknown parameters and raw values must survive import/export unchanged."
+  ],
+  "completeness": {
+    "effectFamiliesListed": 22,
+    "fullyTranscribedEffects": 0,
+    "partiallyTranscribedEffects": 2,
+    "warning": "Initial index only. Not production-complete; remaining parameter tables and all enum tables require transcription and validation."
+  }
+}
