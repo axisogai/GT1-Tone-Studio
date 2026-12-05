@@ -1,5 +1,6 @@
 using GT1.Editor.Core.Models;
 using GT1.Editor.Core.Presentation;
+using Xunit;
 
 namespace GT1.Editor.Tests.Presentation;
 
