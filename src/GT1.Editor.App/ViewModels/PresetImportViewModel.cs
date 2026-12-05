@@ -11,7 +11,6 @@ public sealed class PresetRawRecordRowViewModel
     {
         Index = index;
         _offset = offset;
-        Offset = offset;
         Length = length;
         Diagnostic = diagnostic;
     }
