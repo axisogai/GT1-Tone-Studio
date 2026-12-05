@@ -7,6 +7,7 @@
 - Catalog structural validation: required fields, duplicate IDs, block references and numeric ranges.
 - Evidence status is retained; incomplete effect families produce explicit warnings.
 - Preset parser and serializer interfaces establish a local-only boundary.
+- xUnit test project added with coverage for catalog loading, partial-evidence warnings, duplicate IDs, unknown block references, inverted parameter ranges and malformed JSON.
 
 ## Deliberately not implemented yet
 
