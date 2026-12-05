@@ -139,7 +139,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="12">
                         <TextBlock Text="Análise local de preset" FontSize="18" FontWeight="SemiBold" />
-                        <TextBlock Text="A importação atual preserva os bytes originais como dados opacos. Ainda não interpreta nomes, efeitos, parâmetros ou valores do formato GT-1."
+                        <TextBlock Text="A importação reconhece a estrutura JSON dos LiveSets GT-1, lista os patches e preserva os bytes originais. A interpretação de efeitos e parâmetros será liberada somente após validação do mapeamento."
                                    TextWrapping="Wrap" Margin="0,6,0,12" />
                         <Button Content="Selecionar arquivo .TSL e importar"
                                 Command="{Binding PresetImport.ImportCommand}"
@@ -176,6 +176,20 @@
                             <TextBlock Grid.Row="6" Text="Maior sequência repetida:" FontWeight="SemiBold" />
                             <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding PresetImport.LongestRun}" TextWrapping="Wrap" />
                         </Grid>
+                        <TextBlock Text="LiveSet:" FontWeight="SemiBold" Margin="0,8,0,2" />
+                        <TextBlock Text="{Binding PresetImport.LiveSetName}" />
+                        <TextBlock Text="Patches encontrados" FontWeight="SemiBold" Margin="0,8,0,4" />
+                        <DataGrid ItemsSource="{Binding PresetImport.Patches}" IsReadOnly="True"
+                                  AutoGenerateColumns="False" CanUserAddRows="False" Height="190">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="#" Binding="{Binding Index}" Width="42" />
+                                <DataGridTextColumn Header="Nome" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="Slot" Binding="{Binding PatchNumber}" Width="65" />
+                                <DataGridTextColumn Header="Categoria" Binding="{Binding Category}" Width="140" />
+                                <DataGridTextColumn Header="Campos" Binding="{Binding ParameterFields}" Width="70" />
+                                <DataGridTextColumn Header="Posições" Binding="{Binding ChainPositions}" Width="75" />
+                            </DataGrid.Columns>
+                        </DataGrid>
                         <TextBlock Text="Inspeção hexadecimal bruta (máximo 256 bytes; sem interpretação de campos)" FontWeight="SemiBold" Margin="0,8,0,4" />
                         <TextBox Text="{Binding PresetImport.HexPreview, Mode=OneWay}" IsReadOnly="True"
                                  TextWrapping="Wrap" AcceptsReturn="True" MinHeight="120"
