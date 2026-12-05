@@ -167,6 +167,11 @@
                             <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding PresetImport.DocumentStatus}"
                                        TextWrapping="Wrap" Foreground="#A14B20" />
                         </Grid>
+                        <TextBlock Text="Prévia hexadecimal (máximo 128 bytes)" FontWeight="SemiBold" Margin="0,8,0,4" />
+                        <TextBox Text="{Binding PresetImport.HexPreview}" IsReadOnly="True"
+                                 TextWrapping="Wrap" AcceptsReturn="True" MinHeight="48"
+                                 MaxHeight="100" VerticalScrollBarVisibility="Auto"
+                                 FontFamily="Consolas" />
                         <TextBlock Text="Registros preservados sem interpretação" FontWeight="SemiBold" Margin="0,4,0,4" />
                         <DataGrid ItemsSource="{Binding PresetImport.RawRecords}" IsReadOnly="True"
                                   AutoGenerateColumns="False" CanUserAddRows="False" Height="150">
