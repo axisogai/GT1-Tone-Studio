@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "GT1-Tone-Studio",
+  "source": {
+    "provider": "Dropbox",
+    "folder": "/GT1",
+    "retrievedAt": "2026-12-05",
+    "originalsMustRemainUnmodified": true
+  },
+  "summary": {
+    "totalAssets": 38,
+    "amplifiers": 18,
+    "pedalsAndProcessors": 18,
+    "expressionPedals": 2
+  },
+  "assetPolicy": {
+    "preserveOriginalFiles": true,
+    "neverFlattenOrRedrawOriginals": true,
+    "deriveOptimizedCopiesOnlyAfterAudit": true,
+    "doNotInferGt1EffectMappingFromRealWorldProductName": true,
+    "unknownMetadataMustRemainNull": true
+  },
+  "assets": [
+    {
+      "id": "gt1-visual-001",
+      "fileName": "Marshall 1959 · entradas I+II vetorial.png",
+      "sourcePath": "/GT1/Marshall 1959 · entradas I+II vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-002",
+      "fileName": "Bogner Uberschall · alto ganho vetorial.png",
+      "sourcePath": "/GT1/Bogner Uberschall · alto ganho vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-003",
+      "fileName": "Fender Deluxe Reverb vetorial.png",
+      "sourcePath": "/GT1/Fender Deluxe Reverb vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-004",
+      "fileName": "MESA Boogie combo · lead vetorial.png",
+      "sourcePath": "/GT1/MESA Boogie combo · lead vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-005",
+      "fileName": "Matchless D-C-30 VETORIAL.png",
+      "sourcePath": "/GT1/Matchless D-C-30 VETORIAL.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-006",
+      "fileName": "Fender Twin Reverb.png",
+      "sourcePath": "/GT1/Fender Twin Reverb.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-007",
+      "fileName": "MESA Dual Rectifier · Modern vetorial.png",
+      "sourcePath": "/GT1/MESA Dual Rectifier · Modern vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-008",
+      "fileName": "Soldano SLO-100 vetorial.png",
+      "sourcePath": "/GT1/Soldano SLO-100 vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-009",
+      "fileName": "Roland JC-120 vetorial.png",
+      "sourcePath": "/GT1/Roland JC-120 vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-010",
+      "fileName": "Peavey EVH 5150 · lead vetorial.png",
+      "sourcePath": "/GT1/Peavey EVH 5150 · lead vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-011",
+      "fileName": "Orange Rockerverb · canal sujo vetorial.png",
+      "sourcePath": "/GT1/Orange Rockerverb · canal sujo vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-012",
+      "fileName": "Marshall 1959 · entrada I vetorial.png",
+      "sourcePath": "/GT1/Marshall 1959 · entrada I vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-013",
+      "fileName": "Hughes & Kettner Triamp AMP3 vetorial.png",
+      "sourcePath": "/GT1/Hughes & Kettner Triamp AMP3 vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-014",
+      "fileName": "VOX AC-30TB · drive vetorial.png",
+      "sourcePath": "/GT1/VOX AC-30TB · drive vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-015",
+      "fileName": "MESA Dual Rectifier · Vintage vetorial.png",
+      "sourcePath": "/GT1/MESA Dual Rectifier · Vintage vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-016",
+      "fileName": "VOX AC-30TB · lead vetorial.png",
+      "sourcePath": "/GT1/VOX AC-30TB · lead vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-017",
+      "fileName": "Fender Bassman 4x10 vetorial.png",
+      "sourcePath": "/GT1/Fender Bassman 4x10 vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-018",
+      "fileName": "Fender Pro Reverb vetorial.png",
+      "sourcePath": "/GT1/Fender Pro Reverb vetorial.png",
+      "category": "amplifier",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-019",
+      "fileName": "UREI 1178 vetorial.png",
+      "sourcePath": "/GT1/UREI 1178 vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-020",
+      "fileName": "Fuzz Face vetorial a.png",
+      "sourcePath": "/GT1/Fuzz Face vetorial a.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-021",
+      "fileName": "BOSS OD-1 vetorial.png",
+      "sourcePath": "/GT1/BOSS OD-1 vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-022",
+      "fileName": "Dan Armstrong Orange Squeezer vetorial.png",
+      "sourcePath": "/GT1/Dan Armstrong Orange Squeezer vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-023",
+      "fileName": "BOSS OD-2 vetorial.png",
+      "sourcePath": "/GT1/BOSS OD-2 vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-024",
+      "fileName": "Proco RAT vetorial.png",
+      "sourcePath": "/GT1/Proco RAT vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-025",
+      "fileName": "BOSS BD-2 vetorial.png",
+      "sourcePath": "/GT1/BOSS BD-2 vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-026",
+      "fileName": "BOSS CS-3 vetorial.png",
+      "sourcePath": "/GT1/BOSS CS-3 vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-027",
+      "fileName": "pedal_cinza_compressor_boss_original.png",
+      "sourcePath": "/GT1/pedal_cinza_compressor_boss_original.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-028",
+      "fileName": "Octave fuzz vetorial.png",
+      "sourcePath": "/GT1/Octave fuzz vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-029",
+      "fileName": "BOSS MT-2 vetorial.png",
+      "sourcePath": "/GT1/BOSS MT-2 vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-030",
+      "fileName": "Marshall GUVNOR vetorial.png",
+      "sourcePath": "/GT1/Marshall GUVNOR vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-031",
+      "fileName": "Ibanez TS-808 vetorial.png",
+      "sourcePath": "/GT1/Ibanez TS-808 vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-032",
+      "fileName": "Uni vibe vetorial.png",
+      "sourcePath": "/GT1/Uni vibe vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-033",
+      "fileName": "dbx 160X vetorial.png",
+      "sourcePath": "/GT1/dbx 160X vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-034",
+      "fileName": "EHX Big Muff vetorial.png",
+      "sourcePath": "/GT1/EHX Big Muff vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-035",
+      "fileName": "MXR Dyna Comp vetorial.png",
+      "sourcePath": "/GT1/MXR Dyna Comp vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-036",
+      "fileName": "TERA ECHO vetorial.png",
+      "sourcePath": "/GT1/TERA ECHO vetorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-037",
+      "fileName": "pedal_expressao_azul.png",
+      "sourcePath": "/GT1/pedal_expressao_azul.png",
+      "category": "expression-pedal",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "gt1-visual-038",
+      "fileName": "pedal_expressao_sem_cabo.png",
+      "sourcePath": "/GT1/pedal_expressao_sem_cabo.png",
+      "category": "expression-pedal",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    }
+  ]
+}
