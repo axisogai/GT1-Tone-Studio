@@ -1,0 +1,24 @@
+# .NET build output
+**/bin/
+**/obj/
+*.user
+*.suo
+*.cache
+
+# Visual Studio
+.vs/
+
+# Rider
+.idea/
+
+# Local user data and imported patches
+.local/
+imports/
+exports/
+*.gt1
+*.syx
+*.mid
+
+# OS files
+.DS_Store
+Thumbs.db
