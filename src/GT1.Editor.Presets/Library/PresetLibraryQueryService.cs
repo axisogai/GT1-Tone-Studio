@@ -61,8 +61,11 @@ public static class PresetLibraryQueryService
         else if (query.DuplicatesOnly == false)
             filtered = filtered.Where(entry => !duplicatePaths.Contains(entry.FullPath));
 
+        var queryMatched = filtered.ToArray();
+        var totalCount = queryMatched.Length;
+
         if (selectedPaths is not null)
-            filtered = filtered.Where(entry => selectedPaths.Contains(entry.FullPath));
+            filtered = queryMatched.Where(entry => selectedPaths.Contains(entry.FullPath));
 
         var ordered = query.SortBy switch
         {
@@ -88,7 +91,7 @@ public static class PresetLibraryQueryService
         if (query.Take.HasValue)
             page = page.Take(query.Take.Value);
 
-        return new PresetLibraryQueryResult(page.ToArray(), materialized.Length, query.Skip, query.Take);
+        return new PresetLibraryQueryResult(page.ToArray(), totalCount, query.Skip, query.Take);
     }
 
     private static StringComparer PathComparer() =>
