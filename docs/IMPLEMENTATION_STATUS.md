@@ -48,6 +48,10 @@
 - The resolver rejects traversal/directory components and non-PNG names, and reports missing files so the UI can use a generic fallback without failing preset editing.
 - Asset view metadata now validates the current `unverified` value used by the manifest.
 - xUnit tests added for safe resolution, missing assets, traversal rejection and ignoring manifest source paths. Tests remain unexecuted locally.
+- A read-only visual asset catalog auditor now combines safe path resolution and PNG structural inspection, returning one diagnostic entry per manifest asset without stopping when a file is missing or its filename is unsafe.
+- Aggregate visual audit counts distinguish total assets, available files, missing files, invalid paths, structurally valid PNGs and structurally invalid PNGs. Per-file metadata includes dimensions, bit depth, color type, byte length and chunk count where available.
+- xUnit tests added for mixed valid/missing/invalid assets, independent per-entry results, aggregate counts and empty catalogs. Tests remain unexecuted locally; the auditor has not yet been run against the user's Dropbox asset directory.
+- Auditor behavior and limitations are documented in `docs/VISUAL_ASSET_CATALOG_AUDIT.md`.
 - A read-only, bounded-memory PNG structural inspector validates signature, chunk boundaries, CRC-32, IHDR format/dimensions, IDAT/IEND structure and trailing bytes.
 - PNG inspection reports dimensions, bit depth, color type, interlace method, file length and chunk count; it does not decompress pixel data and therefore is not a complete image decoder.
 - xUnit tests cover valid structure, invalid signature, CRC corruption, truncation, invalid dimensions and trailing data. Tests remain unexecuted locally.
