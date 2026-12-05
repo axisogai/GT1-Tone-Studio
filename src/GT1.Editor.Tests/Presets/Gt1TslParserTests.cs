@@ -29,6 +29,14 @@ public sealed class Gt1TslParserTests
                 "reverb_type": 0,
                 "ns1_on_off": 1,
                 "fx1_on_off": 0,
+                "chorus_on_off": 1,
+                "comp_on_off": 1,
+                "comp_type": 2,
+                "delay_on_off": 1,
+                "delay_type": 3,
+                "od_ds_on_off": 1,
+                "od_ds_type": 4,
+                "send_return_on_off": 1,
                 "level": 50
               }
             }
@@ -46,10 +54,17 @@ public sealed class Gt1TslParserTests
         Assert.Equal("Clean", patch.Name);
         Assert.Equal("U01", patch.PatchNumber);
         Assert.Equal("STUDIO", patch.Category);
-        Assert.Equal(7, patch.ParameterFieldCount);
+        Assert.Equal(15, patch.ParameterFieldCount);
         Assert.Equal(4, patch.ChainPositionCount);
-        Assert.Equal(new[] { "Noise Suppressor 1", "Ambience" },
-            patch.ActiveEffects.Select(effect => effect.EffectName));
+        Assert.Equal(new[]
+        {
+            "Tipo 2 (mapeamento pendente)",
+            "Tipo 3 (mapeamento pendente)",
+            "Tipo 4 (mapeamento pendente)",
+            "Noise Suppressor 1",
+            "Send/Return",
+            "Ambience"
+        }, patch.ActiveEffects.Select(effect => effect.EffectName));
         Assert.False(result.Document.IsComplete);
         Assert.Empty(result.Document.Blocks);
         Assert.Equal(bytes, result.Document.SourceBytes.ToArray());
