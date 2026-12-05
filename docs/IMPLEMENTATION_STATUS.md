@@ -35,6 +35,11 @@
 - Initial Studio View visual contract documented in `docs/STUDIO_VIEW_VISUAL_CONTRACT.md`, including shared state with Signal Chain, asset/effect identity separation, approval rules and acceptance criteria. WPF implementation remains pending.
 - Separate visual binding registry added at `data/assets/visual-bindings.v1.json`; it intentionally contains no approved mappings yet and defines generic fallbacks.
 
+- A dedicated `GT1.Editor.Infrastructure` project now loads the visual asset manifest and binding registry independently of the GT-1 domain model.
+- Visual asset loading validates schema-version agreement, required metadata, unique asset IDs/filenames, supported categories, fallback definitions and the safety policy.
+- Binding validation rejects unknown asset IDs, invalid relationship/approval/view values, exact matches without approval and approved mappings without evidence. Unapproved mappings are surfaced as non-selectable warnings.
+- xUnit tests added for all 38 current manifest entries, category totals, empty/unreviewed mappings, duplicate IDs, unsafe policy and approval/evidence requirements. These tests are committed but have not yet been executed in a local .NET environment.
+
 ## Deliberately not implemented yet
 
 - A GT-1 binary parser or writer. The exact record layout and checksum/length behavior must be established from user-supplied preset files and verified fixtures before writing.
