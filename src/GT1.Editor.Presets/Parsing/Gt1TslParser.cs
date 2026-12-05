@@ -1,0 +1,141 @@
+using System.Text.Json;
+using GT1.Editor.Core.Models;
+
+namespace GT1.Editor.Presets.Parsing;
+
+/// <summary>
+/// Structural, read-only reader for BOSS GT-1 Tone Studio LiveSet (.TSL) JSON files.
+/// It validates the container and exposes patch metadata without guessing effect IDs
+/// or parameter meanings that have not yet been verified.
+/// </summary>
+public sealed class Gt1TslParser : IPresetParser
+{
+    public const string Version = "0.2.0-gt1-tsl-json";
+    private readonly UnrecognizedPresetParser _fallback = new();
+
+    public PresetParseResult Parse(ReadOnlyMemory<byte> source)
+    {
+        try
+        {
+            using var json = JsonDocument.Parse(source);
+            var root = json.RootElement;
+            if (root.ValueKind != JsonValueKind.Object ||
+                !root.TryGetProperty("device", out var device) ||
+                device.ValueKind != JsonValueKind.String ||
+                !string.Equals(device.GetString(), "GT-1", StringComparison.OrdinalIgnoreCase) ||
+                !root.TryGetProperty("patchList", out var patchList) ||
+                patchList.ValueKind != JsonValueKind.Array ||
+                patchList.GetArrayLength() == 0)
+            {
+                return Fallback(source, "O arquivo JSON não corresponde a um LiveSet GT-1 reconhecível.");
+            }
+
+            var patches = new List<Gt1TslPatchSummary>();
+            var index = 0;
+            foreach (var patch in patchList.EnumerateArray())
+            {
+                if (patch.ValueKind != JsonValueKind.Object)
+                    return Fallback(source, $"O item {index + 1} de patchList não é um objeto JSON.");
+
+                var parameters = GetObject(patch, "params");
+                var chain = parameters is JsonElement p ? GetObject(p, "chainParams") : null;
+                var positionCount = chain is JsonElement c &&
+                    c.TryGetProperty("positionList", out var positions) &&
+                    positions.ValueKind == JsonValueKind.Array
+                        ? positions.GetArrayLength()
+                        : 0;
+
+                var patchName = GetString(parameters, "patchname") ?? GetString(patch, "name") ?? $"Patch {index + 1}";
+                patches.Add(new Gt1TslPatchSummary(
+                    index + 1,
+                    patchName.Trim(),
+                    GetString(patch, "patchNo"),
+                    GetString(patch, "category"),
+                    GetString(patch, "category2"),
+                    parameters is JsonElement parameterObject && parameterObject.ValueKind == JsonValueKind.Object
+                        ? parameterObject.EnumerateObject().Count()
+                        : 0,
+                    positionCount));
+                index++;
+            }
+
+            var liveSet = GetObject(root, "liveSetData");
+            var liveSetName = liveSet is JsonElement live ? GetString(live, "name") : null;
+            var firstName = patches[0].Name;
+            var diagnostics = new List<string>
+            {
+                $"Container JSON GT-1 reconhecido: {patches.Count} patch(es).",
+                $"LiveSet: {liveSetName ?? "(sem nome)"}; versão do formato: {GetString(root, "version") ?? "(não informada)"}.",
+                "Metadados dos patches e estrutura de parâmetros identificados. Mapeamento semântico dos efeitos e controles ainda não validado; nenhum valor foi reinterpretado."
+            };
+
+            var raw = new RawRecord(0, 0, source.Span,
+                "JSON TSL reconhecido; bytes originais preservados enquanto o mapeamento semântico dos parâmetros é desenvolvido.");
+            var document = new PresetDocument(
+                firstName,
+                source.Span,
+                Array.Empty<EffectBlock>(),
+                new[] { raw },
+                isComplete: false,
+                diagnostics);
+
+            var metadata = new Gt1TslMetadata(
+                GetString(root, "device")!,
+                GetString(root, "version"),
+                liveSetName,
+                patches);
+            return new PresetParseResult(document, Version, diagnostics, metadata);
+        }
+        catch (JsonException exception)
+        {
+            return Fallback(source, $"JSON inválido: {exception.Message}");
+        }
+        catch (InvalidOperationException exception)
+        {
+            return Fallback(source, $"Estrutura JSON inesperada: {exception.Message}");
+        }
+    }
+
+    private PresetParseResult Fallback(ReadOnlyMemory<byte> source, string reason)
+    {
+        var result = _fallback.Parse(source);
+        var warnings = result.Warnings.Concat(new[] { reason }).ToArray();
+        var diagnostics = result.Document.Diagnostics.Concat(new[] { reason }).ToArray();
+        var document = new PresetDocument(
+            result.Document.Name,
+            result.Document.SourceBytes.Span,
+            result.Document.Blocks,
+            result.Document.UnparsedRecords,
+            isComplete: false,
+            diagnostics);
+        return new PresetParseResult(document, Version, warnings);
+    }
+
+    private static JsonElement? GetObject(JsonElement parent, string name) =>
+        parent.ValueKind == JsonValueKind.Object &&
+        parent.TryGetProperty(name, out var value) &&
+        value.ValueKind == JsonValueKind.Object ? value : null;
+
+    private static string? GetString(JsonElement? parent, string name) =>
+        parent is JsonElement element ? GetString(element, name) : null;
+
+    private static string? GetString(JsonElement parent, string name) =>
+        parent.ValueKind == JsonValueKind.Object &&
+        parent.TryGetProperty(name, out var value) &&
+        value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+}
+
+public sealed record Gt1TslMetadata(
+    string Device,
+    string? FormatVersion,
+    string? LiveSetName,
+    IReadOnlyList<Gt1TslPatchSummary> Patches);
+
+public sealed record Gt1TslPatchSummary(
+    int Index,
+    string Name,
+    string? PatchNumber,
+    string? Category,
+    string? Subcategory,
+    int ParameterFieldCount,
+    int ChainPositionCount);
