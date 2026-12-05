@@ -48,7 +48,7 @@ public sealed class Gt1TslParserTests
         Assert.Equal("STUDIO", patch.Category);
         Assert.Equal(7, patch.ParameterFieldCount);
         Assert.Equal(4, patch.ChainPositionCount);
-        Assert.Equal(new[] { "Ambience", "Noise Suppressor 1" },
+        Assert.Equal(new[] { "Noise Suppressor 1", "Ambience" },
             patch.ActiveEffects.Select(effect => effect.EffectName));
         Assert.False(result.Document.IsComplete);
         Assert.Empty(result.Document.Blocks);
