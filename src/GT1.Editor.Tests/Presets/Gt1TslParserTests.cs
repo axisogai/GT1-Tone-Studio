@@ -58,6 +58,7 @@ public sealed class Gt1TslParserTests
         Assert.Equal(4, patch.ChainPositionCount);
         Assert.Equal(new[]
         {
+            "Chorus",
             "Tipo 2 (mapeamento pendente)",
             "Tipo 3 (mapeamento pendente)",
             "Tipo 4 (mapeamento pendente)",
