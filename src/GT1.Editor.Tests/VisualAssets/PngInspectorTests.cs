@@ -37,7 +37,7 @@ public sealed class PngInspectorTests
     public void RejectsCorruptedChunkCrc()
     {
         var bytes = CreatePng(1, 1);
-        bytes[bytes.Length - 5] ^= 0xFF;
+        bytes[^1] ^= 0xFF;
         using var stream = new MemoryStream(bytes);
 
         var result = _inspector.Inspect(stream);
