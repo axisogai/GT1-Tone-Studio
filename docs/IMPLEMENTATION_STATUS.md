@@ -7,6 +7,8 @@
 - Catalog structural validation: required fields, duplicate IDs, block references and numeric ranges.
 - Evidence status is retained; incomplete effect families produce explicit warnings.
 - Preset parser and serializer interfaces establish a local-only boundary.
+- Read-only raw binary inspector reports file size, SHA-256, bounded hex dump, distinct byte values and longest adjacent repeated-byte run. It makes no assumptions about GT-1 offsets or record semantics.
+- xUnit coverage added for inspector hash/dump output, repeated-byte runs, truncation, empty input and invalid options.
 - xUnit test project added with coverage for catalog loading, partial-evidence warnings, duplicate IDs, unknown block references, inverted parameter ranges and malformed JSON.
 
 ## Deliberately not implemented yet
