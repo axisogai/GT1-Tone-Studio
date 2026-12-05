@@ -20,11 +20,14 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBox Grid.Column="0" Text="{Binding DirectoryPath, UpdateSourceTrigger=PropertyChanged}"
                          ToolTip="Caminho da pasta que contém os presets" />
-                <Button Grid.Column="1" Content="Indexar pasta"
-                        Command="{Binding RefreshCommand}" />
+                <Button Grid.Column="1" Content="Escolher pasta..."
+                        Click="BrowseFolder_Click" Margin="6,0,0,0" />
+                <Button Grid.Column="2" Content="Indexar pasta"
+                        Command="{Binding RefreshCommand}" Margin="6,0,0,0" />
             </Grid>
             <Grid Margin="0,0,0,8">
                 <Grid.ColumnDefinitions>
@@ -124,12 +127,11 @@
                                                 <TextBlock Text="{Binding SizeLabel}" Width="90" />
                                                 <TextBlock Text="{Binding DuplicateLabel}" Foreground="#A14B20" />
                                             </DockPanel>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </Expander>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Expander>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
                 </ListBox>
             </TabItem>
             <TabItem Header="Importar preset">
@@ -188,7 +190,7 @@
                                 <DataTemplate>
                                     <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,2" />
                                 </DataTemplate>
-                            </ItemsControl.ItemTemplate>
+                            </DataTemplate>
                         </ItemsControl>
                     </StackPanel>
                 </ScrollViewer>
