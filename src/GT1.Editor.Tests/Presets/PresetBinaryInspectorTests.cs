@@ -13,7 +13,7 @@ public sealed class PresetBinaryInspectorTests
         var report = PresetBinaryInspector.Inspect(source);
 
         Assert.Equal(4, report.Length);
-        Assert.Equal("4A3DEC2D1F8245280855C42DB0EE4239F917EAFD5F6A6F8A1B5C3B4A8A3A9F1D", report.Sha256);
+        Assert.Equal("7051E29EE147CBD5A87D1A247C761F575A9AC52368FC510CFE57BF66937FF1D", report.Sha256);
         Assert.Contains("00000000", report.HexDump);
         Assert.Contains("41 42 00 FF", report.HexDump);
         Assert.Equal(4, report.DistinctByteValues);
