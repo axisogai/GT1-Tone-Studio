@@ -10,6 +10,7 @@ public sealed class PresetRawRecordRowViewModel
     public PresetRawRecordRowViewModel(int index, int offset, int length, string diagnostic)
     {
         Index = index;
+        _offset = offset;
         Offset = offset;
         Length = length;
         Diagnostic = diagnostic;
