@@ -31,6 +31,10 @@ O inventário registra o nome e caminho original de cada arquivo. Dimensões, tr
 - Registrar checksum SHA-256 para detectar alterações do original.
 - Aprovar separadamente o uso na Studio View.
 
+## Registro de associações
+
+As associações entre assets e blocos/tipos da GT-1 serão registradas separadamente em `data/assets/visual-bindings.v1.json`. O arquivo começa intencionalmente com `bindings: []`: nenhum dos 38 vetores foi aprovado como correspondência exata ou ilustrativa. A aplicação deve usar os fallbacks genéricos até que cada vínculo seja revisado e aprovado.
+
 ## Integração prevista
 
 Signal Chain e Studio View devem consumir o mesmo modelo de preset/efeito. A associação visual será um metadado de apresentação, nunca uma segunda fonte de estado ou parâmetro.
