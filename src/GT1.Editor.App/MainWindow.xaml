@@ -53,7 +53,7 @@
             </DockPanel>
         </Border>
 
-        <TabControl>
+        <TabControl SelectedIndex="1">
             <TabItem Header="Assets visuais">
                 <DockPanel Margin="8">
                     <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
