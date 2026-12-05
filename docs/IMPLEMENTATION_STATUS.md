@@ -28,6 +28,9 @@
 - Query result reports the total match count before paging. Validation rejects negative paging/size values and inverted size ranges.
 - UI-neutral library presentation service maps queried index entries into display rows with relative folder, extension, byte-size label, UTC modification time, SHA-256, duplicate flag/count and selected state. It can also group the current page by folder; the service remains independent of WPF and never opens preset files.
 - In-memory library selection state supports select, deselect, toggle, select-many/select-visible, clear and independent snapshots keyed by full path. Selection is only UI state and does not trigger file operations.
+- Initial Windows WPF application project added as `GT1.Editor.App`, targeting `.NET 8.0-windows` and registered in the solution. The initial window exposes the local preset library with folder indexing, name/path/hash search, duplicate filtering, flat and folder-grouped views, multi-selection and status feedback.
+- WPF ViewModels and commands connect the presentation/query/index services without moving library logic into the UI project. The index cache is stored under the user's LocalApplicationData folder; selected preset source files are only read during indexing.
+- The WPF shell is an initial library workflow, not yet the full preset editor. Signal Chain, Studio View, effect editing, preset save-as/export workflow and device communication remain pending.
 - xUnit tests added for folder grouping, relative paths, duplicate indicators, display-size labels, query/selection projection and selection-state behavior. These tests are committed but have not yet been executed.
 - xUnit tests added for search, combined filters, duplicate detection, selection, sorting, paging and invalid query arguments.
 - xUnit test project added with coverage for catalog loading, partial-evidence warnings, duplicate IDs, unknown block references, inverted parameter ranges and malformed JSON.
@@ -55,7 +58,7 @@
 - A GT-1 binary parser or writer. The exact record layout and checksum/length behavior must be established from user-supplied preset files and verified fixtures before writing.
 - Device transport, MIDI SysEx, USB/Bluetooth control, and all write operations.
 - Full effect/parameter/enum catalog transcription.
-- WPF user interface, Signal Chain and Studio View.
+- Full WPF preset editor, Signal Chain and Studio View (only the initial local-library shell exists).
 
 ## Safety invariants
 
