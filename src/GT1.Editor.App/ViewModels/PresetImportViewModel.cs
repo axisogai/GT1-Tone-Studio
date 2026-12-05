@@ -24,6 +24,25 @@ public sealed class PresetRawRecordRowViewModel
     public string Diagnostic { get; }
 }
 
+public sealed class Gt1TslPatchRowViewModel
+{
+    public Gt1TslPatchRowViewModel(Gt1TslPatchSummary patch)
+    {
+        Index = patch.Index;
+        Name = patch.Name;
+        PatchNumber = patch.PatchNumber ?? "—";
+        Category = string.Join(" / ", new[] { patch.Category, patch.Subcategory }.Where(x => !string.IsNullOrWhiteSpace(x)));
+        ParameterFields = patch.ParameterFieldCount;
+        ChainPositions = patch.ChainPositionCount;
+    }
+    public int Index { get; }
+    public string Name { get; }
+    public string PatchNumber { get; }
+    public string Category { get; }
+    public int ParameterFields { get; }
+    public int ChainPositions { get; }
+}
+
 public sealed class PresetImportViewModel : ObservableObject
 {
     private string _filePath = string.Empty;
@@ -44,7 +63,7 @@ public sealed class PresetImportViewModel : ObservableObject
 
     public AsyncRelayCommand ImportCommand { get; }
     public ObservableCollection<PresetRawRecordRowViewModel> RawRecords { get; } = [];
-    public ObservableCollection<string> Diagnostics { get; } = [];
+    public ObservableCollection<string> Diagnostics { get; } = [];\n    public ObservableCollection<Gt1TslPatchRowViewModel> Patches { get; } = [];\n    public string LiveSetName { get; private set; } = "—";\n    public string PatchCount { get; private set; } = "—";
 
     public string FilePath { get => _filePath; private set => SetProperty(ref _filePath, value); }
     public string FileSize { get => _fileSize; private set => SetProperty(ref _fileSize, value); }
@@ -84,7 +103,7 @@ public sealed class PresetImportViewModel : ObservableObject
         try
         {
             var result = await PresetFileImportService.ImportFileAsync(
-                dialog.FileName, new UnrecognizedPresetParser());
+                dialog.FileName, new Gt1TslParser());
 
             var document = result.Document;
             FilePath = dialog.FileName;
@@ -97,9 +116,18 @@ public sealed class PresetImportViewModel : ObservableObject
                 ? $"{binaryReport.LongestRepeatedByteRun:N0} bytes iguais (0x{repeatedValue:X2}) a partir de 0x{binaryReport.LongestRepeatedByteRunOffset:X8}"
                 : "Nenhuma sequência repetida";
             ParserVersion = result.ParserVersion;
-            DocumentStatus = document.IsComplete
-                ? "Documento interpretado"
-                : "INCOMPLETO — conteúdo opaco, sem decodificação GT-1";
+            Patches.Clear();
+            LiveSetName = result.TslMetadata?.LiveSetName ?? "—";
+            PatchCount = result.TslMetadata?.Patches.Count.ToString("N0") ?? "—";
+            if (result.TslMetadata is not null)
+                foreach (var patch in result.TslMetadata.Patches)
+                    Patches.Add(new Gt1TslPatchRowViewModel(patch));
+            OnPropertyChanged(nameof(LiveSetName));
+            OnPropertyChanged(nameof(PatchCount));
+
+            DocumentStatus = result.TslMetadata is not null
+                ? $"TSL GT-1 reconhecido — {result.TslMetadata.Patches.Count:N0} patch(es); parâmetros ainda sem mapeamento semântico validado"
+                : "INCOMPLETO — estrutura não reconhecida; conteúdo preservado como opaco";
 
             RawRecords.Clear();
             foreach (var record in document.UnparsedRecords)
@@ -114,7 +142,7 @@ public sealed class PresetImportViewModel : ObservableObject
                 if (!Diagnostics.Contains(warning))
                     Diagnostics.Add(warning);
 
-            StatusMessage = "Importação concluída. O arquivo de origem não foi alterado; nenhum preset foi decodificado ou gravado.";
+            StatusMessage = result.TslMetadata is not null\n                ? "LiveSet lido em modo somente leitura. Metadados identificados; nenhum preset foi gravado e os bytes originais foram preservados."\n                : "Arquivo lido em modo somente leitura; estrutura não reconhecida e bytes originais preservados.";
         }
         catch (Exception exception) when (exception is IOException
             or UnauthorizedAccessException or ArgumentException or NotSupportedException)
