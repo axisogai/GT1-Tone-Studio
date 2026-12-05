@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>GT1.Editor.App</RootNamespace>
+    <AssemblyName>GT1-Tone-Studio</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../GT1.Editor.Presets/GT1.Editor.Presets.csproj" />
+    <ProjectReference Include="../GT1.Editor.Infrastructure/GT1.Editor.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
