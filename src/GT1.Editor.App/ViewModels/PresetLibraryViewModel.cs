@@ -18,6 +18,7 @@ public sealed class PresetLibraryViewModel : ObservableObject
     {
         VisualAudit = new VisualAssetAuditViewModel();
         PresetImport = new PresetImportViewModel();
+        PresetCompare = new PresetCompareViewModel();
         RefreshCommand = new AsyncRelayCommand(RefreshAsync, () => !IsBusy);
         SelectVisibleCommand = new RelayCommand(SelectVisible);
         ClearSelectionCommand = new RelayCommand(ClearSelection);
@@ -25,6 +26,7 @@ public sealed class PresetLibraryViewModel : ObservableObject
 
     public VisualAssetAuditViewModel VisualAudit { get; }
     public PresetImportViewModel PresetImport { get; }
+    public PresetCompareViewModel PresetCompare { get; }
 
     public ObservableCollection<PresetLibraryItemViewModel> Items { get; } = [];
     public ObservableCollection<PresetLibraryGroupViewModel> Groups { get; } = [];
