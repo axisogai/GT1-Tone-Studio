@@ -64,6 +64,11 @@
 - xUnit tests cover valid structure, invalid signature, CRC corruption, truncation, invalid dimensions and trailing data. Tests remain unexecuted locally.
 - xUnit tests added for all 38 current manifest entries, category totals, empty/unreviewed mappings, duplicate IDs, unsafe policy and approval/evidence requirements. These tests are committed but have not yet been executed in a local .NET environment.
 
+
+- The WPF `Importar preset` tab now presents a bounded raw hex dump (up to 256 bytes), distinct-byte count and longest adjacent repeated-byte run, using `PresetBinaryInspector`. These are descriptive byte statistics only; they do not infer GT-1 fields or structures.
+- GitHub Actions run #52 passed Restore, Build and Test after correcting the nested folder-group `DataTemplate` markup.
+- Raw inspection metrics are now exposed in the import view; CI validation for this latest UI change is pending.
+
 ## Deliberately not implemented yet
 
 - A GT-1 binary parser or writer. The exact record layout and checksum/length behavior must be established from user-supplied preset files and verified fixtures before writing.
