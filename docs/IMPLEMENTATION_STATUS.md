@@ -41,6 +41,10 @@
 - A dedicated `GT1.Editor.Infrastructure` project now loads the visual asset manifest and binding registry independently of the GT-1 domain model.
 - Visual asset loading validates schema-version agreement, required metadata, unique asset IDs/filenames, supported categories, fallback definitions and the safety policy.
 - Binding validation rejects unknown asset IDs, invalid relationship/approval/view values, exact matches without approval and approved mappings without evidence. Unapproved mappings are surfaced as non-selectable warnings.
+- A read-only visual asset path resolver now resolves PNG filenames only beneath an explicitly configured local asset directory; manifest source paths are never used as filesystem paths.
+- The resolver rejects traversal/directory components and non-PNG names, and reports missing files so the UI can use a generic fallback without failing preset editing.
+- Asset view metadata now validates the current `unverified` value used by the manifest.
+- xUnit tests added for safe resolution, missing assets, traversal rejection and ignoring manifest source paths. Tests remain unexecuted locally.
 - xUnit tests added for all 38 current manifest entries, category totals, empty/unreviewed mappings, duplicate IDs, unsafe policy and approval/evidence requirements. These tests are committed but have not yet been executed in a local .NET environment.
 
 ## Deliberately not implemented yet
