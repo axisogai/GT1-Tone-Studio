@@ -15,6 +15,10 @@ public static class PresetLibraryPresentationService
         ArgumentNullException.ThrowIfNull(index);
 
         var result = PresetLibraryQueryService.Query(index, query, selectedPaths);
+        var totalMatchingCount = selectedPaths is null
+            ? result.TotalCount
+            : PresetLibraryQueryService.Query(index, query).TotalCount;
+
         var duplicateCounts = index.Files
             .GroupBy(entry => (entry.Length, entry.Sha256))
             .Where(group => group.Count() > 1)
@@ -60,7 +64,7 @@ public static class PresetLibraryPresentationService
         return new PresetLibraryPresentationResult(
             rows,
             groups,
-            result.TotalCount,
+            totalMatchingCount,
             result.Skip,
             result.Take,
             groupByFolder);
