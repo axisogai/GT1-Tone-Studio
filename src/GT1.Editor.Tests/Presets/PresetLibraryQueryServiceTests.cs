@@ -6,12 +6,12 @@ namespace GT1.Editor.Tests.Presets;
 public sealed class PresetLibraryQueryServiceTests
 {
     private static PresetLibraryIndex CreateIndex() => new(
-        1, @"C:\\Presets", "*.TSL", false, DateTimeOffset.UtcNow,
+        1, @"C:\Presets", "*.TSL", false, DateTimeOffset.UtcNow,
         [
-            new(@"C:\\Presets\\Alpha.TSL", "Alpha.TSL", 100, 10, "AAAA"),
-            new(@"C:\\Presets\\Beta.TSL", "Beta.TSL", 200, 20, "BBBB"),
-            new(@"C:\\Presets\\Copy.TSL", "Copy.TSL", 100, 30, "AAAA"),
-            new(@"C:\\Presets\\Notes.txt", "Notes.txt", 50, 40, "CCCC")
+            new(@"C:\Presets\Alpha.TSL", "Alpha.TSL", 100, 10, "AAAA"),
+            new(@"C:\Presets\Beta.TSL", "Beta.TSL", 200, 20, "BBBB"),
+            new(@"C:\Presets\Copy.TSL", "Copy.TSL", 100, 30, "AAAA"),
+            new(@"C:\Presets\Notes.txt", "Notes.txt", 50, 40, "CCCC")
         ]);
 
     [Fact]
@@ -48,9 +48,9 @@ public sealed class PresetLibraryQueryServiceTests
         var index = CreateIndex();
         var selected = new HashSet<string>(StringComparer.Ordinal)
         {
-            @"C:\\Presets\\Alpha.TSL",
-            @"C:\\Presets\\Beta.TSL",
-            @"C:\\Presets\\Copy.TSL"
+            @"C:\Presets\Alpha.TSL",
+            @"C:\Presets\Beta.TSL",
+            @"C:\Presets\Copy.TSL"
         };
 
         var result = PresetLibraryQueryService.Query(index,
