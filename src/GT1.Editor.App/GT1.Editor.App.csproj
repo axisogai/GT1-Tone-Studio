@@ -7,6 +7,10 @@
     <AssemblyName>GT1-Tone-Studio</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <Content Include="../../data/assets/*.json">
+      <Link>data/assets/%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <ProjectReference Include="../GT1.Editor.Presets/GT1.Editor.Presets.csproj" />
     <ProjectReference Include="../GT1.Editor.Infrastructure/GT1.Editor.Infrastructure.csproj" />
   </ItemGroup>
