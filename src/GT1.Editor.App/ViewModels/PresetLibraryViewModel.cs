@@ -104,9 +104,17 @@ public sealed class PresetLibraryViewModel : ObservableObject
             _selection.Clear();
             ApplyQuery();
 
-            StatusMessage = $"Indexação concluída: {result.Index.Files.Count} arquivo(s), " +
-                $"{result.HashedFileCount} hash(s) calculado(s), {result.ReusedHashCount} reutilizado(s), " +
-                $"{result.Inventory.DuplicateGroups.Count} grupo(s) duplicado(s).";
+            if (result.Index.Files.Count == 0)
+            {
+                StatusMessage = $"Nenhum arquivo .TSL foi encontrado em: {Path.GetFullPath(DirectoryPath)}. " +
+                    "Use 'Escolher pasta...' para apontar para a pasta que contém os presets.";
+            }
+            else
+            {
+                StatusMessage = $"Indexação concluída: {result.Index.Files.Count} arquivo(s), " +
+                    $"{result.HashedFileCount} hash(s) calculado(s), {result.ReusedHashCount} reutilizado(s), " +
+                    $"{result.Inventory.DuplicateGroups.Count} grupo(s) duplicado(s).";
+            }
             OnPropertyChanged(nameof(SelectedCount));
         }
         catch (Exception exception) when (exception is IOException
