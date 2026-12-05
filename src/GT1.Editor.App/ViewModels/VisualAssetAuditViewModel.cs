@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.IO;
 using GT1.Editor.Infrastructure.VisualAssets;
 
 namespace GT1.Editor.App.ViewModels;
