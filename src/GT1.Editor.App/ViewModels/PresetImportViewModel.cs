@@ -3,6 +3,7 @@ using System.IO;
 using System.Security.Cryptography;
 using Microsoft.Win32;
 using GT1.Editor.Presets.Parsing;
+using GT1.Editor.Presets.Inspection;
 
 namespace GT1.Editor.App.ViewModels;
 
@@ -30,6 +31,8 @@ public sealed class PresetImportViewModel : ObservableObject
     private string _sha256 = "—";
     private string _hexPreview = "—";
     private string _parserVersion = "—";
+    private string _distinctByteValues = "—";
+    private string _longestRun = "—";
     private string _documentStatus = "Nenhum arquivo importado.";
     private string _statusMessage = "Selecione um arquivo .TSL para análise local.";
     private bool _isBusy;
@@ -48,6 +51,8 @@ public sealed class PresetImportViewModel : ObservableObject
     public string Sha256 { get => _sha256; private set => SetProperty(ref _sha256, value); }
     public string HexPreview { get => _hexPreview; private set => SetProperty(ref _hexPreview, value); }
     public string ParserVersion { get => _parserVersion; private set => SetProperty(ref _parserVersion, value); }
+    public string DistinctByteValues { get => _distinctByteValues; private set => SetProperty(ref _distinctByteValues, value); }
+    public string LongestRun { get => _longestRun; private set => SetProperty(ref _longestRun, value); }
     public string DocumentStatus { get => _documentStatus; private set => SetProperty(ref _documentStatus, value); }
     public string StatusMessage { get => _statusMessage; private set => SetProperty(ref _statusMessage, value); }
 
@@ -85,11 +90,12 @@ public sealed class PresetImportViewModel : ObservableObject
             FilePath = dialog.FileName;
             FileSize = $"{document.SourceBytes.Length:N0} bytes";
             Sha256 = Convert.ToHexString(SHA256.HashData(document.SourceBytes.Span));
-            var previewLength = Math.Min(128, document.SourceBytes.Length);
-            HexPreview = previewLength == 0
-                ? "(arquivo vazio)"
-                : string.Join(" ", document.SourceBytes.Span[..previewLength].ToArray().Select(value => value.ToString("X2")))
-                    + (previewLength < document.SourceBytes.Length ? " … (prévia limitada a 128 bytes)" : string.Empty);
+            var binaryReport = PresetBinaryInspector.Inspect(document.SourceBytes, maxDumpBytes: 256);
+            HexPreview = string.IsNullOrEmpty(binaryReport.HexDump) ? "(arquivo vazio)" : binaryReport.HexDump;
+            DistinctByteValues = binaryReport.DistinctByteValues.ToString("N0");
+            LongestRun = binaryReport.LongestRepeatedByteValue is byte repeatedValue
+                ? $"{binaryReport.LongestRepeatedByteRun:N0} bytes iguais (0x{repeatedValue:X2}) a partir de 0x{binaryReport.LongestRepeatedByteRunOffset:X8}"
+                : "Nenhuma sequência repetida";
             ParserVersion = result.ParserVersion;
             DocumentStatus = document.IsComplete
                 ? "Documento interpretado"
