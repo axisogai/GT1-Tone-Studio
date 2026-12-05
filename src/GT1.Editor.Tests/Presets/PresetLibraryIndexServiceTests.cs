@@ -65,6 +65,26 @@ public sealed class PresetLibraryIndexServiceTests
     }
 
     [Fact]
+    public async Task DoesNotIndexItsOwnIndexFile()
+    {
+        var root = CreateTemporaryDirectory();
+        var indexPath = Path.Combine(root, "library-index.json");
+
+        try
+        {
+            await File.WriteAllBytesAsync(Path.Combine(root, "A.TSL"), [0x01]);
+            var result = await PresetLibraryIndexService.RefreshAsync(root, indexPath);
+
+            Assert.Single(result.Index.Files);
+            Assert.Equal("A.TSL", result.Index.Files[0].FileName);
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task HonorsCancellationWithoutReplacingExistingIndex()
     {
         var root = CreateTemporaryDirectory();
