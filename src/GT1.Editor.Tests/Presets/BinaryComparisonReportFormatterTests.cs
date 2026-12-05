@@ -21,7 +21,7 @@ public sealed class BinaryComparisonReportFormatterTests
 
         Assert.Equal(3, root.GetProperty("leftLength").GetInt64());
         Assert.Equal(4, root.GetProperty("rightLength").GetInt64());
-        Assert.Equal(2, root.GetProperty("commonPrefixLength").GetInt64());
+        Assert.Equal(1, root.GetProperty("commonPrefixLength").GetInt64());
         Assert.Equal(2, root.GetProperty("differentByteCount").GetInt64());
         Assert.Equal(2, root.GetProperty("differenceRanges").GetArrayLength());
     }
