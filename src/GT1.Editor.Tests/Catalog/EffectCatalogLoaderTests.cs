@@ -1,3 +1,4 @@
+using Xunit;
 using GT1.Editor.Effects.Catalog;
 
 namespace GT1.Editor.Tests.Catalog;
