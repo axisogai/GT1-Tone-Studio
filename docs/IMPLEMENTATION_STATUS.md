@@ -9,8 +9,11 @@
 - Preset parser and serializer interfaces establish a local-only boundary.
 - Read-only raw binary inspector reports file size, SHA-256, bounded hex dump, distinct byte values and longest adjacent repeated-byte run. It makes no assumptions about GT-1 offsets or record semantics.
 - Local file inspection service reads preset files asynchronously with cancellation support and leaves source files unchanged.
+- Raw binary comparer reports SHA-256 values, common prefix length, differing-byte count and contiguous difference ranges, including file-length differences.
+- Local file comparison service compares two files asynchronously without modifying either source.
 - xUnit coverage added for inspector hash/dump output, repeated-byte runs, truncation, empty input and invalid options.
 - File-service tests cover local file inspection, source-byte preservation, blank paths and cancellation.
+- Binary comparison tests cover identical inputs, grouped adjacent changes, differing file lengths and empty inputs.
 - xUnit test project added with coverage for catalog loading, partial-evidence warnings, duplicate IDs, unknown block references, inverted parameter ranges and malformed JSON.
 
 ## Deliberately not implemented yet
