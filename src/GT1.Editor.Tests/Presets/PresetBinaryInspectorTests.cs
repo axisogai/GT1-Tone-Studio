@@ -64,6 +64,6 @@ public sealed class PresetBinaryInspectorTests
     public void RejectsInvalidOptions(int maxDumpBytes, int bytesPerLine)
     {
         Assert.Throws<ArgumentOutOfRangeException>(
-            () => PresetBinaryInspector.Inspect(new byte[] { 0x01 }, maxDumpBytes, bytesPerLine));
+            () => PresetBinaryInspector.Inspect(new ReadOnlyMemory<byte>(new byte[] { 0x01 }), maxDumpBytes, bytesPerLine));
     }
 }
