@@ -10,6 +10,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GT1.Editor.Presets", "src\G
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GT1.Editor.Tests", "src\GT1.Editor.Tests\GT1.Editor.Tests.csproj", "{8A2C40B1-45A8-4B0C-9B2B-83C0C3FBC004}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GT1.Editor.Infrastructure", "src\\GT1.Editor.Infrastructure\\GT1.Editor.Infrastructure.csproj", "{8A2C40B1-45A8-4B0C-9B2B-83C0C3FBC005}"
+EndProject
 Global
   GlobalSection(SolutionConfigurationPlatforms) = preSolution
     Debug|Any CPU = Debug|Any CPU
