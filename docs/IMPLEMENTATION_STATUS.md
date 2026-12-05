@@ -1,0 +1,23 @@
+# Implementation status
+
+## Implemented in the initial code foundation
+
+- Core immutable-ish domain records and source-byte retention.
+- Effects catalog loader for schema 0.1.0 JSON.
+- Catalog structural validation: required fields, duplicate IDs, block references and numeric ranges.
+- Evidence status is retained; incomplete effect families produce explicit warnings.
+- Preset parser and serializer interfaces establish a local-only boundary.
+
+## Deliberately not implemented yet
+
+- A GT-1 binary parser or writer. The exact record layout and checksum/length behavior must be established from user-supplied preset files and verified fixtures before writing.
+- Device transport, MIDI SysEx, USB/Bluetooth control, and all write operations.
+- Full effect/parameter/enum catalog transcription.
+- WPF user interface, Signal Chain and Studio View.
+
+## Safety invariants
+
+- Imported source bytes are retained separately from interpreted values.
+- Unknown records must remain available for lossless round-trip.
+- No original preset is overwritten by import or analysis.
+- No device write command is sent by this stage.
