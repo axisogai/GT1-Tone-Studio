@@ -15,10 +15,13 @@ public sealed class PresetLibraryViewModel : ObservableObject
 
     public PresetLibraryViewModel()
     {
+        VisualAudit = new VisualAssetAuditViewModel();
         RefreshCommand = new AsyncRelayCommand(RefreshAsync, () => !IsBusy);
         SelectVisibleCommand = new RelayCommand(SelectVisible);
         ClearSelectionCommand = new RelayCommand(ClearSelection);
     }
+
+    public VisualAssetAuditViewModel VisualAudit { get; }
 
     public ObservableCollection<PresetLibraryItemViewModel> Items { get; } = [];
     public ObservableCollection<PresetLibraryGroupViewModel> Groups { get; } = [];
