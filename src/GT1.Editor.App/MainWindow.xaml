@@ -78,7 +78,7 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ID" Binding="{Binding AssetId}" Width="145" />
                             <DataGridTextColumn Header="Arquivo" Binding="{Binding FileName}" Width="*" />
-                            <DataGridTextColumn Header="Arquivo" Binding="{Binding FileStatus}" Width="105" />
+                            <DataGridTextColumn Header="Status local" Binding="{Binding FileStatus}" Width="105" />
                             <DataGridTextColumn Header="PNG" Binding="{Binding PngStatus}" Width="125" />
                             <DataGridTextColumn Header="Dimensões" Binding="{Binding Dimensions}" Width="105" />
                             <DataGridTextColumn Header="Formato" Binding="{Binding Format}" Width="115" />
