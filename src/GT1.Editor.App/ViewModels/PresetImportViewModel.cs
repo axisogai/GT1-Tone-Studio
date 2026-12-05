@@ -27,6 +27,7 @@ public sealed class PresetImportViewModel : ObservableObject
     private string _filePath = string.Empty;
     private string _fileSize = "—";
     private string _sha256 = "—";
+    private string _hexPreview = "—";
     private string _parserVersion = "—";
     private string _documentStatus = "Nenhum arquivo importado.";
     private string _statusMessage = "Selecione um arquivo .TSL para análise local.";
@@ -44,6 +45,7 @@ public sealed class PresetImportViewModel : ObservableObject
     public string FilePath { get => _filePath; private set => SetProperty(ref _filePath, value); }
     public string FileSize { get => _fileSize; private set => SetProperty(ref _fileSize, value); }
     public string Sha256 { get => _sha256; private set => SetProperty(ref _sha256, value); }
+    public string HexPreview { get => _hexPreview; private set => SetProperty(ref _hexPreview, value); }
     public string ParserVersion { get => _parserVersion; private set => SetProperty(ref _parserVersion, value); }
     public string DocumentStatus { get => _documentStatus; private set => SetProperty(ref _documentStatus, value); }
     public string StatusMessage { get => _statusMessage; private set => SetProperty(ref _statusMessage, value); }
@@ -82,6 +84,11 @@ public sealed class PresetImportViewModel : ObservableObject
             FilePath = dialog.FileName;
             FileSize = $"{document.SourceBytes.Length:N0} bytes";
             Sha256 = Convert.ToHexString(SHA256.HashData(document.SourceBytes.Span));
+            var previewLength = Math.Min(128, document.SourceBytes.Length);
+            HexPreview = previewLength == 0
+                ? "(arquivo vazio)"
+                : string.Join(" ", document.SourceBytes.Span[..previewLength].ToArray().Select(value => value.ToString("X2")))
+                    + (previewLength < document.SourceBytes.Length ? " … (prévia limitada a 128 bytes)" : string.Empty);
             ParserVersion = result.ParserVersion;
             DocumentStatus = document.IsComplete
                 ? "Documento interpretado"
