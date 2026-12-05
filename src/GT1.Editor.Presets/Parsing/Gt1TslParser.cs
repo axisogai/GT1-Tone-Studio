@@ -122,10 +122,15 @@ public sealed class Gt1TslParser : IPresetParser
         Add("Preamp B", "preamp_b_on_off", "preamp_b_type");
         Add("FX1", "fx1_on_off", "fx1_fx_type");
         Add("FX2", "fx2_on_off", "fx2_fx_type");
+        Add("Chorus", "chorus_on_off", null);
+        Add("Compressor", "comp_on_off", "comp_type");
+        Add("Delay", "delay_on_off", "delay_type");
+        Add("OD/DS", "od_ds_on_off", "od_ds_type");
         Add("EQ", "eq_on_off", null);
         Add("Pedal FX", "pedal_fx_on_off", null);
         Add("Noise Suppressor 1", "ns1_on_off", null);
         Add("Noise Suppressor 2", "ns2_on_off", null);
+        Add("Send/Return", "send_return_on_off", null);
         Add("Reverb", "reverb_on_off", "reverb_type", new Dictionary<int, string>
         {
             [0] = "Ambience", [1] = "Room", [2] = "Hall 1", [3] = "Hall 2",
