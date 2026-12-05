@@ -118,8 +118,11 @@ public sealed class VisualAssetCatalogLoader
             "originalAssetsAreImmutable"
         })
         {
-            if (!policy.TryGetProperty(name, out var value) || value.ValueKind != JsonValueKind.True &&
-                !(name == "unapprovedAssetsAreSelectable" && value.ValueKind == JsonValueKind.False))
+            var expectedValue = name == "unapprovedAssetsAreSelectable"
+                ? JsonValueKind.False
+                : JsonValueKind.True;
+
+            if (!policy.TryGetProperty(name, out var value) || value.ValueKind != expectedValue)
                 throw new InvalidDataException($"Visual asset policy '{name}' is missing or unsafe.");
         }
     }
