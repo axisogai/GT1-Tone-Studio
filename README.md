@@ -12,9 +12,12 @@ Aplicativo Windows independente para edição local de patches do BOSS GT-1.
 ## Estado do projeto
 A fundação de domínio e serviços locais está implementada, junto de uma primeira janela WPF para indexar, pesquisar, filtrar e selecionar presets locais. O codec GT-1, editor de parâmetros, Signal Chain, Studio View e comunicação com o equipamento ainda dependem de validação técnica.
 
+## Requisito de desenvolvimento
+- .NET 10 SDK (LTS).
+- Windows com suporte a WPF.
 
 ## Executar a aplicação WPF (Windows)
-Com o .NET 8 SDK instalado, abra um terminal na raiz do repositório e execute:
+Com o .NET 10 SDK instalado, abra um terminal na raiz do repositório e execute:
 
 ```powershell
 dotnet run --project .\src\GT1.Editor.App\GT1.Editor.App.csproj
