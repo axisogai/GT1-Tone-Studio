@@ -16,6 +16,9 @@
 - Binary comparison tests cover identical inputs, grouped adjacent changes, differing file lengths and empty inputs.
 - xUnit test project added with coverage for catalog loading, partial-evidence warnings, duplicate IDs, unknown block references, inverted parameter ranges and malformed JSON.
 
+- Initial visual asset inventory added at `data/assets/asset-manifest.v1.json`: 38 user-supplied PNG assets from Dropbox `/GT1` (18 amplifiers, 18 pedals/processors, 2 expression pedals).
+- Visual asset preservation/audit workflow documented in `docs/VISUAL_ASSET_PIPELINE.md`; pixel-level metadata and GT-1 effect mapping are intentionally still pending.
+
 ## Deliberately not implemented yet
 
 - A GT-1 binary parser or writer. The exact record layout and checksum/length behavior must be established from user-supplied preset files and verified fixtures before writing.
