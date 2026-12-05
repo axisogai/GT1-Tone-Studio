@@ -48,6 +48,9 @@
 - The resolver rejects traversal/directory components and non-PNG names, and reports missing files so the UI can use a generic fallback without failing preset editing.
 - Asset view metadata now validates the current `unverified` value used by the manifest.
 - xUnit tests added for safe resolution, missing assets, traversal rejection and ignoring manifest source paths. Tests remain unexecuted locally.
+- A dedicated "Assets visuais" tab is now connected to the WPF shell through a separate visual-audit view model; it lets the user enter the local PNG folder, run the audit asynchronously and review per-file status, PNG structure, dimensions, format, size and diagnostics alongside aggregate counts.
+- The app project copies the versioned asset manifest and visual binding registry into its output directory so the UI loads the same validated catalog as the infrastructure layer. The Dropbox asset directory remains user-configurable and is never assumed.
+- The visual audit tab is read-only and does not alter source images, preset data or effect mappings. UI integration is committed but has not yet been compiled or manually exercised on Windows.
 - A read-only visual asset catalog auditor now combines safe path resolution and PNG structural inspection, returning one diagnostic entry per manifest asset without stopping when a file is missing or its filename is unsafe.
 - Aggregate visual audit counts distinguish total assets, available files, missing files, invalid paths, structurally valid PNGs and structurally invalid PNGs. Per-file metadata includes dimensions, bit depth, color type, byte length and chunk count where available.
 - xUnit tests added for mixed valid/missing/invalid assets, independent per-entry results, aggregate counts and empty catalogs. Tests remain unexecuted locally; the auditor has not yet been run against the user's Dropbox asset directory.
