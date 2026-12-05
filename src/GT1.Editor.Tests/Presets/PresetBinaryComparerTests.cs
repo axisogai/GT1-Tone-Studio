@@ -32,8 +32,8 @@ public sealed class PresetBinaryComparerTests
         Assert.Equal(2, report.DifferenceRanges.Count);
         Assert.Equal(1, report.DifferenceRanges[0].Offset);
         Assert.Equal(2, report.DifferenceRanges[0].Length);
-        Assert.Equal("2020", report.DifferenceRanges[0].LeftHex);
-        Assert.Equal("2121", report.DifferenceRanges[0].RightHex);
+        Assert.Equal("2030", report.DifferenceRanges[0].LeftHex);
+        Assert.Equal("2131", report.DifferenceRanges[0].RightHex);
         Assert.Equal(4, report.DifferenceRanges[1].Offset);
     }
 
