@@ -202,6 +202,39 @@
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
+            <TabItem Header="Comparar presets">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <TextBlock Text="Comparação binária local" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="Selecione exatamente dois arquivos .TSL na janela de arquivos (Ctrl+clique). A comparação lê os arquivos e não os modifica. Offsets e bytes são observações brutas; não representam campos GT-1 decodificados."
+                                   TextWrapping="Wrap" Margin="0,6,0,12" />
+                        <Button Content="Selecionar dois presets e comparar"
+                                Command="{Binding PresetCompare.CompareCommand}"
+                                HorizontalAlignment="Left" Padding="14,7" />
+                        <TextBlock Text="{Binding PresetCompare.Summary}" TextWrapping="Wrap"
+                                   Margin="0,10,0,8" FontWeight="SemiBold" />
+                        <TextBlock Text="Arquivo A" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding PresetCompare.LeftPath}" TextWrapping="Wrap" />
+                        <TextBlock Text="SHA-256 A" FontWeight="SemiBold" Margin="0,4,0,0" />
+                        <TextBlock Text="{Binding PresetCompare.LeftSha256}" TextWrapping="Wrap" />
+                        <TextBlock Text="Arquivo B" FontWeight="SemiBold" Margin="0,8,0,0" />
+                        <TextBlock Text="{Binding PresetCompare.RightPath}" TextWrapping="Wrap" />
+                        <TextBlock Text="SHA-256 B" FontWeight="SemiBold" Margin="0,4,0,0" />
+                        <TextBlock Text="{Binding PresetCompare.RightSha256}" TextWrapping="Wrap" />
+                        <TextBlock Text="Intervalos de diferenças (hexadecimal)" FontWeight="SemiBold" Margin="0,12,0,4" />
+                        <DataGrid ItemsSource="{Binding PresetCompare.Differences}" IsReadOnly="True"
+                                  AutoGenerateColumns="False" CanUserAddRows="False" MinHeight="180"
+                                  MaxHeight="360">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Offset" Binding="{Binding Offset}" Width="110" />
+                                <DataGridTextColumn Header="Comprimento" Binding="{Binding Length}" Width="100" />
+                                <DataGridTextColumn Header="Arquivo A" Binding="{Binding LeftHex}" Width="*" />
+                                <DataGridTextColumn Header="Arquivo B" Binding="{Binding RightHex}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
         </TabControl>
     </DockPanel>
 </Window>
