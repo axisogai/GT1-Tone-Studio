@@ -63,7 +63,10 @@ public sealed class PresetImportViewModel : ObservableObject
 
     public AsyncRelayCommand ImportCommand { get; }
     public ObservableCollection<PresetRawRecordRowViewModel> RawRecords { get; } = [];
-    public ObservableCollection<string> Diagnostics { get; } = [];\n    public ObservableCollection<Gt1TslPatchRowViewModel> Patches { get; } = [];\n    public string LiveSetName { get; private set; } = "—";\n    public string PatchCount { get; private set; } = "—";
+    public ObservableCollection<string> Diagnostics { get; } = [];
+    public ObservableCollection<Gt1TslPatchRowViewModel> Patches { get; } = [];
+    public string LiveSetName { get; private set; } = "—";
+    public string PatchCount { get; private set; } = "—";
 
     public string FilePath { get => _filePath; private set => SetProperty(ref _filePath, value); }
     public string FileSize { get => _fileSize; private set => SetProperty(ref _fileSize, value); }
@@ -142,7 +145,9 @@ public sealed class PresetImportViewModel : ObservableObject
                 if (!Diagnostics.Contains(warning))
                     Diagnostics.Add(warning);
 
-            StatusMessage = result.TslMetadata is not null\n                ? "LiveSet lido em modo somente leitura. Metadados identificados; nenhum preset foi gravado e os bytes originais foram preservados."\n                : "Arquivo lido em modo somente leitura; estrutura não reconhecida e bytes originais preservados.";
+            StatusMessage = result.TslMetadata is not null
+                ? "LiveSet lido em modo somente leitura. Metadados identificados; nenhum preset foi gravado e os bytes originais foram preservados."
+                : "Arquivo lido em modo somente leitura; estrutura não reconhecida e bytes originais preservados.";
         }
         catch (Exception exception) when (exception is IOException
             or UnauthorizedAccessException or ArgumentException or NotSupportedException)
