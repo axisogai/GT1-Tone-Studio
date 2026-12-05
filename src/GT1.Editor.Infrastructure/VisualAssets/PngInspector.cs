@@ -67,15 +67,17 @@ public sealed class PngInspector
         var seenEnd = false;
         var seenPalette = false;
         var buffer = new byte[BufferSize];
+        var chunkHeader = new byte[8];
+        var ihdr = new byte[13];
+        var crcBytes = new byte[4];
 
         while (stream.Position < fileLength)
         {
-            Span<byte> chunkHeader = stackalloc byte[8];
             if (!ReadExactly(stream, chunkHeader))
                 return Invalid(fileLength, chunkCount, "Truncated PNG chunk header.");
 
-            var length = BinaryPrimitives.ReadUInt32BigEndian(chunkHeader[..4]);
-            var typeBytes = chunkHeader[4..8];
+            var length = BinaryPrimitives.ReadUInt32BigEndian(chunkHeader.AsSpan(0, 4));
+            var typeBytes = chunkHeader.AsSpan(4, 4);
             if (!IsChunkTypeValid(typeBytes))
                 return Invalid(fileLength, chunkCount, "Invalid PNG chunk type.");
             var type = Encoding.ASCII.GetString(typeBytes);
@@ -91,12 +93,11 @@ public sealed class PngInspector
             {
                 if (seenHeader || chunkCount != 1 || length != 13)
                     return Invalid(fileLength, chunkCount, "IHDR must be the first chunk and contain exactly 13 bytes.");
-                Span<byte> ihdr = stackalloc byte[13];
                 if (!ReadExactly(stream, ihdr))
                     return Invalid(fileLength, chunkCount, "Truncated IHDR chunk.");
                 crc = UpdateCrc(crc, ihdr);
-                width = BinaryPrimitives.ReadUInt32BigEndian(ihdr[..4]);
-                height = BinaryPrimitives.ReadUInt32BigEndian(ihdr[4..8]);
+                width = BinaryPrimitives.ReadUInt32BigEndian(ihdr.AsSpan(0, 4));
+                height = BinaryPrimitives.ReadUInt32BigEndian(ihdr.AsSpan(4, 4));
                 bitDepth = ihdr[8];
                 colorType = ihdr[9];
                 interlace = ihdr[12];
@@ -146,7 +147,6 @@ public sealed class PngInspector
                 }
             }
 
-            Span<byte> crcBytes = stackalloc byte[4];
             if (!ReadExactly(stream, crcBytes))
                 return Invalid(fileLength, chunkCount, $"Missing CRC for chunk {type}.");
             crc ^= 0xFFFFFFFFu;
