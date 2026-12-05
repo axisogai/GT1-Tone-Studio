@@ -55,7 +55,8 @@ public sealed class Gt1TslParser : IPresetParser
                     parameters is JsonElement parameterObject && parameterObject.ValueKind == JsonValueKind.Object
                         ? parameterObject.EnumerateObject().Count()
                         : 0,
-                    positionCount));
+                    positionCount,
+                    ReadActiveEffects(parameters)));
                 index++;
             }
 
@@ -111,6 +112,56 @@ public sealed class Gt1TslParser : IPresetParser
         return new PresetParseResult(document, Version, warnings);
     }
 
+    private static IReadOnlyList<Gt1TslEffectSummary> ReadActiveEffects(JsonElement? parameters)
+    {
+        if (parameters is not JsonElement p || p.ValueKind != JsonValueKind.Object)
+            return Array.Empty<Gt1TslEffectSummary>();
+
+        var effects = new List<Gt1TslEffectSummary>();
+        Add("Preamp A", "preamp_a_on_off", "preamp_a_type");
+        Add("Preamp B", "preamp_b_on_off", "preamp_b_type");
+        Add("FX1", "fx1_on_off", "fx1_fx_type");
+        Add("FX2", "fx2_on_off", "fx2_fx_type");
+        Add("EQ", "eq_on_off", null);
+        Add("Pedal FX", "pedal_fx_on_off", null);
+        Add("Noise Suppressor 1", "ns1_on_off", null);
+        Add("Noise Suppressor 2", "ns2_on_off", null);
+        Add("Reverb", "reverb_on_off", "reverb_type", new Dictionary<int, string>
+        {
+            [0] = "Ambience", [1] = "Room", [2] = "Hall 1", [3] = "Hall 2",
+            [4] = "Plate", [5] = "Spring", [6] = "Modulate", [7] = "Delay"
+        });
+        return effects;
+
+        void Add(string module, string enabledKey, string? typeKey,
+            IReadOnlyDictionary<int, string>? knownTypes = null)
+        {
+            if (!TryGetInt(p, enabledKey, out var enabled) || enabled == 0)
+                return;
+
+            int? typeValue = typeKey is not null && TryGetInt(p, typeKey, out var value)
+                ? value
+                : null;
+            var effectName = typeValue is int id && knownTypes is not null && knownTypes.TryGetValue(id, out var known)
+                ? known
+                : typeValue is int rawType ? $"Tipo {rawType} (mapeamento pendente)" : module;
+
+            effects.Add(new Gt1TslEffectSummary(module, effectName, typeValue));
+        }
+    }
+
+    private static bool TryGetInt(JsonElement parent, string name, out int value)
+    {
+        value = 0;
+        if (parent.ValueKind != JsonValueKind.Object || !parent.TryGetProperty(name, out var element))
+            return false;
+        if (element.ValueKind == JsonValueKind.Number && element.TryGetInt32(out value))
+            return true;
+        if (element.ValueKind == JsonValueKind.True) { value = 1; return true; }
+        if (element.ValueKind == JsonValueKind.False) { value = 0; return true; }
+        return false;
+    }
+
     private static JsonElement? GetObject(JsonElement parent, string name) =>
         parent.ValueKind == JsonValueKind.Object &&
         parent.TryGetProperty(name, out var value) &&
@@ -138,4 +189,10 @@ public sealed record Gt1TslPatchSummary(
     string? Category,
     string? Subcategory,
     int ParameterFieldCount,
-    int ChainPositionCount);
+    int ChainPositionCount,
+    IReadOnlyList<Gt1TslEffectSummary> ActiveEffects);
+
+public sealed record Gt1TslEffectSummary(
+    string Module,
+    string EffectName,
+    int? TypeValue);
