@@ -25,6 +25,10 @@ public sealed class Gt1TslParserTests
               "params": {
                 "patchname": "Clean",
                 "chainParams": { "positionList": [1,2,3,4] },
+                "reverb_on_off": 1,
+                "reverb_type": 0,
+                "ns1_on_off": 1,
+                "fx1_on_off": 0,
                 "level": 50
               }
             }
@@ -42,8 +46,10 @@ public sealed class Gt1TslParserTests
         Assert.Equal("Clean", patch.Name);
         Assert.Equal("U01", patch.PatchNumber);
         Assert.Equal("STUDIO", patch.Category);
-        Assert.Equal(3, patch.ParameterFieldCount);
+        Assert.Equal(7, patch.ParameterFieldCount);
         Assert.Equal(4, patch.ChainPositionCount);
+        Assert.Equal(new[] { "Ambience", "Noise Suppressor 1" },
+            patch.ActiveEffects.Select(effect => effect.EffectName));
         Assert.False(result.Document.IsComplete);
         Assert.Empty(result.Document.Blocks);
         Assert.Equal(bytes, result.Document.SourceBytes.ToArray());
