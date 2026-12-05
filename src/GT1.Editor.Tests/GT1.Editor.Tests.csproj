@@ -15,6 +15,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../GT1.Editor.Effects/GT1.Editor.Effects.csproj" />
+    <ProjectReference Include="../GT1.Editor.Presets/GT1.Editor.Presets.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../../data/catalog/gt1-catalog.v0.1.json" Link="Fixtures/gt1-catalog.v0.1.json" CopyToOutputDirectory="PreserveNewest" />
