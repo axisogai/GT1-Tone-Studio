@@ -190,7 +190,7 @@
                                 <DataTemplate>
                                     <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,2" />
                                 </DataTemplate>
-                            </DataTemplate>
+                            </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </StackPanel>
                 </ScrollViewer>
