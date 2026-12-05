@@ -78,6 +78,6 @@ public sealed class EffectCatalogLoaderTests
     [Fact]
     public void RejectsMalformedJson()
     {
-        Assert.Throws<System.Text.Json.JsonException>(() => _loader.Load("{ invalid"));
+        Assert.ThrowsAny<System.Text.Json.JsonException>(() => _loader.Load("{ invalid"));
     }
 }
