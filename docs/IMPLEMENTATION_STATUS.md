@@ -26,6 +26,9 @@
 - xUnit tests added for first-run hashing, cache reuse, changed/new/removed files and cancellation preserving the previous index.
 - Local library query service supports case-insensitive name/path/hash search, extension and file-size filters, duplicate-only/non-duplicate filtering, selected-path filtering, deterministic sorting and paging without reopening or modifying preset files.
 - Query result reports the total match count before paging. Validation rejects negative paging/size values and inverted size ranges.
+- UI-neutral library presentation service maps queried index entries into display rows with relative folder, extension, byte-size label, UTC modification time, SHA-256, duplicate flag/count and selected state. It can also group the current page by folder; the service remains independent of WPF and never opens preset files.
+- In-memory library selection state supports select, deselect, toggle, select-many/select-visible, clear and independent snapshots keyed by full path. Selection is only UI state and does not trigger file operations.
+- xUnit tests added for folder grouping, relative paths, duplicate indicators, display-size labels, query/selection projection and selection-state behavior. These tests are committed but have not yet been executed.
 - xUnit tests added for search, combined filters, duplicate detection, selection, sorting, paging and invalid query arguments.
 - xUnit test project added with coverage for catalog loading, partial-evidence warnings, duplicate IDs, unknown block references, inverted parameter ranges and malformed JSON.
 
