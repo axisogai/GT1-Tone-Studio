@@ -21,6 +21,9 @@
 - Report tests cover JSON fields/ranges, text offsets/disclaimer and local UTF-8 exports.
 - Directory inventory tests cover totals, deterministic file ordering, exact duplicate detection, search patterns, recursion, missing directories and cancellation.
 - Inventory report tests cover JSON data, readable duplicate summaries and UTF-8 export without BOM.
+- Persistent local preset library index stores versioned file metadata and SHA-256 hashes in a separate JSON file; unchanged files reuse cached hashes when path, length and last-write timestamp match, while added/changed files are rehashed and removed files disappear from the refreshed index.
+- Library index refresh rebuilds duplicate-aware inventory, supports cancellation, and writes the index through a temporary file followed by replacement only after a complete scan. The preset source files are never modified.
+- xUnit tests added for first-run hashing, cache reuse, changed/new/removed files and cancellation preserving the previous index.
 - xUnit test project added with coverage for catalog loading, partial-evidence warnings, duplicate IDs, unknown block references, inverted parameter ranges and malformed JSON.
 
 - Initial visual asset inventory added at `data/assets/asset-manifest.v1.json`: 38 user-supplied PNG assets from Dropbox `/GT1` (18 amplifiers, 18 pedals/processors, 2 expression pedals).
