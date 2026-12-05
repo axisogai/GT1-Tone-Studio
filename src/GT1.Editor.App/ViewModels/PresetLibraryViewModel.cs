@@ -144,12 +144,18 @@ public sealed class PresetLibraryViewModel : ObservableObject
                 SortBy = PresetLibrarySortField.Name
             };
 
+            // selectedPaths in the presentation service is a FILTER, not merely
+            // a selection marker. Passing the current selection here made the
+            // initial empty selection hide every preset from the library.
             var presentation = PresetLibraryPresentationService.Build(
-                _index, query, _selection.Snapshot(), groupByFolder: true);
+                _index, query, selectedPaths: null, groupByFolder: true);
 
             Items.Clear();
             foreach (var item in presentation.Items)
-                Items.Add(new PresetLibraryItemViewModel(item, OnItemSelectionChanged));
+            {
+                var row = item with { IsSelected = _selection.IsSelected(item.FullPath) };
+                Items.Add(new PresetLibraryItemViewModel(row, OnItemSelectionChanged));
+            }
 
             Groups.Clear();
             foreach (var group in presentation.Groups)
