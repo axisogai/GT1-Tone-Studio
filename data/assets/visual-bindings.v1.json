@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "GT1-Tone-Studio",
+  "manifest": "asset-manifest.v1.json",
+  "policy": {
+    "domainStateIsAuthoritative": true,
+    "assetMappingRequiresApproval": true,
+    "realWorldProductNameIsNotGt1EffectEvidence": true,
+    "unapprovedAssetsAreSelectable": false,
+    "originalAssetsAreImmutable": true
+  },
+  "fallbacks": {
+    "amplifier": "builtin:amplifier-generic",
+    "pedal": "builtin:pedal-generic",
+    "processor": "builtin:processor-generic",
+    "expression-pedal": "builtin:expression-generic",
+    "unknown": "builtin:effect-generic"
+  },
+  "bindings": []
+}
