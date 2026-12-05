@@ -132,6 +132,62 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
             </TabItem>
+            <TabItem Header="Importar preset">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <TextBlock Text="Análise local de preset" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="A importação atual preserva os bytes originais como dados opacos. Ainda não interpreta nomes, efeitos, parâmetros ou valores do formato GT-1."
+                                   TextWrapping="Wrap" Margin="0,6,0,12" />
+                        <Button Content="Selecionar arquivo .TSL e importar"
+                                Command="{Binding PresetImport.ImportCommand}"
+                                HorizontalAlignment="Left" Padding="14,7" />
+                        <TextBlock Text="{Binding PresetImport.StatusMessage}" TextWrapping="Wrap"
+                                   Margin="0,10,0,8" FontWeight="SemiBold" />
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="Arquivo:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding PresetImport.FilePath}" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="1" Text="Tamanho:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding PresetImport.FileSize}" />
+                            <TextBlock Grid.Row="2" Text="SHA-256:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding PresetImport.Sha256}" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="3" Text="Parser:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding PresetImport.ParserVersion}" />
+                            <TextBlock Grid.Row="4" Text="Estado:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding PresetImport.DocumentStatus}"
+                                       TextWrapping="Wrap" Foreground="#A14B20" />
+                        </Grid>
+                        <TextBlock Text="Registros preservados sem interpretação" FontWeight="SemiBold" Margin="0,4,0,4" />
+                        <DataGrid ItemsSource="{Binding PresetImport.RawRecords}" IsReadOnly="True"
+                                  AutoGenerateColumns="False" CanUserAddRows="False" Height="150">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Índice" Binding="{Binding Index}" Width="65" />
+                                <DataGridTextColumn Header="Offset" Binding="{Binding Offset}" Width="110" />
+                                <DataGridTextColumn Header="Bytes" Binding="{Binding Length}" Width="80" />
+                                <DataGridTextColumn Header="Diagnóstico" Binding="{Binding Diagnostic}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Text="Diagnósticos" FontWeight="SemiBold" Margin="0,10,0,4" />
+                        <ItemsControl ItemsSource="{Binding PresetImport.Diagnostics}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,2" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
         </TabControl>
     </DockPanel>
 </Window>
