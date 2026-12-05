@@ -13,7 +13,7 @@ public sealed class PresetBinaryInspectorTests
         var report = PresetBinaryInspector.Inspect(source);
 
         Assert.Equal(4, report.Length);
-        Assert.Equal("7051E29EE147CBD5A87D1A247C761F575A9AC52368FC510CFE57BF66937FF1D", report.Sha256);
+        Assert.Equal("7051E29EE147CBD5A87D1A247C761F575A9AC52368FC510CFE57BF66937FF1D9", report.Sha256);
         Assert.Contains("00000000", report.HexDump);
         Assert.Contains("41 42 00 FF", report.HexDump);
         Assert.Equal(4, report.DistinctByteValues);
@@ -40,7 +40,7 @@ public sealed class PresetBinaryInspectorTests
         var report = PresetBinaryInspector.Inspect(source, maxDumpBytes: 3);
 
         Assert.True(report.IsHexDumpTruncated);
-        Assert.Contains("3 byte(s) omitted", report.HexDump);
+        Assert.Contains("2 byte(s) omitted", report.HexDump);
         Assert.DoesNotContain("44 45", report.HexDump);
     }
 
