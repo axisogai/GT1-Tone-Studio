@@ -44,6 +44,7 @@ public static class PresetLibraryIndexService
                 root,
                 searchPattern,
                 recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly)
+            .Where(path => !PathComparer().Equals(Path.GetFullPath(path), indexPath))
             .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
             .ToArray();
 
