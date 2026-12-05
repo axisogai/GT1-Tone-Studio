@@ -84,9 +84,6 @@ public sealed class PngInspector
             if (length > fileLength - stream.Position - 4)
                 return Invalid(fileLength, chunkCount, $"Chunk {type} exceeds the file boundary.");
 
-            var expectedCrc = ReadUInt32(stream);
-            // The CRC follows the chunk data, so restore to the data start.
-            stream.Position -= 4;
             var crc = 0xFFFFFFFFu;
             crc = UpdateCrc(crc, typeBytes);
 
@@ -104,7 +101,7 @@ public sealed class PngInspector
                 colorType = ihdr[9];
                 interlace = ihdr[12];
                 if (width == 0 || height == 0 || !IsValidDepth(bitDepth.Value, colorType.Value) ||
-                    ihdr[10] != 0 || ihdr[11] != 0 || interlace > 1)
+                    ihdr[10] != 0 || ihdr[11] != 0 || ihdr[12] > 1)
                     return Invalid(fileLength, chunkCount, "IHDR contains invalid dimensions or format fields.");
                 seenHeader = true;
             }
@@ -183,13 +180,6 @@ public sealed class PngInspector
 
     private static bool IsChunkTypeValid(ReadOnlySpan<byte> type) =>
         type.Length == 4 && type.ToArray().All(b => b is >= 65 and <= 90 or >= 97 and <= 122);
-
-    private static uint ReadUInt32(Stream stream)
-    {
-        Span<byte> bytes = stackalloc byte[4];
-        if (!ReadExactly(stream, bytes)) throw new EndOfStreamException();
-        return BinaryPrimitives.ReadUInt32BigEndian(bytes);
-    }
 
     private static bool ReadExactly(Stream stream, Span<byte> destination)
     {
