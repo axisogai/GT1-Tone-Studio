@@ -56,11 +56,29 @@ public static class PresetBinaryComparer
             var rightTailLength = b.Length - commonLength;
             differentCount += Math.Max(leftTailLength, rightTailLength);
 
-            ranges.Add(new ByteDifferenceRange(
-                tailStart,
-                Math.Max(leftTailLength, rightTailLength),
-                Convert.ToHexString(a[tailStart..]),
-                Convert.ToHexString(b[tailStart..])));
+            var leftTailHex = Convert.ToHexString(a[tailStart..]);
+            var rightTailHex = Convert.ToHexString(b[tailStart..]);
+            var tailRangeLength = Math.Max(leftTailLength, rightTailLength);
+
+            if (ranges.Count > 0 &&
+                ranges[^1].Offset + ranges[^1].Length == tailStart)
+            {
+                var previous = ranges[^1];
+                ranges[^1] = previous with
+                {
+                    Length = previous.Length + tailRangeLength,
+                    LeftHex = previous.LeftHex + leftTailHex,
+                    RightHex = previous.RightHex + rightTailHex
+                };
+            }
+            else
+            {
+                ranges.Add(new ByteDifferenceRange(
+                    tailStart,
+                    tailRangeLength,
+                    leftTailHex,
+                    rightTailHex));
+            }
         }
 
         return new BinaryComparisonReport(
