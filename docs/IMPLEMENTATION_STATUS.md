@@ -10,10 +10,13 @@
 - Read-only raw binary inspector reports file size, SHA-256, bounded hex dump, distinct byte values and longest adjacent repeated-byte run. It makes no assumptions about GT-1 offsets or record semantics.
 - Local file inspection service reads preset files asynchronously with cancellation support and leaves source files unchanged.
 - Raw binary comparer reports SHA-256 values, common prefix length, differing-byte count and contiguous difference ranges, including file-length differences.
+- Comparison reports can be formatted as structured JSON or human-readable text with offsets, hexadecimal bytes and an explicit warning that raw offsets are not decoded GT-1 fields.
+- Local export service writes JSON or text reports as UTF-8 without BOM; preset input files remain read-only.
 - Local file comparison service compares two files asynchronously without modifying either source.
 - xUnit coverage added for inspector hash/dump output, repeated-byte runs, truncation, empty input and invalid options.
 - File-service tests cover local file inspection, source-byte preservation, blank paths and cancellation.
 - Binary comparison tests cover identical inputs, grouped adjacent changes, differing file lengths and empty inputs.
+- Report tests cover JSON fields/ranges, text offsets/disclaimer and local UTF-8 exports.
 - xUnit test project added with coverage for catalog loading, partial-evidence warnings, duplicate IDs, unknown block references, inverted parameter ranges and malformed JSON.
 
 - Initial visual asset inventory added at `data/assets/asset-manifest.v1.json`: 38 user-supplied PNG assets from Dropbox `/GT1` (18 amplifiers, 18 pedals/processors, 2 expression pedals).
