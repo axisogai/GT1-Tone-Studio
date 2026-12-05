@@ -27,6 +27,6 @@ public sealed record PresetLibraryIndexEntry(
 /// </summary>
 public sealed record PresetLibraryIndexUpdateResult(
     PresetLibraryIndex Index,
-    Presets.Inspection.PresetDirectoryInventory Inventory,
+    global::GT1.Editor.Presets.Inspection.PresetDirectoryInventory Inventory,
     int HashedFileCount,
     int ReusedHashCount);
