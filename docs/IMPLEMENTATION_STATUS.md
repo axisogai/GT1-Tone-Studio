@@ -27,6 +27,7 @@
 - Visual asset preservation/audit workflow documented in `docs/VISUAL_ASSET_PIPELINE.md`; pixel-level metadata and GT-1 effect mapping are intentionally still pending.
 - Read-only Windows PowerShell 5.1 asset audit script added at `tools/AssetAudit/Inspect-VisualAssets.ps1`, with usage and output documentation in `docs/VISUAL_ASSET_AUDIT.md`. It reports dimensions, SHA-256, alpha/transparency, visible-pixel bounds and margins; it has not yet been run against the user's local Dropbox folder.
 - Initial Studio View visual contract documented in `docs/STUDIO_VIEW_VISUAL_CONTRACT.md`, including shared state with Signal Chain, asset/effect identity separation, approval rules and acceptance criteria. WPF implementation remains pending.
+- Separate visual binding registry added at `data/assets/visual-bindings.v1.json`; it intentionally contains no approved mappings yet and defines generic fallbacks.
 
 ## Deliberately not implemented yet
 
