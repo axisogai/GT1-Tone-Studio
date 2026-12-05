@@ -7,6 +7,8 @@
 - Catalog structural validation: required fields, duplicate IDs, block references and numeric ranges.
 - Evidence status is retained; incomplete effect families produce explicit warnings.
 - Preset parser and serializer interfaces establish a local-only boundary.
+- A primeira projeção pura da Studio View foi adicionada em `GT1.Editor.Core/Presentation/StudioViewProjection.cs`: preserva a ordem dos blocos, identificadores brutos, estado ON/OFF/não informado e seleção, sem modificar o documento. Testes automatizados cobrem ordem, identificadores, estado desconhecido, seleção e retenção dos bytes.
+- Foi adicionado `UnrecognizedPresetParser`, um parser fail-closed provisório: enquanto o layout GT-1 não estiver comprovado por fixtures, mantém o arquivo inteiro como registro opaco, não cria blocos/efeitos e marca o documento como incompleto. Testes cobrem preservação byte a byte, entrada vazia e isolamento do buffer do chamador. Isto não é um parser GT-1 funcional nem autoriza edição/serialização do preset.
 - Read-only raw binary inspector reports file size, SHA-256, bounded hex dump, distinct byte values and longest adjacent repeated-byte run. It makes no assumptions about GT-1 offsets or record semantics.
 - Local file inspection service reads preset files asynchronously with cancellation support and leaves source files unchanged.
 - Raw binary comparer reports SHA-256 values, common prefix length, differing-byte count and contiguous difference ranges, including file-length differences.
