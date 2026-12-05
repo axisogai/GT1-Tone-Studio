@@ -54,6 +54,40 @@
         </Border>
 
         <TabControl>
+            <TabItem Header="Assets visuais">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <TextBlock Text="Pasta local dos PNGs (ex.: Dropbox\\GT1)" FontWeight="SemiBold" />
+                        <Grid Margin="0,4,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Text="{Binding VisualAudit.AssetDirectory, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button Grid.Column="1" Content="Auditar assets"
+                                    Command="{Binding VisualAudit.AuditCommand}" />
+                        </Grid>
+                        <TextBlock Text="{Binding VisualAudit.Summary}" TextWrapping="Wrap"
+                                   FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <TextBlock Text="{Binding VisualAudit.StatusMessage}" TextWrapping="Wrap"
+                                   Foreground="#475569" />
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding VisualAudit.Entries}" IsReadOnly="True"
+                              AutoGenerateColumns="False" CanUserAddRows="False"
+                              CanUserDeleteRows="False" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding AssetId}" Width="145" />
+                            <DataGridTextColumn Header="Arquivo" Binding="{Binding FileName}" Width="*" />
+                            <DataGridTextColumn Header="Arquivo" Binding="{Binding FileStatus}" Width="105" />
+                            <DataGridTextColumn Header="PNG" Binding="{Binding PngStatus}" Width="125" />
+                            <DataGridTextColumn Header="Dimensões" Binding="{Binding Dimensions}" Width="105" />
+                            <DataGridTextColumn Header="Formato" Binding="{Binding Format}" Width="115" />
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding FileSize}" Width="110" />
+                            <DataGridTextColumn Header="Diagnóstico" Binding="{Binding Message}" Width="220" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
             <TabItem Header="Todos os presets">
                 <ListView ItemsSource="{Binding Items}" Margin="0,8,0,0">
                     <ListView.View>
