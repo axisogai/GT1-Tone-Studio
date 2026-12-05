@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>GT1.Editor.Presets</RootNamespace>
+    <AssemblyName>GT1.Editor.Presets</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../GT1.Editor.Core/GT1.Editor.Core.csproj" />
+  </ItemGroup>
+</Project>
