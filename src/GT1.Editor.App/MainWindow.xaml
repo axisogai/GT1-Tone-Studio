@@ -127,8 +127,9 @@
                                                 <TextBlock Text="{Binding SizeLabel}" Width="90" />
                                                 <TextBlock Text="{Binding DuplicateLabel}" Foreground="#A14B20" />
                                             </DockPanel>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
                                 </Expander>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
