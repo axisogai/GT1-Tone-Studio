@@ -177,7 +177,7 @@
                             <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding PresetImport.LongestRun}" TextWrapping="Wrap" />
                         </Grid>
                         <TextBlock Text="Inspeção hexadecimal bruta (máximo 256 bytes; sem interpretação de campos)" FontWeight="SemiBold" Margin="0,8,0,4" />
-                        <TextBox Text="{Binding PresetImport.HexPreview}" IsReadOnly="True"
+                        <TextBox Text="{Binding PresetImport.HexPreview, Mode=OneWay}" IsReadOnly="True"
                                  TextWrapping="Wrap" AcceptsReturn="True" MinHeight="120"
                                  MaxHeight="220" VerticalScrollBarVisibility="Auto"
                                  FontFamily="Consolas" />
