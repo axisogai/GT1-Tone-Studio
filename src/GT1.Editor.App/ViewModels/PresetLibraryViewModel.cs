@@ -105,6 +105,7 @@ public sealed class PresetLibraryViewModel : ObservableObject
             _index = result.Index;
             _selection.Clear();
             ApplyQuery();
+            var presentationStatus = StatusMessage;
 
             if (result.Index.Files.Count == 0)
             {
@@ -113,9 +114,11 @@ public sealed class PresetLibraryViewModel : ObservableObject
             }
             else
             {
-                StatusMessage = $"Indexação concluída: {result.Index.Files.Count} arquivo(s), " +
+                StatusMessage = $"Indexação: {result.Index.Files.Count} arquivo(s); " +
+                    $"lista: {Items.Count} item(ns); grupos: {Groups.Count}. " +
                     $"{result.HashedFileCount} hash(s) calculado(s), {result.ReusedHashCount} reutilizado(s), " +
-                    $"{result.Inventory.DuplicateGroups.Count} grupo(s) duplicado(s).";
+                    $"{result.Inventory.DuplicateGroups.Count} grupo(s) duplicado(s). " +
+                    $"Detalhe da apresentação: {presentationStatus}";
             }
             OnPropertyChanged(nameof(SelectedCount));
         }
@@ -168,9 +171,11 @@ public sealed class PresetLibraryViewModel : ObservableObject
 
             StatusMessage = $"{presentation.TotalCount} preset(s) encontrado(s).";
         }
-        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException)
+        catch (Exception exception)
         {
-            StatusMessage = $"Falha ao atualizar a lista: {exception.Message}";
+            // Keep presentation failures visible instead of leaving a successful
+            // indexing message that can be mistaken for a populated library.
+            StatusMessage = $"Falha ao montar a lista ({exception.GetType().Name}): {exception.Message}";
         }
     }
 
