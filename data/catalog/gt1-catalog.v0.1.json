@@ -2615,6 +2615,59 @@
           "tslKeys": [
             "reverb_spring_sens"
           ]
+        },
+        {
+          "name": "DELAY TIME",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 15,
+          "availability": "TYPE = DELAY",
+          "tslKeys": [
+            "reverb_dd_delaytime",
+            "reverb_dd_delaytime_h",
+            "reverb_dd_delaytime_l"
+          ],
+          "tslKeyEncoding": "base = high * 128 + low (observed exact match in 201/201 patches across three LiveSets)"
+        },
+        {
+          "name": "DELAY FEEDBACK",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 15,
+          "availability": "TYPE = DELAY",
+          "tslKeys": [
+            "reverb_dd_feedback"
+          ]
+        },
+        {
+          "name": "DELAY HIGH CUT",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 15,
+          "availability": "TYPE = DELAY",
+          "tslKeys": [
+            "reverb_dd_highcut"
+          ]
+        },
+        {
+          "name": "DELAY E.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 15,
+          "availability": "TYPE = DELAY",
+          "tslKeys": [
+            "reverb_dd_effectlevel"
+          ]
+        },
+        {
+          "name": "DELAY D.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 15,
+          "availability": "TYPE = DELAY",
+          "tslKeys": [
+            "reverb_dd_directlevel"
+          ]
         }
       ]
     },
