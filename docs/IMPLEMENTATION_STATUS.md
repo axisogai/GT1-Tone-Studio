@@ -82,3 +82,7 @@
 - Unknown records must remain available for lossless round-trip.
 - No original preset is overwritten by import or analysis.
 - No device write command is sent by this stage.
+
+- A read-only **Catálogo técnico** tab is now connected to the WPF shell. It loads `data/catalog/gt1-catalog.v0.1.json` through `EffectCatalogLoader`, lists effect families, filters by name/module/evidence status and displays parameter ranges, units, documented enum labels, conditional availability, source pages, TSL key bindings and composite-key encoding metadata.
+- The catalog view reports the current evidence status and loader warnings. It does not expose parameter editing, write preset files or communicate with the GT-1. Unverified fields and incomplete effect definitions remain visibly marked.
+- The WPF app copies versioned catalog JSON files to its output directory and references `GT1.Editor.Effects` directly. The UI integration is committed; CI and a manual Windows visual check are pending.
