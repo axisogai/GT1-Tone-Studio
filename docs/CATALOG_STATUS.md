@@ -41,7 +41,7 @@ Um parâmetro só será marcado como `verified` quando houver nome, tipo, faixa/
 A seção abaixo descreve o que o parser apresenta hoje em tempo de execução. Ela não significa que todos os parâmetros internos de cada efeito estejam decodificados.
 
 ### Tipos com nomes implementados
-- **PREAMP A** (`preamp_a_type`): IDs 0–15 e 17–26, conforme a lista de nomes do Parameter Guide; ID 16 não consta no mapa.
+- **PREAMP A** (`preamp_a_type`): IDs 0–26, incluindo ID 16 = BG Lead e ID 17 = BG Drive, após confirmação em presets e confronto com a lista do Parameter Guide.
 - **FX1 e FX2** (`fx1_fx_type`, `fx2_fx_type`): IDs 0–22, lista compartilhada documentada. FX2 tem evidência direta em presets para os IDs 0, 3, 4, 5, 8, 10, 15, 16, 17, 18, 19, 21 e 22; os demais usam a lista comum documentada e validada em FX1.
 - **OD/DS** (`od_ds_type`): IDs 0–21.
 - **DELAY** (`delay_type`): IDs 0–6.
