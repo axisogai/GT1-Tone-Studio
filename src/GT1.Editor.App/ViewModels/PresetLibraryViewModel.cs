@@ -17,6 +17,7 @@ public sealed class PresetLibraryViewModel : ObservableObject
     public PresetLibraryViewModel()
     {
         VisualAudit = new VisualAssetAuditViewModel();
+        EffectCatalog = new EffectCatalogViewModel();
         PresetImport = new PresetImportViewModel();
         PresetCompare = new PresetCompareViewModel();
         RefreshCommand = new AsyncRelayCommand(RefreshAsync, () => !IsBusy);
@@ -25,6 +26,7 @@ public sealed class PresetLibraryViewModel : ObservableObject
     }
 
     public VisualAssetAuditViewModel VisualAudit { get; }
+    public EffectCatalogViewModel EffectCatalog { get; }
     public PresetImportViewModel PresetImport { get; }
     public PresetCompareViewModel PresetCompare { get; }
 
