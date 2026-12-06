@@ -172,17 +172,18 @@ public sealed class Gt1TslParserTests
     [InlineData(22, "Sub Delay")]
     public void Parse_MapsSharedFx2TypeIdsAndLeavesUnknownIdsExplicit(int typeId, string expectedName)
     {
-        var json = $"""
+        const string jsonTemplate = """
         {
           "device": "GT-1",
           "patchList": [
             { "params": {
               "fx2_on_off": 1,
-              "fx2_fx_type": {{typeId}}
+              "fx2_fx_type": 0
             } }
           ]
         }
         """;
+        var json = jsonTemplate.Replace("\"fx2_fx_type\": 0", $"\"fx2_fx_type\": {typeId}");
 
         var result = _parser.Parse(Encoding.UTF8.GetBytes(json));
 
