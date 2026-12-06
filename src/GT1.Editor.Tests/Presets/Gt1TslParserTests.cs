@@ -157,7 +157,7 @@ public sealed class Gt1TslParserTests
     [InlineData(7, "Tipo 7 (mapeamento pendente)")]
     public void Parse_MapsCatalogVerifiedPedalFxTypesAndLeavesUnknownIdsExplicit(int typeId, string expectedName)
     {
-        var json = $"""
+        var json = $$"""
         {
           "device": "GT-1",
           "patchList": [
