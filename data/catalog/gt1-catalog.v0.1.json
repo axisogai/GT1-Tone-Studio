@@ -892,7 +892,13 @@
           "min": -24,
           "max": 24,
           "unit": "semitones",
-          "sourcePage": 8
+          "sourcePage": 8,
+          "tslKeys": [
+            "fx1_pitch_shifter_ps1pitch",
+            "fx1_pitch_shifter_ps2pitch",
+            "fx2_pitch_shifter_ps1pitch",
+            "fx2_pitch_shifter_ps2pitch"
+          ]
         },
         {
           "name": "D.LEVEL",
@@ -912,7 +918,13 @@
           "status": "documented",
           "min": -50,
           "max": 50,
-          "sourcePage": 8
+          "sourcePage": 8,
+          "tslKeys": [
+            "fx1_pitch_shifter_ps1fine",
+            "fx1_pitch_shifter_ps2fine",
+            "fx2_pitch_shifter_ps1fine",
+            "fx2_pitch_shifter_ps2fine"
+          ]
         },
         {
           "name": "PRE DELAY",
@@ -922,7 +934,22 @@
             "0–300 ms",
             "BPM"
           ],
-          "sourcePage": 8
+          "sourcePage": 8,
+          "tslKeys": [
+            "fx1_pitch_shifter_ps1pre_dly",
+            "fx1_pitch_shifter_ps1pre_dly_h",
+            "fx1_pitch_shifter_ps1pre_dly_l",
+            "fx1_pitch_shifter_ps2pre_dly",
+            "fx1_pitch_shifter_ps2pre_dly_h",
+            "fx1_pitch_shifter_ps2pre_dly_l",
+            "fx2_pitch_shifter_ps1pre_dly",
+            "fx2_pitch_shifter_ps1pre_dly_h",
+            "fx2_pitch_shifter_ps1pre_dly_l",
+            "fx2_pitch_shifter_ps2pre_dly",
+            "fx2_pitch_shifter_ps2pre_dly_h",
+            "fx2_pitch_shifter_ps2pre_dly_l"
+          ],
+          "tslKeyEncoding": "base = high * 128 + low (observed exact match in 201/201 patches across three LiveSets)"
         },
         {
           "name": "E.LEVEL",
@@ -930,7 +957,13 @@
           "status": "documented",
           "min": 0,
           "max": 100,
-          "sourcePage": 8
+          "sourcePage": 8,
+          "tslKeys": [
+            "fx1_pitch_shifter_ps1level",
+            "fx1_pitch_shifter_ps2level",
+            "fx2_pitch_shifter_ps1level",
+            "fx2_pitch_shifter_ps2level"
+          ]
         },
         {
           "name": "FEEDBACK",
@@ -938,7 +971,11 @@
           "status": "documented",
           "min": 0,
           "max": 100,
-          "sourcePage": 8
+          "sourcePage": 8,
+          "tslKeys": [
+            "fx1_pitch_shifter_ps1f_back",
+            "fx2_pitch_shifter_ps1f_back"
+          ]
         }
       ]
     },
@@ -983,7 +1020,10 @@
             "Ab / Fm",
             "Db / Bbm"
           ],
-          "sourcePage": 8
+          "sourcePage": 8,
+          "tslKeys": [
+            "master_key"
+          ]
         },
         {
           "name": "PRE DELAY",
@@ -1007,7 +1047,8 @@
             "fx2_harmonist_hr2pre_dly",
             "fx2_harmonist_hr2pre_dly_h",
             "fx2_harmonist_hr2pre_dly_l"
-          ]
+          ],
+          "tslKeyEncoding": "base = high * 128 + low (observed exact match in 201/201 patches across three LiveSets)"
         },
         {
           "name": "FEEDBACK",
@@ -2684,7 +2725,10 @@
           "status": "documented",
           "min": 0,
           "max": 200,
-          "sourcePage": 16
+          "sourcePage": 16,
+          "tslKeys": [
+            "patch_level"
+          ]
         },
         {
           "name": "BPM",
@@ -2719,7 +2763,10 @@
             "Ab / Fm",
             "Db / Bbm"
           ],
-          "sourcePage": 16
+          "sourcePage": 16,
+          "tslKeys": [
+            "master_key"
+          ]
         }
       ]
     },
@@ -2737,7 +2784,10 @@
           "min": -20,
           "max": 20,
           "unit": "dB",
-          "sourcePage": 16
+          "sourcePage": 16,
+          "tslKeys": [
+            "master_eq_low_gain"
+          ]
         },
         {
           "name": "MID GAIN",
@@ -2746,7 +2796,10 @@
           "min": -20,
           "max": 20,
           "unit": "dB",
-          "sourcePage": 16
+          "sourcePage": 16,
+          "tslKeys": [
+            "master_eq_mid_gain"
+          ]
         },
         {
           "name": "HIGH GAIN",
@@ -2755,7 +2808,10 @@
           "min": -20,
           "max": 20,
           "unit": "dB",
-          "sourcePage": 16
+          "sourcePage": 16,
+          "tslKeys": [
+            "master_eq_high_gain"
+          ]
         },
         {
           "name": "MID FREQ",
@@ -2764,7 +2820,10 @@
           "min": 20,
           "max": 10000,
           "unit": "Hz",
-          "sourcePage": 16
+          "sourcePage": 16,
+          "tslKeys": [
+            "master_eq_mid_freq"
+          ]
         },
         {
           "name": "MID Q",
@@ -2772,7 +2831,10 @@
           "status": "documented",
           "min": 0.5,
           "max": 16,
-          "sourcePage": 16
+          "sourcePage": 16,
+          "tslKeys": [
+            "master_eq_mid_q"
+          ]
         }
       ]
     },
