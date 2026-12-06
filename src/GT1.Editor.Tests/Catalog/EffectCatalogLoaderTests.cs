@@ -19,8 +19,8 @@ public sealed class EffectCatalogLoaderTests
         Assert.Equal("BOSS / Roland", result.Manufacturer);
         Assert.Equal("GT-1", result.Model);
         Assert.Equal("partial", result.Status);
-        Assert.Equal(11, result.BlockFamilies.Count);
-        Assert.Equal(32, result.Effects.Count);
+        Assert.Equal(14, result.BlockFamilies.Count);
+        Assert.Equal(35, result.Effects.Count);
         Assert.Contains(result.Warnings, warning => warning.Contains("not production-complete", StringComparison.Ordinal));
         Assert.Contains(result.Effects, effect => effect.DisplayName == "PREAMP" &&
             effect.EvidenceStatus == "partially-transcribed");
@@ -75,6 +75,30 @@ public sealed class EffectCatalogLoaderTests
         var pedalFx = Assert.Single(result.Effects, effect => effect.DisplayName == "PEDAL FX");
         var bendPitch = Assert.Single(pedalFx.Parameters, parameter => parameter.DisplayName == "PITCH (PEDAL BEND)");
         Assert.Equal("TYPE = PEDAL BND", bendPitch.AvailabilityCondition);
+    }
+
+
+    [Fact]
+    public void LoadsObservedTslKeyBindingsWithoutTreatingThemAsDecodedValues()
+    {
+        var result = _loader.Load(File.ReadAllText(FixturePath));
+
+        var compressor = Assert.Single(result.Effects, effect => effect.DisplayName == "COMPRESSOR DEDICATED");
+        var type = Assert.Single(compressor.Parameters, parameter => parameter.DisplayName == "TYPE");
+        Assert.Equal(new[] { "comp_type" }, type.TslKeys);
+
+        var preamp = Assert.Single(result.Effects, effect => effect.DisplayName == "PREAMP");
+        var gain = Assert.Single(preamp.Parameters, parameter => parameter.DisplayName == "GAIN");
+        Assert.Equal(new[] { "preamp_a_gain", "preamp_b_gain" }, gain.TslKeys);
+
+        var chorus = Assert.Single(result.Effects, effect => effect.DisplayName == "CHORUS DEDICATED");
+        var mode = Assert.Single(chorus.Parameters, parameter => parameter.DisplayName == "MODE");
+        Assert.Equal(new[] { "chorus_mode" }, mode.TslKeys);
+
+        var sendReturn = Assert.Single(result.Effects, effect => effect.DisplayName == "SEND/RETURN");
+        var sendMode = Assert.Single(sendReturn.Parameters, parameter => parameter.DisplayName == "MODE");
+        Assert.Equal("unverified", sendMode.EvidenceStatus);
+        Assert.Equal(new[] { "send_return_mode" }, sendMode.TslKeys);
     }
 
     [Fact]
