@@ -125,7 +125,7 @@ public sealed class Gt1TslParserTests
     [InlineData(22, "Sub Delay")]
     public void Parse_MapsEveryCatalogVerifiedFx1TypeId(int typeId, string expectedName)
     {
-        var json = $"""
+        var json = $$"""
         {
           "device": "GT-1",
           "patchList": [
