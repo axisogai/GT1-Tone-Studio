@@ -15,6 +15,7 @@
 ## Cobertura estrutural identificada
 - Blocos principais: FX1, OD/DS, PREAMP, FX2, DELAY, REVERB, PEDAL FX, FOOT VOL, NS, MASTER e controles.
 - FX1 e FX2 compartilham a mesma lista de tipos segundo o Parameter Guide da BOSS; os mapas de parâmetros continuam separados por slot.
+- Chorus dedicado: `chorus_mode` é o parâmetro MODE documentado no Parameter Guide (p. 10): 0 = MONO, 1 = STEREO1, 2 = STEREO2. O parser apresenta esses nomes separadamente da flag `chorus_on_off`; valores fora de 0–2 permanecem pendentes. A biblioteca de presets examinada contém exemplos com modo 1, mas a correspondência completa dos três valores vem da enumeração documentada no manual.
 - Mapeamento numérico FX1/FX2: IDs 0–22 seguem a ordem do catálogo FX1 já auditado. Para FX2, há confirmação direta em presets ativos para os IDs 0, 3, 4, 5, 8, 10, 15, 16, 17, 18, 19, 21 e 22; os demais reutilizam a lista comum documentada e a ordem validada em FX1, sem alegar observação direta em preset FX2.
 - Evidências FX2: LiveSetNovo2024 (99 patches), Room (4 patches), JCM Simulator, Killing in the Name, Mesa Boogie e outros presets da biblioteca Dropbox. O parâmetro `fx2_on_off` é lido separadamente de `fx2_fx_type`; o ID só é apresentado como efeito ativo quando a flag está ligada.
 - Testes automatizados cobrem os 23 IDs FX2 e mantêm o marcador de mapeamento pendente para ID 23 ou superior.
