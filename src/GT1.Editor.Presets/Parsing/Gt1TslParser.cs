@@ -149,7 +149,10 @@ public sealed class Gt1TslParser : IPresetParser
             [16] = "Flanger", [17] = "Tremolo", [18] = "Rotary", [19] = "Uni-V",
             [20] = "Vibrato", [21] = "Chorus", [22] = "Sub Delay"
         });
-        Add("Chorus", "chorus_on_off", null);
+        Add("Chorus", "chorus_on_off", "chorus_mode", new Dictionary<int, string>
+        {
+            [0] = "Mono", [1] = "Stereo 1", [2] = "Stereo 2"
+        });
         Add("Compressor", "comp_on_off", "comp_type");
         Add("Delay", "delay_on_off", "delay_type", new Dictionary<int, string>
         {
