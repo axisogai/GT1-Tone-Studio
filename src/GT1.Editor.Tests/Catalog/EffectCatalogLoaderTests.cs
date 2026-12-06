@@ -87,6 +87,10 @@ public sealed class EffectCatalogLoaderTests
         var type = Assert.Single(compressor.Parameters, parameter => parameter.DisplayName == "TYPE");
         Assert.Equal(new[] { "comp_type" }, type.TslKeys);
 
+        var fxCompressor = Assert.Single(result.Effects, effect => effect.DisplayName == "COMP");
+        var fxSustain = Assert.Single(fxCompressor.Parameters, parameter => parameter.DisplayName == "SUSTAIN");
+        Assert.Equal(new[] { "fx1_adv_comp_sustain", "fx2_adv_comp_sustain" }, fxSustain.TslKeys);
+
         var preamp = Assert.Single(result.Effects, effect => effect.DisplayName == "PREAMP");
         var gain = Assert.Single(preamp.Parameters, parameter => parameter.DisplayName == "GAIN");
         Assert.Equal(new[] { "preamp_a_gain", "preamp_b_gain" }, gain.TslKeys);
@@ -94,6 +98,10 @@ public sealed class EffectCatalogLoaderTests
         var chorus = Assert.Single(result.Effects, effect => effect.DisplayName == "CHORUS DEDICATED");
         var mode = Assert.Single(chorus.Parameters, parameter => parameter.DisplayName == "MODE");
         Assert.Equal(new[] { "chorus_mode" }, mode.TslKeys);
+
+        var pedalFx = Assert.Single(result.Effects, effect => effect.DisplayName == "PEDAL FX");
+        var wahPosition = Assert.Single(pedalFx.Parameters, parameter => parameter.DisplayName == "PDL POS");
+        Assert.Equal(new[] { "pedal_fx_wah_position" }, wahPosition.TslKeys);
 
         var sendReturn = Assert.Single(result.Effects, effect => effect.DisplayName == "SEND/RETURN");
         var sendMode = Assert.Single(sendReturn.Parameters, parameter => parameter.DisplayName == "MODE");
