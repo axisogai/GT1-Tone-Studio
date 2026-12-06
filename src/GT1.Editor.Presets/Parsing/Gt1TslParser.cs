@@ -118,14 +118,35 @@ public sealed class Gt1TslParser : IPresetParser
             return Array.Empty<Gt1TslEffectSummary>();
 
         var effects = new List<Gt1TslEffectSummary>();
-        Add("Preamp A", "preamp_a_on_off", "preamp_a_type");
+        Add("Preamp A", "preamp_a_on_off", "preamp_a_type", new Dictionary<int, string>
+        {
+            [0] = "Natural Clean", [1] = "Full Range", [2] = "Combo Crunch", [3] = "Stack Crunch",
+            [4] = "HiGain Stack", [5] = "Power Drive", [6] = "Extreme Lead", [7] = "Core Metal",
+            [8] = "JC-120", [9] = "Clean Twin", [10] = "Pro Crunch", [11] = "Tweed",
+            [12] = "Deluxe Crunch", [13] = "VO Drive", [14] = "VO Lead", [15] = "Match Drive",
+            [17] = "BG Drive", [18] = "BMS1959 I", [19] = "BMS1959 I+II", [20] = "R-Fier Vintage",
+            [21] = "R-Fier Modern", [22] = "T-Amp Lead", [23] = "SLDN", [24] = "5150 Drive",
+            [25] = "BGNR UB Metal", [26] = "Orng Rock Reverb"
+        });
         Add("Preamp B", "preamp_b_on_off", "preamp_b_type");
         Add("FX1", "fx1_on_off", "fx1_fx_type");
         Add("FX2", "fx2_on_off", "fx2_fx_type");
         Add("Chorus", "chorus_on_off", null);
         Add("Compressor", "comp_on_off", "comp_type");
-        Add("Delay", "delay_on_off", "delay_type");
-        Add("OD/DS", "od_ds_on_off", "od_ds_type");
+        Add("Delay", "delay_on_off", "delay_type", new Dictionary<int, string>
+        {
+            [0] = "Standard", [1] = "Pan", [2] = "Reverse", [3] = "Analog",
+            [4] = "Tape", [5] = "Modulate", [6] = "Tera Echo"
+        });
+        Add("OD/DS", "od_ds_on_off", "od_ds_type", new Dictionary<int, string>
+        {
+            [0] = "Mid Boost", [1] = "Clean Boost", [2] = "Treble Boost", [3] = "Crunch",
+            [4] = "Natural OD", [5] = "Warm OD", [6] = "Fat DS", [7] = "Lead DS",
+            [8] = "Metal DS", [9] = "Oct Fuzz", [10] = "A-Dist", [11] = "Blues OD",
+            [12] = "OD-1", [13] = "T-Scream", [14] = "Turbo OD", [15] = "Distortion",
+            [16] = "Rat", [17] = "Guv DS", [18] = "DST+", [19] = "Metal Zone",
+            [20] = "60s Fuzz", [21] = "Muff Fuzz"
+        });
         Add("EQ", "eq_on_off", null);
         Add("Pedal FX", "pedal_fx_on_off", null);
         Add("Noise Suppressor 1", "ns1_on_off", null);
