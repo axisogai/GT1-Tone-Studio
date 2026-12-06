@@ -75,9 +75,11 @@ public sealed class EffectCatalogLoader
                         : null;
                     parameters.Add(new ParameterDefinition(
                         ToId(parameterName), parameterName, type, min, max,
+                        Unit: OptionalString(parameter, "unit"),
                         AllowedValues: values,
                         EvidenceStatus: OptionalString(parameter, "status") ?? "unverified",
                         SourceId: "parameter-guide",
+                        SourcePage: OptionalInt(parameter, "sourcePage"),
                         AvailabilityCondition: OptionalString(parameter, "availability")));
                 }
             }
@@ -125,6 +127,10 @@ public sealed class EffectCatalogLoader
     private static string? OptionalString(JsonElement parent, string name) =>
         parent.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
             ? value.GetString() : null;
+    private static int? OptionalInt(JsonElement parent, string name) =>
+        parent.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number &&
+        value.TryGetInt32(out var result) ? result : null;
+
     private static decimal? OptionalDecimal(JsonElement parent, string name) =>
         parent.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number
             ? value.GetDecimal() : null;
