@@ -82,7 +82,8 @@ public sealed class EffectCatalogLoader
                         SourcePage: OptionalInt(parameter, "sourcePage"),
                         AvailabilityCondition: OptionalString(parameter, "availability"),
                         EnumSource: OptionalString(parameter, "enumSource"),
-                        SyncMode: OptionalString(parameter, "syncMode")));
+                        SyncMode: OptionalString(parameter, "syncMode"),
+                        TslKeys: OptionalStringArray(parameter, "tslKeys")));
                 }
             }
             EnsureUnique(parameters.Select(x => x.Id), $"parameter in {name}");
@@ -129,6 +130,17 @@ public sealed class EffectCatalogLoader
     private static string? OptionalString(JsonElement parent, string name) =>
         parent.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
             ? value.GetString() : null;
+    private static IReadOnlyList<string>? OptionalStringArray(JsonElement parent, string name)
+    {
+        if (!parent.TryGetProperty(name, out var value) || value.ValueKind != JsonValueKind.Array)
+            return null;
+        return value.EnumerateArray()
+            .Select(item => item.ValueKind == JsonValueKind.String
+                ? item.GetString() ?? string.Empty
+                : throw new InvalidDataException($"'{name}' must contain only strings."))
+            .ToArray();
+    }
+
     private static int? OptionalInt(JsonElement parent, string name) =>
         parent.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number &&
         value.TryGetInt32(out var result) ? result : null;
