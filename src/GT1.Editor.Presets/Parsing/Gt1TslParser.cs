@@ -139,7 +139,16 @@ public sealed class Gt1TslParser : IPresetParser
             [16] = "Flanger", [17] = "Tremolo", [18] = "Rotary", [19] = "Uni-V",
             [20] = "Vibrato", [21] = "Chorus", [22] = "Sub Delay"
         });
-        Add("FX2", "fx2_on_off", "fx2_fx_type");
+        Add("FX2", "fx2_on_off", "fx2_fx_type", new Dictionary<int, string>
+        {
+            [0] = "Compressor", [1] = "Limiter", [2] = "T.Wah", [3] = "Graphic EQ",
+            [4] = "Parametric EQ", [5] = "Tone Modify", [6] = "Guitar Sim",
+            [7] = "Acoustic Sim", [8] = "Slow Gear", [9] = "Octave",
+            [10] = "Pitch Shifter", [11] = "Harmonist", [12] = "Overtone",
+            [13] = "Feedbacker", [14] = "Acoustic Processor", [15] = "Phaser",
+            [16] = "Flanger", [17] = "Tremolo", [18] = "Rotary", [19] = "Uni-V",
+            [20] = "Vibrato", [21] = "Chorus", [22] = "Sub Delay"
+        });
         Add("Chorus", "chorus_on_off", null);
         Add("Compressor", "comp_on_off", "comp_type");
         Add("Delay", "delay_on_off", "delay_type", new Dictionary<int, string>
