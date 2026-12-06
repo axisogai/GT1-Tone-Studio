@@ -50,12 +50,14 @@ public sealed class Gt1TslEffectRowViewModel
         PatchName = patchName;
         PatchNumber = patchNumber;
         Module = effect.Module;
+        ActivationState = effect.ActivationState;
         EffectName = effect.EffectName;
         TypeValue = effect.TypeValue?.ToString() ?? "—";
     }
     public string PatchName { get; }
     public string PatchNumber { get; }
     public string Module { get; }
+    public string ActivationState { get; }
     public string EffectName { get; }
     public string TypeValue { get; }
 }
