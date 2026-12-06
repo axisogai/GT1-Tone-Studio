@@ -61,8 +61,8 @@ public sealed class Gt1TslParserTests
             "FX1",
             "Chorus",
             "Tipo 2 (mapeamento pendente)",
-            "Tipo 3 (mapeamento pendente)",
-            "Tipo 4 (mapeamento pendente)",
+            "Analog",
+            "Natural OD",
             "Noise Suppressor 1",
             "Send/Return",
             "Ambience"
