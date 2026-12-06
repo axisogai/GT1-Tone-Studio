@@ -229,6 +229,70 @@
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
+            <TabItem Header="Catálogo técnico">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <TextBlock Text="{Binding EffectCatalog.CatalogTitle}" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding EffectCatalog.CatalogSummary}" Margin="0,4,0,2" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding EffectCatalog.StatusMessage}" TextWrapping="Wrap" Foreground="#475569" />
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Text="{Binding EffectCatalog.SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="Filtrar por efeito, módulo ou estado da evidência" />
+                            <TextBlock Grid.Column="1" Text="{Binding EffectCatalog.CatalogStatus}"
+                                       VerticalAlignment="Center" Margin="10,0,0,0" FontWeight="SemiBold" />
+                        </Grid>
+                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="230" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ListBox Grid.Column="0" ItemsSource="{Binding EffectCatalog.Effects}"
+                                 SelectedItem="{Binding EffectCatalog.SelectedEffect, Mode=TwoWay}"
+                                 Margin="0,0,8,0">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="3">
+                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding SupportedBlocksLabel}" FontSize="11" Foreground="#64748B" />
+                                        <TextBlock Text="{Binding EvidenceStatus}" FontSize="11" Foreground="#A14B20" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <DockPanel Grid.Column="1">
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock Text="{Binding EffectCatalog.SelectedEffect.DisplayName}" FontSize="16" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding EffectCatalog.SelectedEffect.SupportedBlocksLabel}"
+                                           Margin="12,3,0,0" Foreground="#64748B" />
+                            </StackPanel>
+                            <DataGrid ItemsSource="{Binding EffectCatalog.Parameters}" IsReadOnly="True"
+                                      AutoGenerateColumns="False" CanUserAddRows="False"
+                                      CanUserDeleteRows="False" HeadersVisibility="Column"
+                                      ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Parâmetro" Binding="{Binding DisplayName}" Width="145" />
+                                    <DataGridTextColumn Header="Tipo" Binding="{Binding DataTypeLabel}" Width="85" />
+                                    <DataGridTextColumn Header="Faixa" Binding="{Binding RangeLabel}" Width="115" />
+                                    <DataGridTextColumn Header="Unidade" Binding="{Binding Unit}" Width="70" />
+                                    <DataGridTextColumn Header="Opções documentadas" Binding="{Binding AllowedValuesLabel}" Width="230" />
+                                    <DataGridTextColumn Header="Condição" Binding="{Binding AvailabilityCondition}" Width="180" />
+                                    <DataGridTextColumn Header="Chaves TSL" Binding="{Binding TslKeysLabel}" Width="300" />
+                                    <DataGridTextColumn Header="Codificação" Binding="{Binding TslKeyEncoding}" Width="260" />
+                                    <DataGridTextColumn Header="Evidência" Binding="{Binding EvidenceStatus}" Width="110" />
+                                    <DataGridTextColumn Header="Origem" Binding="{Binding SourceLabel}" Width="145" />
+                                    <DataGridTextColumn Header="Origem do enum" Binding="{Binding EnumSource}" Width="260" />
+                                    <DataGridTextColumn Header="Sincronização" Binding="{Binding SyncMode}" Width="120" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+                </DockPanel>
+            </TabItem>
             <TabItem Header="Comparar presets">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="12">
