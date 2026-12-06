@@ -58,7 +58,7 @@ public sealed class Gt1TslParserTests
         Assert.Equal(4, patch.ChainPositionCount);
         Assert.Equal(new[]
         {
-            "Compressor",
+            "FX1",
             "Chorus",
             "Tipo 2 (mapeamento pendente)",
             "Analog",
