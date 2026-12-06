@@ -83,7 +83,8 @@ public sealed class EffectCatalogLoader
                         AvailabilityCondition: OptionalString(parameter, "availability"),
                         EnumSource: OptionalString(parameter, "enumSource"),
                         SyncMode: OptionalString(parameter, "syncMode"),
-                        TslKeys: OptionalStringArray(parameter, "tslKeys")));
+                        TslKeys: OptionalStringArray(parameter, "tslKeys"),
+                        TslKeyEncoding: OptionalString(parameter, "tslKeyEncoding")));
                 }
             }
             EnsureUnique(parameters.Select(x => x.Id), $"parameter in {name}");
