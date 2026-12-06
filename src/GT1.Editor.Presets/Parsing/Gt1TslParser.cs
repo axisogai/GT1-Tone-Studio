@@ -157,7 +157,11 @@ public sealed class Gt1TslParser : IPresetParser
             [20] = "60s Fuzz", [21] = "Muff Fuzz"
         });
         Add("EQ", "eq_on_off", null);
-        Add("Pedal FX", "pedal_fx_on_off", null);
+        Add("Pedal FX", "pedal_fx_on_off", "pedal_fx_wah_type", new Dictionary<int, string>
+        {
+            [0] = "Cry Wah", [1] = "VO Wah", [2] = "Fat Wah", [3] = "Light Wah",
+            [4] = "7String Wah", [5] = "Reso Wah", [6] = "Pedal Bend"
+        });
         Add("Noise Suppressor 1", "ns1_on_off", null);
         Add("Noise Suppressor 2", "ns2_on_off", null);
         Add("Send/Return", "send_return_on_off", null);
