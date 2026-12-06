@@ -101,8 +101,62 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "TYPE",
+          "type": "enum",
+          "status": "documented",
+          "sourcePage": 6,
+          "values": [
+            "BOSS (MONO)",
+            "HI-BAND (MONO)",
+            "LIGHT (MONO)",
+            "D-COMP (MONO)",
+            "ORANGE (MONO)",
+            "FAT (MONO)",
+            "MILD (MONO)",
+            "STEREO (STEREO)"
+          ],
+          "enumSource": "COMPRESSOR TYPE table; display order only; internal numeric IDs unverified"
+        },
+        {
+          "name": "SUSTAIN",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 6,
+          "min": 0,
+          "max": 100,
+          "unit": "0–100"
+        },
+        {
+          "name": "ATTACK",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 6,
+          "min": 0,
+          "max": 100,
+          "unit": "0–100"
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 6,
+          "min": 0,
+          "max": 100,
+          "unit": "0–100"
+        },
+        {
+          "name": "TONE",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 6,
+          "min": -50,
+          "max": 50,
+          "unit": "-50–+50"
+        }
+      ]
     },
     {
       "name": "LIMITER",
@@ -110,8 +164,63 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "TYPE",
+          "type": "enum",
+          "status": "documented",
+          "sourcePage": 6,
+          "values": [
+            "BOSS",
+            "RACK 160D",
+            "VTG RACK U"
+          ],
+          "enumSource": "LIMITER TYPE table; display order only; internal numeric IDs unverified"
+        },
+        {
+          "name": "THRESHOLD",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 6,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RATIO",
+          "type": "text",
+          "status": "documented",
+          "sourcePage": 6,
+          "values": [
+            "1:1–INF:1"
+          ],
+          "unit": "ratio"
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 6,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ATTACK",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 6,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RELEASE",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 6,
+          "min": 0,
+          "max": 100
+        }
+      ]
     },
     {
       "name": "T.WAH",
@@ -119,8 +228,61 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "MODE",
+          "type": "enum",
+          "status": "documented",
+          "sourcePage": 7,
+          "values": [
+            "LPF",
+            "BPF"
+          ]
+        },
+        {
+          "name": "POLARITY",
+          "type": "enum",
+          "status": "documented",
+          "sourcePage": 7,
+          "values": [
+            "DOWN",
+            "UP"
+          ]
+        },
+        {
+          "name": "SENS",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "FREQ",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "PEAK",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": 0,
+          "max": 100
+        }
+      ]
     },
     {
       "name": "GEQ",
@@ -128,8 +290,81 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "100Hz",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        },
+        {
+          "name": "200Hz",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        },
+        {
+          "name": "400Hz",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        },
+        {
+          "name": "800Hz",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        },
+        {
+          "name": "1.6kHz",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        },
+        {
+          "name": "3.2kHz",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        },
+        {
+          "name": "6.4kHz",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        }
+      ]
     },
     {
       "name": "PEQ",
@@ -137,8 +372,88 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "LOW GAIN",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        },
+        {
+          "name": "HIGH GAIN",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        },
+        {
+          "name": "LM FREQ",
+          "type": "decimal",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": 20,
+          "max": 10000,
+          "unit": "Hz"
+        },
+        {
+          "name": "LM Q",
+          "type": "decimal",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": 0.5,
+          "max": 16
+        },
+        {
+          "name": "LM GAIN",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        },
+        {
+          "name": "HM FREQ",
+          "type": "decimal",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": 20,
+          "max": 10000,
+          "unit": "Hz"
+        },
+        {
+          "name": "HM Q",
+          "type": "decimal",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": 0.5,
+          "max": 16
+        },
+        {
+          "name": "HM GAIN",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -20,
+          "max": 20,
+          "unit": "dB"
+        }
+      ]
     },
     {
       "name": "TONE MOD",
@@ -146,8 +461,58 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "TYPE",
+          "type": "enum",
+          "status": "documented",
+          "sourcePage": 7,
+          "values": [
+            "FAT",
+            "PRESENCE",
+            "MILD",
+            "TIGHT",
+            "ENHANCE",
+            "RESO 1",
+            "RESO 2",
+            "RESO 3"
+          ]
+        },
+        {
+          "name": "LOW",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -50,
+          "max": 50
+        },
+        {
+          "name": "HIGH",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -50,
+          "max": 50
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RESONANCE",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": 0,
+          "max": 100,
+          "availability": "TYPE = RESO 1, RESO 2 or RESO 3"
+        }
+      ]
     },
     {
       "name": "GUITAR SIM",
@@ -155,8 +520,58 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "TYPE",
+          "type": "enum",
+          "status": "documented",
+          "sourcePage": 7,
+          "values": [
+            "S → H",
+            "H → S",
+            "H → HALF TN",
+            "S → HOLLOW",
+            "H → HOLLOW",
+            "S → AC",
+            "H → AC",
+            "PIEZO → AC"
+          ]
+        },
+        {
+          "name": "LOW",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -50,
+          "max": 50
+        },
+        {
+          "name": "HIGH",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": -50,
+          "max": 50
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BODY",
+          "type": "integer",
+          "status": "documented",
+          "sourcePage": 7,
+          "min": 0,
+          "max": 100,
+          "availability": "TYPE = S → HOLLOW, H → HOLLOW, S → AC, H → AC or PIEZO → AC"
+        }
+      ]
     },
     {
       "name": "A.GUITAR SIM",
@@ -444,7 +859,7 @@
   "completeness": {
     "effectFamiliesListed": 22,
     "fullyTranscribedEffects": 0,
-    "partiallyTranscribedEffects": 2,
-    "warning": "Initial index only. Not production-complete; remaining parameter tables and all enum tables require transcription and validation."
+    "partiallyTranscribedEffects": 9,
+    "warning": "Initial index only. Parameter definitions are transcribed for selected families; enum labels are documented display values, not internal numeric IDs. Remaining effect tables, conditional rules and all TSL parameter-key mappings require transcription and validation."
   }
 }
