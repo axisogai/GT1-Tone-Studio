@@ -22,6 +22,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="../../data/catalog/gt1-catalog.v0.1.json" Link="Fixtures/gt1-catalog.v0.1.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../data/catalog/gt1-tsl-key-audit.v0.1.json" Link="Fixtures/gt1-tsl-key-audit.v0.1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../data/assets/asset-manifest.v1.json" Link="Fixtures/asset-manifest.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../data/assets/visual-bindings.v1.json" Link="Fixtures/visual-bindings.v1.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
