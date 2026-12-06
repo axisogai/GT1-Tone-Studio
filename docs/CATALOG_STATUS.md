@@ -83,3 +83,18 @@ A transcrição do catálogo foi ampliada para as tabelas de **A.GUITAR SIM, SLO
 O modelo `ParameterDefinition` e `EffectCatalogLoader` agora preservam também `Unit`, `SourcePage`, `EnumSource` e `SyncMode`, além de faixa, valores permitidos, estado de evidência e condição de disponibilidade. Isso evita perder a proveniência ou a semântica BPM quando o JSON é carregado para o domínio.
 
 O catálogo possui agora 26 entradas de efeito/família, todas marcadas como `partially-transcribed`; nenhuma foi promovida a definição completa. Isso inclui famílias de FX1/FX2, efeitos dedicados, OD/DS, PREAMP e PEDAL FX. Os IDs numéricos internos do TSL e os identificadores de parâmetro ainda exigem auditoria independente antes de qualquer editor de valores.
+
+## Expansão da transcrição — páginas 11–16
+
+Foram acrescentadas ao JSON as definições de **PEDAL FX, NS, FOOT VOL, DELAY, REVERB, MASTER SETTING e MASTER EQ**, além da ampliação das listas de opções e parâmetros de **OD/DS e PREAMP**. A transcrição registra as faixas e condições documentadas, incluindo TAP TIME somente para PAN, parâmetros de modulação somente para MODULATE, parâmetros de Tera Echo, SPRING somente para Reverb Spring, e controles de wah/pitch bend do PEDAL FX.
+
+O catálogo contém agora **32 entradas**, todas explicitamente `partially-transcribed`. A contagem não significa 32 efeitos totalmente decodificados: ainda não há correspondência validada entre cada nome de parâmetro do manual e as chaves internas do TSL, nem entre todas as opções de TYPE e seus códigos binários.
+
+### Divergência que exige auditoria antes de alterar o mapa PREAMP A
+A tabela PREAMP TYPE do Parameter Guide (páginas 12–13) apresenta, nessa ordem, **BG LEAD** e **BG DRIVE**. O mapa numérico atual do parser não atribui nome ao ID 16 e associa BG Drive ao ID 17. A lista de nomes do manual foi transcrita para o catálogo sem converter sua ordem em IDs. A associação binária desses dois nomes precisa ser confrontada com presets que usem esses modelos antes de corrigir ou confirmar o parser.
+
+### Limites mantidos
+- Os parâmetros do catálogo são referência documental, não campos editáveis automaticamente.
+- Opções de enumeração são nomes apresentados pela BOSS; não implicam códigos numéricos TSL.
+- Faixas de valores do manual não demonstram, por si só, a codificação ou escala armazenada no arquivo.
+- Os campos desconhecidos e bytes originais continuam preservados; não há gravação em preset ou comunicação com o hardware.
