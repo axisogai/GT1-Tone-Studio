@@ -14,7 +14,11 @@
 
 ## Cobertura estrutural identificada
 - Blocos principais: FX1, OD/DS, PREAMP, FX2, DELAY, REVERB, PEDAL FX, FOOT VOL, NS, MASTER e controles.
-- FX1 e FX2 compartilham várias famílias de efeitos, mas podem ter mapas de parâmetros próprios.
+- FX1 e FX2 compartilham a mesma lista de tipos segundo o Parameter Guide da BOSS; os mapas de parâmetros continuam separados por slot.
+- Mapeamento numérico FX1/FX2: IDs 0–22 seguem a ordem do catálogo FX1 já auditado. Para FX2, há confirmação direta em presets ativos para os IDs 0, 3, 4, 5, 8, 10, 15, 16, 17, 18, 19, 21 e 22; os demais reutilizam a lista comum documentada e a ordem validada em FX1, sem alegar observação direta em preset FX2.
+- Evidências FX2: LiveSetNovo2024 (99 patches), Room (4 patches), JCM Simulator, Killing in the Name, Mesa Boogie e outros presets da biblioteca Dropbox. O parâmetro `fx2_on_off` é lido separadamente de `fx2_fx_type`; o ID só é apresentado como efeito ativo quando a flag está ligada.
+- Testes automatizados cobrem os 23 IDs FX2 e mantêm o marcador de mapeamento pendente para ID 23 ou superior.
+
 - PREAMP inclui TYPE, GAIN, LEVEL, BASS, MIDDLE, TREBLE, PRESENCE, BRIGHT e SP TYPE, com disponibilidade condicional conforme o tipo de preamp.
 - OD/DS inclui ON/OFF, TYPE, DRIVE, TONE, E.LEVEL, BOTTOM e D.LEVEL.
 - O manual lista famílias como COMP, LIMITER, T.WAH, GEQ, PEQ, TONE MOD, GUITAR SIM, A.GUITAR SIM, SLOW GEAR, OCTAVE, PITCH SHIFT, HARMONIST, OVERTONE, FEEDBACKER, PHASER, FLANGER, TREMOLO, ROTARY, UNI-V, VIBRATO, CHORUS e SUB DELAY.
