@@ -854,6 +854,18 @@
           "min": 0,
           "max": 100,
           "sourcePage": 8
+        },
+        {
+          "name": "D.LEVEL",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented",
+          "sourcePage": 8,
+          "tslKeys": [
+            "fx1_octave_direct_mix",
+            "fx2_octave_direct_mix"
+          ]
         }
       ]
     },
