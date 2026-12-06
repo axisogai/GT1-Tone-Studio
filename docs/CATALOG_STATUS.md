@@ -116,7 +116,7 @@ Nos 201 patches examinados, `comp_on_off`, `chorus_on_off` e `send_return_on_off
 ### Divergência de Graphic EQ
 O Parameter Guide transcrito anteriormente descreve sete bandas, enquanto o inventário TSL apresenta dez chaves de banda (`31Hz` a `16kHz`) em FX1 e FX2. O mapeamento e a transcrição dessa família ficam bloqueados até reconciliar a tabela correta do manual e a estrutura efetiva do GT-1. Não converter valores observados (por exemplo, 20 ou 22) em dB sem confirmar a codificação.
 
-A auditoria automática comparou cada `tslKeys` declarado no catálogo com o inventário observado: **303 vínculos declarados, 303 encontrados, nenhum vínculo apontando para chave ausente**. O teste `EveryDeclaredTslKeyExistsInTheObservedKeyInventory` agora impede que novos vínculos inexistentes sejam introduzidos sem atualizar primeiro a evidência. Isso confirma existência da chave, não sua escala, codificação ou semântica completa.
+A auditoria automática comparou cada `tslKeys` declarado no catálogo com o inventário observado: **310 vínculos declarados, 310 encontrados, nenhum vínculo apontando para chave ausente**. O teste `EveryDeclaredTslKeyExistsInTheObservedKeyInventory` agora impede que novos vínculos inexistentes sejam introduzidos sem atualizar primeiro a evidência. Isso confirma existência da chave, não sua escala, codificação ou semântica completa.
 
 ## Codificação composta de campos numéricos TSL
 
@@ -125,3 +125,6 @@ A análise dos três LiveSets encontrou **40 tripletos** no formato `campo`, `ca
 `campo = campo_h × 128 + campo_l`
 
 Isso confirma a recomposição de um valor de 14 bits a partir de dois componentes de 7 bits para os campos identificados, incluindo `delay_delay_time`, `fx1_sub_delay_time`, `fx2_sub_delay_time` e `master_bpm`. A relação está registrada em `compositeFieldEncodings` no inventário e em `TslKeyEncoding` nos parâmetros já mapeados. Ela não determina unidade, escala musical, faixa válida ou conversão para milissegundos/BPM; esses significados continuam vinculados às tabelas e evidências específicas de cada parâmetro.
+
+### REVERB no modo DELAY
+A família REVERB agora também contém os cinco parâmetros específicos do modo `TYPE = DELAY`: DELAY TIME, DELAY FEEDBACK, DELAY HIGH CUT, DELAY E.LEVEL e DELAY D.LEVEL. As chaves `reverb_dd_*` foram identificadas no LiveSet de catálogo com os oito tipos de Reverb; os parâmetros ficam condicionados ao tipo DELAY conforme a tabela de controladores do Parameter Guide (p. 19 impresso). A faixa/unidade desses cinco campos não foi promovida a faixa editável nesta etapa.
