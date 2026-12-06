@@ -146,6 +146,38 @@ public sealed class Gt1TslParserTests
         Assert.Equal(expectedName, effect.EffectName);
     }
 
+    [Theory]
+    [InlineData(0, "Cry Wah")]
+    [InlineData(1, "VO Wah")]
+    [InlineData(2, "Fat Wah")]
+    [InlineData(3, "Light Wah")]
+    [InlineData(4, "7String Wah")]
+    [InlineData(5, "Reso Wah")]
+    [InlineData(6, "Pedal Bend")]
+    [InlineData(7, "Tipo 7 (mapeamento pendente)")]
+    public void Parse_MapsCatalogVerifiedPedalFxTypesAndLeavesUnknownIdsExplicit(int typeId, string expectedName)
+    {
+        var json = $"""
+        {
+          "device": "GT-1",
+          "patchList": [
+            { "params": {
+              "pedal_fx_on_off": 1,
+              "pedal_fx_wah_type": {{typeId}}
+            } }
+          ]
+        }
+        """;
+
+        var result = _parser.Parse(Encoding.UTF8.GetBytes(json));
+
+        var effect = Assert.Single(Assert.Single(result.TslMetadata!.Patches).ActiveEffects);
+        Assert.Equal("Pedal FX", effect.Module);
+        Assert.Equal("Ligado", effect.ActivationState);
+        Assert.Equal(typeId, effect.TypeValue);
+        Assert.Equal(expectedName, effect.EffectName);
+    }
+
     [Fact]
     public void Parse_ReportsModuleActivationSeparatelyFromEffectTypeId()
     {
