@@ -58,7 +58,7 @@ public sealed class Gt1TslParserTests
         Assert.Equal(4, patch.ChainPositionCount);
         Assert.Equal(new[]
         {
-            "FX1",
+            "Compressor",
             "Chorus",
             "Tipo 2 (mapeamento pendente)",
             "Analog",
@@ -71,6 +71,32 @@ public sealed class Gt1TslParserTests
         Assert.Empty(result.Document.Blocks);
         Assert.Equal(bytes, result.Document.SourceBytes.ToArray());
         Assert.Equal(bytes, result.Document.UnparsedRecords[0].Bytes.ToArray());
+    }
+
+    [Fact]
+    public void Parse_MapsVerifiedFx1TypeIdsAndLeavesUnknownIdsExplicit()
+    {
+        const string json = """
+        {
+          "device": "GT-1",
+          "patchList": [
+            { "params": {
+              "fx1_on_off": 1,
+              "fx1_fx_type": 22
+            } },
+            { "params": {
+              "fx1_on_off": 1,
+              "fx1_fx_type": 23
+            } }
+          ]
+        }
+        """;
+
+        var result = _parser.Parse(Encoding.UTF8.GetBytes(json));
+        var patches = result.TslMetadata!.Patches;
+
+        Assert.Equal("Sub Delay", Assert.Single(patches[0].ActiveEffects).EffectName);
+        Assert.Equal("Tipo 23 (mapeamento pendente)", Assert.Single(patches[1].ActiveEffects).EffectName);
     }
 
     [Fact]
