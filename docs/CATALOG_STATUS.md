@@ -115,3 +115,5 @@ Nos 201 patches examinados, `comp_on_off`, `chorus_on_off` e `send_return_on_off
 
 ### Divergência de Graphic EQ
 O Parameter Guide transcrito anteriormente descreve sete bandas, enquanto o inventário TSL apresenta dez chaves de banda (`31Hz` a `16kHz`) em FX1 e FX2. O mapeamento e a transcrição dessa família ficam bloqueados até reconciliar a tabela correta do manual e a estrutura efetiva do GT-1. Não converter valores observados (por exemplo, 20 ou 22) em dB sem confirmar a codificação.
+
+A auditoria automática comparou cada `tslKeys` declarado no catálogo com o inventário observado: **218 vínculos declarados, 218 encontrados, nenhum vínculo apontando para chave ausente**. O teste `EveryDeclaredTslKeyExistsInTheObservedKeyInventory` agora impede que novos vínculos inexistentes sejam introduzidos sem atualizar primeiro a evidência. Isso confirma existência da chave, não sua escala, codificação ou semântica completa.
