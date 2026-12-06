@@ -1372,52 +1372,82 @@
         {
           "name": "ON/OFF",
           "type": "boolean",
+          "status": "documented",
           "values": [
             "OFF",
             "ON"
           ],
-          "status": "documented"
+          "sourcePage": 12
         },
         {
           "name": "TYPE",
           "type": "enum",
           "status": "documented",
-          "enumSource": "OD/DS TYPE table"
+          "values": [
+            "MID BOOST",
+            "CLEAN BST",
+            "TREBLE BST",
+            "CRUNCH",
+            "NATURAL OD",
+            "WARM OD",
+            "FAT DS",
+            "LEAD DS",
+            "METAL DS",
+            "OCT FUZZ",
+            "A-DIST",
+            "BLUES OD",
+            "OD-1",
+            "T-SCREAM",
+            "TURBO OD",
+            "DISTORTION",
+            "RAT",
+            "GUV DS",
+            "DST+",
+            "METAL ZONE",
+            "60S FUZZ",
+            "MUFF FUZZ"
+          ],
+          "sourcePage": 12
         },
         {
           "name": "DRIVE",
           "type": "integer",
+          "status": "documented",
           "min": 0,
           "max": 120,
-          "status": "documented"
+          "sourcePage": 12
         },
         {
           "name": "TONE",
           "type": "integer",
+          "status": "documented",
           "min": -50,
           "max": 50,
-          "status": "documented"
+          "sourcePage": 12
         },
         {
           "name": "E.LEVEL",
           "type": "integer",
+          "status": "documented",
           "min": 0,
           "max": 100,
-          "status": "documented"
+          "sourcePage": 12
         },
         {
           "name": "BOTTOM",
           "type": "integer",
+          "status": "documented",
           "min": -50,
           "max": 50,
-          "status": "documented"
+          "sourcePage": 12
         },
         {
           "name": "D.LEVEL",
           "type": "integer",
+          "status": "documented",
           "min": 0,
           "max": 100,
-          "status": "documented"
+          "sourcePage": 12
         }
       ]
     },
@@ -1431,75 +1461,125 @@
         {
           "name": "ON/OFF",
           "type": "boolean",
+          "status": "documented",
           "values": [
             "OFF",
             "ON"
           ],
-          "status": "documented"
+          "sourcePage": 12
         },
         {
           "name": "TYPE",
           "type": "enum",
           "status": "documented",
-          "enumSource": "PREAMP TYPE table"
+          "values": [
+            "NATURAL CLEAN",
+            "FULL RANGE",
+            "COMBO CRUNCH",
+            "STACK CRUNCH",
+            "HiGAIN STACK",
+            "POWER DRIVE",
+            "EXTREME LEAD",
+            "CORE METAL",
+            "JC-120",
+            "CLEAN TWIN",
+            "PRO CRUNCH",
+            "TWEED",
+            "DELUXE CRUNCH",
+            "VO DRIVE",
+            "VO LEAD",
+            "MATCH DRIVE",
+            "BG LEAD",
+            "BG DRIVE",
+            "MS1959 I",
+            "MS1959 I+II",
+            "R-FIER VINTAGE",
+            "R-FIER MODERN",
+            "T-AMP LEAD",
+            "SLDN",
+            "5150 DRIVE",
+            "BGNR UB",
+            "ORNG ROCK"
+          ],
+          "sourcePage": 12,
+          "enumSource": "PREAMP TYPE table; display order only; internal numeric IDs require independent validation"
         },
         {
           "name": "GAIN",
           "type": "integer",
+          "status": "documented",
           "min": 0,
           "max": 120,
-          "status": "documented"
+          "sourcePage": 12
         },
         {
           "name": "LEVEL",
           "type": "integer",
+          "status": "documented",
           "min": 0,
           "max": 100,
-          "status": "documented"
+          "sourcePage": 12
         },
         {
           "name": "BASS",
           "type": "integer",
+          "status": "documented",
           "min": 0,
           "max": 100,
-          "status": "documented"
+          "sourcePage": 12
         },
         {
           "name": "MIDDLE",
           "type": "integer",
+          "status": "documented",
           "min": 0,
           "max": 100,
-          "status": "documented"
+          "sourcePage": 12
         },
         {
           "name": "TREBLE",
           "type": "integer",
+          "status": "documented",
           "min": 0,
           "max": 100,
-          "status": "documented"
+          "sourcePage": 12
         },
         {
           "name": "PRESENCE",
           "type": "integer",
+          "status": "documented",
           "min": 0,
           "max": 100,
-          "status": "documented"
+          "sourcePage": 12
         },
         {
           "name": "BRIGHT",
           "type": "boolean",
+          "status": "documented",
           "values": [
             "OFF",
             "ON"
           ],
-          "availability": "selected PREAMP TYPE only",
-          "status": "conditional"
+          "availability": "Only selected PREAMP TYPEs",
+          "sourcePage": 12
         },
         {
           "name": "SP TYPE",
           "type": "enum",
           "status": "documented",
-          "enumSource": "speaker type table"
+          "values": [
+            "OFF",
+            "ORIGIN",
+            "1x8",
+            "1x10",
+            "1x12",
+            "2x12",
+            "4x10",
+            "4x12",
+            "8x12"
+          ],
+          "availability": "OUTPUT SELECT = LINE/PHONE",
+          "sourcePage": 12
         }
       ]
     },
@@ -1580,6 +1660,390 @@
           "sourcePage": 11
         }
       ]
+    },
+    {
+      "name": "NS",
+      "blocks": [
+        "NS"
+      ],
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "THRESHOLD",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 14
+        },
+        {
+          "name": "RELEASE",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 14
+        },
+        {
+          "name": "DETECT",
+          "type": "enum",
+          "status": "documented",
+          "values": [
+            "INPUT",
+            "NS INPUT",
+            "FV OUT"
+          ],
+          "sourcePage": 14
+        }
+      ]
+    },
+    {
+      "name": "FOOT VOL",
+      "blocks": [
+        "FOOT_VOL"
+      ],
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "MIN",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 14
+        },
+        {
+          "name": "MAX",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 14
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 14
+        }
+      ]
+    },
+    {
+      "name": "DELAY",
+      "blocks": [
+        "DELAY"
+      ],
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "TYPE",
+          "type": "enum",
+          "status": "documented",
+          "values": [
+            "STANDARD",
+            "PAN",
+            "REVERSE",
+            "ANALOG",
+            "TAPE",
+            "MODULATE",
+            "TERA ECHO"
+          ],
+          "sourcePage": 14
+        },
+        {
+          "name": "TIME",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "1 ms–2000 ms",
+            "BPM"
+          ],
+          "syncMode": "MASTER BPM",
+          "sourcePage": 14
+        },
+        {
+          "name": "FEEDBACK",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 14
+        },
+        {
+          "name": "HIGH CUT",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "630 Hz–12.5 kHz",
+            "FLAT"
+          ],
+          "sourcePage": 14
+        },
+        {
+          "name": "E.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 120,
+          "sourcePage": 14
+        },
+        {
+          "name": "TAP TIME",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "availability": "TYPE = PAN",
+          "sourcePage": 14
+        },
+        {
+          "name": "MOD RATE",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "availability": "TYPE = MODULATE",
+          "sourcePage": 15
+        },
+        {
+          "name": "MOD DEPTH",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "availability": "TYPE = MODULATE",
+          "sourcePage": 15
+        },
+        {
+          "name": "TERA TIME",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "availability": "TYPE = TERA ECHO",
+          "sourcePage": 15
+        },
+        {
+          "name": "TERA FEEDBACK",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "availability": "TYPE = TERA ECHO",
+          "sourcePage": 15
+        },
+        {
+          "name": "TERA E.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "availability": "TYPE = TERA ECHO",
+          "sourcePage": 15
+        },
+        {
+          "name": "TONE",
+          "type": "integer",
+          "status": "documented",
+          "min": -50,
+          "max": 50,
+          "availability": "TYPE = TERA ECHO",
+          "sourcePage": 15
+        },
+        {
+          "name": "D.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "availability": "TYPE = TERA ECHO or PAN",
+          "sourcePage": 15
+        },
+        {
+          "name": "HOLD",
+          "type": "boolean",
+          "status": "documented",
+          "values": [
+            "OFF",
+            "ON"
+          ],
+          "availability": "TYPE = TERA ECHO",
+          "sourcePage": 15
+        }
+      ]
+    },
+    {
+      "name": "REVERB",
+      "blocks": [
+        "REVERB"
+      ],
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "TYPE",
+          "type": "enum",
+          "status": "documented",
+          "values": [
+            "AMBIENCE",
+            "ROOM",
+            "HALL 1",
+            "HALL 2",
+            "PLATE",
+            "SPRING",
+            "MODULATE",
+            "DELAY"
+          ],
+          "sourcePage": 15
+        },
+        {
+          "name": "TIME",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "0.1 s–10.0 s"
+          ],
+          "sourcePage": 15
+        },
+        {
+          "name": "E.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 15
+        },
+        {
+          "name": "LOW CUT",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "FLAT",
+            "20 Hz–800 Hz"
+          ],
+          "sourcePage": 15
+        },
+        {
+          "name": "HIGH CUT",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "630 Hz–12.5 kHz",
+            "FLAT"
+          ],
+          "sourcePage": 15
+        },
+        {
+          "name": "SPRING",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "availability": "TYPE = SPRING",
+          "sourcePage": 15
+        }
+      ]
+    },
+    {
+      "name": "MASTER SETTING",
+      "blocks": [
+        "MASTER"
+      ],
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "PATCH LVL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 200,
+          "sourcePage": 16
+        },
+        {
+          "name": "BPM",
+          "type": "integer",
+          "status": "documented",
+          "min": 40,
+          "max": 250,
+          "unit": "BPM",
+          "sourcePage": 16
+        },
+        {
+          "name": "KEY",
+          "type": "enum",
+          "status": "documented",
+          "values": [
+            "C / Am",
+            "G / Em",
+            "D / Bm",
+            "A / F#m",
+            "E / C#m",
+            "B / G#m",
+            "F# / D#m",
+            "F / Dm",
+            "Bb / Gm",
+            "Eb / Cm",
+            "Ab / Fm",
+            "Db / Bbm"
+          ],
+          "sourcePage": 16
+        }
+      ]
+    },
+    {
+      "name": "MASTER EQ",
+      "blocks": [
+        "MASTER"
+      ],
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "LOW GAIN",
+          "type": "integer",
+          "status": "documented",
+          "min": -20,
+          "max": 20,
+          "unit": "dB",
+          "sourcePage": 16
+        },
+        {
+          "name": "MID GAIN",
+          "type": "integer",
+          "status": "documented",
+          "min": -20,
+          "max": 20,
+          "unit": "dB",
+          "sourcePage": 16
+        },
+        {
+          "name": "HIGH GAIN",
+          "type": "integer",
+          "status": "documented",
+          "min": -20,
+          "max": 20,
+          "unit": "dB",
+          "sourcePage": 16
+        },
+        {
+          "name": "MID FREQ",
+          "type": "decimal",
+          "status": "documented",
+          "min": 20,
+          "max": 10000,
+          "unit": "Hz",
+          "sourcePage": 16
+        },
+        {
+          "name": "MID Q",
+          "type": "decimal",
+          "status": "documented",
+          "min": 0.5,
+          "max": 16,
+          "sourcePage": 16
+        }
+      ]
     }
   ],
   "parameterRules": [
@@ -1589,9 +2053,9 @@
     "Unknown parameters and raw values must survive import/export unchanged."
   ],
   "completeness": {
-    "effectFamiliesListed": 26,
+    "effectFamiliesListed": 32,
     "fullyTranscribedEffects": 0,
-    "partiallyTranscribedEffects": 26,
-    "warning": "Initial index only. Parameter definitions are transcribed for many families from the Parameter Guide, but parameter-key mappings in TSL, type-dependent page variants, controller semantics, numeric enum IDs and complete Delay/Reverb/Preamp/OD-DS tables remain under validation."
+    "partiallyTranscribedEffects": 32,
+    "warning": "Parameter Guide tables are transcribed for the documented effect families, but internal TSL parameter keys, numeric enum IDs, type-specific parameter visibility, and binary field relationships still require independent validation. Do not expose as an editable preset schema."
   }
 }
