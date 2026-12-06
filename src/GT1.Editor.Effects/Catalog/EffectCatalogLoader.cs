@@ -80,7 +80,9 @@ public sealed class EffectCatalogLoader
                         EvidenceStatus: OptionalString(parameter, "status") ?? "unverified",
                         SourceId: "parameter-guide",
                         SourcePage: OptionalInt(parameter, "sourcePage"),
-                        AvailabilityCondition: OptionalString(parameter, "availability")));
+                        AvailabilityCondition: OptionalString(parameter, "availability"),
+                        EnumSource: OptionalString(parameter, "enumSource"),
+                        SyncMode: OptionalString(parameter, "syncMode")));
                 }
             }
             EnsureUnique(parameters.Select(x => x.Id), $"parameter in {name}");
