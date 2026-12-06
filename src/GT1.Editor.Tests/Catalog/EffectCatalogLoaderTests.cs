@@ -20,10 +20,38 @@ public sealed class EffectCatalogLoaderTests
         Assert.Equal("GT-1", result.Model);
         Assert.Equal("partial", result.Status);
         Assert.Equal(11, result.BlockFamilies.Count);
-        Assert.Equal(24, result.Effects.Count);
+        Assert.Equal(26, result.Effects.Count);
         Assert.Contains(result.Warnings, warning => warning.Contains("not production-complete", StringComparison.Ordinal));
         Assert.Contains(result.Effects, effect => effect.DisplayName == "PREAMP" &&
             effect.EvidenceStatus == "partially-transcribed");
+    }
+
+
+    [Fact]
+    public void LoadsParameterUnitsPagesEnumSourcesAndConditions()
+    {
+        var result = _loader.Load(File.ReadAllText(FixturePath));
+
+        var compressor = Assert.Single(result.Effects, effect => effect.DisplayName == "COMP");
+        var compressorType = Assert.Single(compressor.Parameters, parameter => parameter.DisplayName == "TYPE");
+        Assert.Equal("documented", compressorType.EvidenceStatus);
+        Assert.Equal("COMPRESSOR TYPE table; display order only; internal numeric IDs unverified", compressorType.EnumSource);
+        Assert.Equal(6, compressorType.SourcePage);
+
+        var graphicEq = Assert.Single(result.Effects, effect => effect.DisplayName == "GEQ");
+        var band = Assert.Single(graphicEq.Parameters, parameter => parameter.DisplayName == "100Hz");
+        Assert.Equal("dB", band.Unit);
+        Assert.Equal(-20, band.Minimum);
+        Assert.Equal(20, band.Maximum);
+        Assert.Equal(7, band.SourcePage);
+
+        var toneModify = Assert.Single(result.Effects, effect => effect.DisplayName == "TONE MOD");
+        var resonance = Assert.Single(toneModify.Parameters, parameter => parameter.DisplayName == "RESONANCE");
+        Assert.Equal("TYPE = RESO 1, RESO 2 or RESO 3", resonance.AvailabilityCondition);
+
+        var chorus = Assert.Single(result.Effects, effect => effect.DisplayName == "CHORUS");
+        var rate = Assert.Single(chorus.Parameters, parameter => parameter.DisplayName == "RATE");
+        Assert.Equal("MASTER BPM", rate.SyncMode);
     }
 
     [Fact]
