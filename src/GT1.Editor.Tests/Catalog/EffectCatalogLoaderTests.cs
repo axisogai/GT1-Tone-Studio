@@ -139,6 +139,25 @@ public sealed class EffectCatalogLoaderTests
         Assert.Empty(missing);
     }
 
+
+    [Fact]
+    public void CompositeTslHighLowFieldsMatchTheObservedFourteenBitFormula()
+    {
+        var auditPath = Path.Combine(AppContext.BaseDirectory, "Fixtures", "gt1-tsl-key-audit.v0.1.json");
+        using var audit = System.Text.Json.JsonDocument.Parse(File.ReadAllText(auditPath));
+        var composite = audit.RootElement.GetProperty("compositeFieldEncodings");
+
+        Assert.Equal(40, composite.GetProperty("tripletCount").GetInt32());
+        Assert.True(composite.GetProperty("allTripletsMatch").GetBoolean());
+        foreach (var triplet in composite.GetProperty("triplets").EnumerateArray())
+        {
+            Assert.Equal(
+                triplet.GetProperty("samples").GetInt32(),
+                triplet.GetProperty("matches").GetInt32());
+            Assert.Equal(0, triplet.GetProperty("mismatches").GetInt32());
+        }
+    }
+
     [Fact]
     public void RejectsDuplicateEffectIdentifiers()
     {
