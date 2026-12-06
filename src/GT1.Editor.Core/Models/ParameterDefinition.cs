@@ -15,4 +15,5 @@ public sealed record ParameterDefinition(
     int? SourcePage = null,
     string? AvailabilityCondition = null,
     string? EnumSource = null,
-    string? SyncMode = null);
+    string? SyncMode = null,
+    IReadOnlyList<string>? TslKeys = null);
