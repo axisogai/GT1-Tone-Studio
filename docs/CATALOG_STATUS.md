@@ -98,3 +98,20 @@ A tabela PREAMP TYPE do Parameter Guide (páginas 12–13) apresenta, nessa orde
 - Opções de enumeração são nomes apresentados pela BOSS; não implicam códigos numéricos TSL.
 - Faixas de valores do manual não demonstram, por si só, a codificação ou escala armazenada no arquivo.
 - Os campos desconhecidos e bytes originais continuam preservados; não há gravação em preset ou comunicação com o hardware.
+
+## Inventário de chaves TSL e primeiros vínculos semânticos
+
+Foi criado `data/catalog/gt1-tsl-key-audit.v0.1.json` a partir de três arquivos Dropbox (`LiveSetNovo2024.tsl`, `GT-1_Rory Vox.tsl` e `Simple Drive.tsl`), totalizando 201 patches. Os três conjuntos apresentam o mesmo inventário de **1.040 chaves**; todas as chaves aparecem em todos os patches examinados. O arquivo registra tipos de valores, quantidade de valores distintos e mínimos/máximos observados, sem convertê-los em faixas de edição.
+
+Os primeiros vínculos explícitos foram acrescentados em `tslKeys` nas definições de parâmetros e agora são preservados por `ParameterDefinition`/`EffectCatalogLoader`. Entre eles:
+- COMPRESSOR dedicado: `comp_*`; COMP selecionável em FX1/FX2: `fx1_adv_comp_*` e `fx2_adv_comp_*`.
+- CHORUS dedicado: `chorus_*`; CHORUS de FX1/FX2: `fx1_chorus_*` e `fx2_chorus_*`.
+- PREAMP A/B: `preamp_a_*` e `preamp_b_*` para controles comuns.
+- OD/DS, T.WAH, TONE MODIFY, GUITAR SIM, AC.PROC., SLOW GEAR, OVERTONE, FEEDBACKER, PHASER, FLANGER, TREMOLO, UNI-V, VIBRATO, SUB DELAY, PEDAL FX, FOOT VOL, DELAY, REVERB e NS têm vínculos iniciais para os campos com correspondência nominal direta.
+- SEND/RETURN tem chaves identificadas, mas permanece `unverified`; sua escala e semântica não foram inferidas.
+
+### Estados observados que não autorizam preencher enums
+Nos 201 patches examinados, `comp_on_off`, `chorus_on_off` e `send_return_on_off` aparecem sempre como 0; `comp_type` também permanece em 0. Portanto, a amostra não valida os códigos numéricos dos tipos do compressor dedicado nem modos ativos de Chorus/Send Return. Os valores de `preamp_b_type` também não variam nessa amostra. O catálogo preserva essas limitações.
+
+### Divergência de Graphic EQ
+O Parameter Guide transcrito anteriormente descreve sete bandas, enquanto o inventário TSL apresenta dez chaves de banda (`31Hz` a `16kHz`) em FX1 e FX2. O mapeamento e a transcrição dessa família ficam bloqueados até reconciliar a tabela correta do manual e a estrutura efetiva do GT-1. Não converter valores observados (por exemplo, 20 ou 22) em dB sem confirmar a codificação.
