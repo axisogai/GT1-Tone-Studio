@@ -214,7 +214,11 @@
             "RACK 160D",
             "VTG RACK U"
           ],
-          "enumSource": "LIMITER TYPE table; display order only; internal numeric IDs unverified"
+          "enumSource": "LIMITER TYPE table; display order only; internal numeric IDs unverified",
+          "tslKeys": [
+            "fx1_limiter_type",
+            "fx2_limiter_type"
+          ]
         },
         {
           "name": "THRESHOLD",
@@ -222,7 +226,11 @@
           "status": "documented",
           "sourcePage": 6,
           "min": 0,
-          "max": 100
+          "max": 100,
+          "tslKeys": [
+            "fx1_limiter_thresh",
+            "fx2_limiter_thresh"
+          ]
         },
         {
           "name": "RATIO",
@@ -232,7 +240,11 @@
           "values": [
             "1:1–INF:1"
           ],
-          "unit": "ratio"
+          "unit": "ratio",
+          "tslKeys": [
+            "fx1_limiter_ratio",
+            "fx2_limiter_ratio"
+          ]
         },
         {
           "name": "LEVEL",
@@ -240,7 +252,11 @@
           "status": "documented",
           "sourcePage": 6,
           "min": 0,
-          "max": 100
+          "max": 100,
+          "tslKeys": [
+            "fx1_limiter_level",
+            "fx2_limiter_level"
+          ]
         },
         {
           "name": "ATTACK",
@@ -248,7 +264,11 @@
           "status": "documented",
           "sourcePage": 6,
           "min": 0,
-          "max": 100
+          "max": 100,
+          "tslKeys": [
+            "fx1_limiter_attack",
+            "fx2_limiter_attack"
+          ]
         },
         {
           "name": "RELEASE",
@@ -256,7 +276,11 @@
           "status": "documented",
           "sourcePage": 6,
           "min": 0,
-          "max": 100
+          "max": 100,
+          "tslKeys": [
+            "fx1_limiter_release",
+            "fx2_limiter_release"
+          ]
         }
       ]
     },
@@ -342,6 +366,18 @@
           "tslKeys": [
             "fx1_t_wah_effect_level",
             "fx2_t_wah_effect_level"
+          ]
+        },
+        {
+          "name": "D.LEVEL",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented",
+          "sourcePage": 7,
+          "tslKeys": [
+            "fx1_t_wah_direct_mix",
+            "fx2_t_wah_direct_mix"
           ]
         }
       ]
@@ -1661,6 +1697,18 @@
           "min": 0,
           "max": 100,
           "sourcePage": 11
+        },
+        {
+          "name": "D.LEVEL",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented",
+          "sourcePage": 11,
+          "tslKeys": [
+            "fx1_sub_delay_direct_mix",
+            "fx2_sub_delay_direct_mix"
+          ]
         }
       ]
     },
@@ -1768,6 +1816,17 @@
           "min": 0,
           "max": 100,
           "sourcePage": 12
+        },
+        {
+          "name": "D.LEVEL",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented",
+          "sourcePage": 12,
+          "tslKeys": [
+            "od_ds_direct_mix"
+          ]
         }
       ]
     },
@@ -1996,6 +2055,30 @@
           "tslKeys": [
             "fx1_ac_processor_treble",
             "fx2_ac_processor_treble"
+          ]
+        },
+        {
+          "name": "PRESENCE",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented",
+          "sourcePage": 9,
+          "tslKeys": [
+            "fx1_ac_processor_presence",
+            "fx2_ac_processor_presence"
+          ]
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented",
+          "sourcePage": 9,
+          "tslKeys": [
+            "fx1_ac_processor_level",
+            "fx2_ac_processor_level"
           ]
         }
       ]
@@ -2746,6 +2829,17 @@
           "sourcePage": 10,
           "tslKeys": [
             "chorus_high_cut"
+          ]
+        },
+        {
+          "name": "D.LEVEL",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "status": "documented",
+          "sourcePage": 10,
+          "tslKeys": [
+            "chorus_direct_level"
           ]
         }
       ]
