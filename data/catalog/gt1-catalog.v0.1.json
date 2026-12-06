@@ -136,7 +136,11 @@
             "MILD (MONO)",
             "STEREO (STEREO)"
           ],
-          "enumSource": "COMPRESSOR TYPE table; display order only; internal numeric IDs unverified"
+          "enumSource": "COMPRESSOR TYPE table; display order only; internal numeric IDs unverified",
+          "tslKeys": [
+            "fx1_adv_comp_type",
+            "fx2_adv_comp_type"
+          ]
         },
         {
           "name": "SUSTAIN",
@@ -145,7 +149,11 @@
           "sourcePage": 6,
           "min": 0,
           "max": 100,
-          "unit": "0–100"
+          "unit": "0–100",
+          "tslKeys": [
+            "fx1_adv_comp_sustain",
+            "fx2_adv_comp_sustain"
+          ]
         },
         {
           "name": "ATTACK",
@@ -154,7 +162,11 @@
           "sourcePage": 6,
           "min": 0,
           "max": 100,
-          "unit": "0–100"
+          "unit": "0–100",
+          "tslKeys": [
+            "fx1_adv_comp_attack",
+            "fx2_adv_comp_attack"
+          ]
         },
         {
           "name": "LEVEL",
@@ -163,7 +175,11 @@
           "sourcePage": 6,
           "min": 0,
           "max": 100,
-          "unit": "0–100"
+          "unit": "0–100",
+          "tslKeys": [
+            "fx1_adv_comp_level",
+            "fx2_adv_comp_level"
+          ]
         },
         {
           "name": "TONE",
@@ -172,7 +188,11 @@
           "sourcePage": 6,
           "min": -50,
           "max": 50,
-          "unit": "-50–+50"
+          "unit": "-50–+50",
+          "tslKeys": [
+            "fx1_adv_comp_tone",
+            "fx2_adv_comp_tone"
+          ]
         }
       ]
     },
@@ -2004,7 +2024,10 @@
             "PEDAL BND"
           ],
           "status": "documented",
-          "sourcePage": 11
+          "sourcePage": 11,
+          "tslKeys": [
+            "pedal_fx_wah_type"
+          ]
         },
         {
           "name": "PDL POS",
@@ -2013,7 +2036,10 @@
           "max": 100,
           "status": "documented",
           "availability": "CRY WAH–RESO WAH; assigned to expression controller",
-          "sourcePage": 11
+          "sourcePage": 11,
+          "tslKeys": [
+            "pedal_fx_wah_position"
+          ]
         },
         {
           "name": "PDL MIN",
@@ -2022,7 +2048,10 @@
           "max": 100,
           "status": "documented",
           "availability": "CRY WAH–RESO WAH",
-          "sourcePage": 11
+          "sourcePage": 11,
+          "tslKeys": [
+            "pedal_fx_wah_pedal_min"
+          ]
         },
         {
           "name": "PDL MAX",
@@ -2031,7 +2060,10 @@
           "max": 100,
           "status": "documented",
           "availability": "CRY WAH–RESO WAH",
-          "sourcePage": 11
+          "sourcePage": 11,
+          "tslKeys": [
+            "pedal_fx_wah_pedal_max"
+          ]
         },
         {
           "name": "LEVEL",
@@ -2040,7 +2072,10 @@
           "max": 100,
           "status": "documented",
           "availability": "CRY WAH–RESO WAH",
-          "sourcePage": 11
+          "sourcePage": 11,
+          "tslKeys": [
+            "pedal_fx_wah_effect_level"
+          ]
         },
         {
           "name": "PITCH (PEDAL BEND)",
@@ -2049,7 +2084,10 @@
           "max": 24,
           "status": "documented",
           "availability": "TYPE = PEDAL BND",
-          "sourcePage": 11
+          "sourcePage": 11,
+          "tslKeys": [
+            "pedal_fx_pedal_bend_pitch"
+          ]
         },
         {
           "name": "PDL POS (PEDAL BEND)",
@@ -2058,7 +2096,10 @@
           "max": 100,
           "status": "documented",
           "availability": "TYPE = PEDAL BND; assigned to expression controller",
-          "sourcePage": 11
+          "sourcePage": 11,
+          "tslKeys": [
+            "pedal_fx_pedal_bend_position"
+          ]
         },
         {
           "name": "LEVEL (PEDAL BEND)",
@@ -2067,7 +2108,10 @@
           "max": 100,
           "status": "documented",
           "availability": "TYPE = PEDAL BND",
-          "sourcePage": 11
+          "sourcePage": 11,
+          "tslKeys": [
+            "pedal_fx_pedal_bend_effect_level"
+          ]
         }
       ]
     },
