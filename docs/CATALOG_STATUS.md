@@ -35,3 +35,27 @@
 
 ## Critério de conclusão
 Um parâmetro só será marcado como `verified` quando houver nome, tipo, faixa/enumeração e referência de página (quando aplicável), sem divergência entre fonte e transcrição. O catálogo v0.1 é uma base estrutural, não uma declaração de cobertura completa.
+
+## Cobertura efetivamente implementada no parser TSL
+
+A seção abaixo descreve o que o parser apresenta hoje em tempo de execução. Ela não significa que todos os parâmetros internos de cada efeito estejam decodificados.
+
+### Tipos com nomes implementados
+- **PREAMP A** (`preamp_a_type`): IDs 0–15 e 17–26, conforme a lista de nomes do Parameter Guide; ID 16 não consta no mapa.
+- **FX1 e FX2** (`fx1_fx_type`, `fx2_fx_type`): IDs 0–22, lista compartilhada documentada. FX2 tem evidência direta em presets para os IDs 0, 3, 4, 5, 8, 10, 15, 16, 17, 18, 19, 21 e 22; os demais usam a lista comum documentada e validada em FX1.
+- **OD/DS** (`od_ds_type`): IDs 0–21.
+- **DELAY** (`delay_type`): IDs 0–6.
+- **REVERB** (`reverb_type`): IDs 0–7.
+- **PEDAL FX** (`pedal_fx_wah_type`): IDs 0–6.
+- **CHORUS** (`chorus_mode`): 0 = Mono, 1 = Stereo 1, 2 = Stereo 2. São modos, não modelos de efeito. A enumeração segue a ordem apresentada no manual; a biblioteca examinada não forneceu amostras de Chorus ligado para confirmar independentemente cada valor.
+
+### Estado de ativação
+O parser lê separadamente cada campo `*_on_off`: 1 = Ligado, 0 = Desligado, outros inteiros = valor inválido, e valores ausentes ou não interpretáveis não são convertidos em zero. O identificador de tipo e o estado de ativação são campos distintos.
+
+### Tipos ainda sem associação numérica validada
+- **PREAMP B** (`preamp_b_type`): o campo é identificado como tipo, mas o ID 0 ainda não tem nome atribuído.
+- **Compressor dedicado** (`comp_type`): o manual lista BOSS, HI-BAND, LIGHT, D-COMP, ORANGE, FAT, MILD e STEREO, mas não há amostra ativa suficiente para associar com segurança os IDs numéricos.
+- **Send/Return**: `send_return_on_off` é lido; o modo/tipo ainda não tem associação numérica validada.
+- **EQ, NS1 e NS2**: o estado de ativação é lido; os tipos e parâmetros internos ainda não são decodificados.
+
+IDs desconhecidos permanecem explicitamente como mapeamento pendente. Não inferir um nome a partir de valores padrão, campos ausentes ou módulos desligados. O parser continua estrutural e somente leitura; os bytes originais são preservados e o documento não é declarado completo.
