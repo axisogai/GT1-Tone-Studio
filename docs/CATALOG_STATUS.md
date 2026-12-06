@@ -117,3 +117,11 @@ Nos 201 patches examinados, `comp_on_off`, `chorus_on_off` e `send_return_on_off
 O Parameter Guide transcrito anteriormente descreve sete bandas, enquanto o inventário TSL apresenta dez chaves de banda (`31Hz` a `16kHz`) em FX1 e FX2. O mapeamento e a transcrição dessa família ficam bloqueados até reconciliar a tabela correta do manual e a estrutura efetiva do GT-1. Não converter valores observados (por exemplo, 20 ou 22) em dB sem confirmar a codificação.
 
 A auditoria automática comparou cada `tslKeys` declarado no catálogo com o inventário observado: **218 vínculos declarados, 218 encontrados, nenhum vínculo apontando para chave ausente**. O teste `EveryDeclaredTslKeyExistsInTheObservedKeyInventory` agora impede que novos vínculos inexistentes sejam introduzidos sem atualizar primeiro a evidência. Isso confirma existência da chave, não sua escala, codificação ou semântica completa.
+
+## Codificação composta de campos numéricos TSL
+
+A análise dos três LiveSets encontrou **40 tripletos** no formato `campo`, `campo_h`, `campo_l`. Em todos os **201 patches** examinados, sem divergência, a relação observada é:
+
+`campo = campo_h × 128 + campo_l`
+
+Isso confirma a recomposição de um valor de 14 bits a partir de dois componentes de 7 bits para os campos identificados, incluindo `delay_delay_time`, `fx1_sub_delay_time`, `fx2_sub_delay_time` e `master_bpm`. A relação está registrada em `compositeFieldEncodings` no inventário e em `TslKeyEncoding` nos parâmetros já mapeados. Ela não determina unidade, escala musical, faixa válida ou conversão para milissegundos/BPM; esses significados continuam vinculados às tabelas e evidências específicas de cada parâmetro.
