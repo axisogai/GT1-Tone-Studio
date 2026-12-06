@@ -59,3 +59,19 @@ O parser lê separadamente cada campo `*_on_off`: 1 = Ligado, 0 = Desligado, out
 - **EQ, NS1 e NS2**: o estado de ativação é lido; os tipos e parâmetros internos ainda não são decodificados.
 
 IDs desconhecidos permanecem explicitamente como mapeamento pendente. Não inferir um nome a partir de valores padrão, campos ausentes ou módulos desligados. O parser continua estrutural e somente leitura; os bytes originais são preservados e o documento não é declarado completo.
+
+## Primeira transcrição de parâmetros por efeito
+
+O arquivo `data/catalog/gt1-catalog.v0.1.json` recebeu a primeira ampliação de tabelas de parâmetros, baseada no Parameter Guide / Sound List, páginas impressas 6–7:
+
+- **COMP**: TYPE (BOSS, HI-BAND, LIGHT, D-COMP, ORANGE, FAT, MILD, STEREO), SUSTAIN 0–100, ATTACK 0–100, LEVEL 0–100 e TONE −50 a +50.
+- **LIMITER**: TYPE (BOSS, RACK 160D, VTG RACK U), THRESHOLD 0–100, RATIO 1:1–INF:1, LEVEL 0–100, ATTACK 0–100 e RELEASE 0–100.
+- **T.WAH**: MODE (LPF/BPF), POLARITY (DOWN/UP), SENS, FREQ, PEAK e LEVEL (0–100).
+- **GEQ**: bandas 100 Hz, 200 Hz, 400 Hz, 800 Hz, 1.6 kHz, 3.2 kHz e 6.4 kHz, mais LEVEL; faixa −20 a +20 dB.
+- **PEQ**: LOW/HIGH GAIN e LEVEL (−20 a +20 dB), LM/HM FREQ (20 Hz–10 kHz), LM/HM Q (0.5–16) e LM/HM GAIN (−20 a +20 dB).
+- **TONE MOD**: TYPE (FAT, PRESENCE, MILD, TIGHT, ENHANCE, RESO 1–3), LOW/HIGH (−50 a +50), LEVEL (0–100) e RESONANCE (0–100, somente para RESO 1–3).
+- **GUITAR SIM**: oito opções de TYPE, LOW/HIGH (−50 a +50), LEVEL (0–100) e BODY (0–100, condicional aos tipos de simulação de corpo/acústica indicados no catálogo).
+
+As listas TYPE acima são rótulos de interface documentados. A ordem apresentada no manual não foi convertida em IDs numéricos internos do TSL. A transcrição também não afirma que as chaves JSON correspondentes já foram identificadas. Os campos `sourcePage`, `unit`, `availability`, `enumSource` e `values` preservam proveniência e condições sem promover evidência incompleta a suporte de edição.
+
+**Limitação desta etapa:** COMP e LIMITER descrevem famílias selecionáveis no slot FX1/FX2; não validam o mapeamento do compressor dedicado separado. A biblioteca de presets ainda não forneceu amostras ativas para validar o `comp_type` dedicado.
