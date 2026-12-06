@@ -116,7 +116,7 @@ Nos 201 patches examinados, `comp_on_off`, `chorus_on_off` e `send_return_on_off
 ### Divergência de Graphic EQ
 O Parameter Guide transcrito anteriormente descreve sete bandas, enquanto o inventário TSL apresenta dez chaves de banda (`31Hz` a `16kHz`) em FX1 e FX2. O mapeamento e a transcrição dessa família ficam bloqueados até reconciliar a tabela correta do manual e a estrutura efetiva do GT-1. Não converter valores observados (por exemplo, 20 ou 22) em dB sem confirmar a codificação.
 
-A auditoria automática comparou cada `tslKeys` declarado no catálogo com o inventário observado: **310 vínculos declarados, 310 encontrados, nenhum vínculo apontando para chave ausente**. O teste `EveryDeclaredTslKeyExistsInTheObservedKeyInventory` agora impede que novos vínculos inexistentes sejam introduzidos sem atualizar primeiro a evidência. Isso confirma existência da chave, não sua escala, codificação ou semântica completa.
+A auditoria automática comparou cada `tslKeys` declarado no catálogo com o inventário observado: **344 vínculos declarados, 344 encontrados, nenhum vínculo apontando para chave ausente**. O teste `EveryDeclaredTslKeyExistsInTheObservedKeyInventory` agora impede que novos vínculos inexistentes sejam introduzidos sem atualizar primeiro a evidência. Isso confirma existência da chave, não sua escala, codificação ou semântica completa.
 
 ## Codificação composta de campos numéricos TSL
 
@@ -128,3 +128,6 @@ Isso confirma a recomposição de um valor de 14 bits a partir de dois component
 
 ### REVERB no modo DELAY
 A família REVERB agora também contém os cinco parâmetros específicos do modo `TYPE = DELAY`: DELAY TIME, DELAY FEEDBACK, DELAY HIGH CUT, DELAY E.LEVEL e DELAY D.LEVEL. As chaves `reverb_dd_*` foram identificadas no LiveSet de catálogo com os oito tipos de Reverb; os parâmetros ficam condicionados ao tipo DELAY conforme a tabela de controladores do Parameter Guide (p. 19 impresso). A faixa/unidade desses cinco campos não foi promovida a faixa editável nesta etapa.
+
+### Pitch Shifter, Harmonist e controles MASTER
+Os vínculos TSL foram ampliados para os dois sub-voices PS1/PS2 do Pitch Shifter, os sub-voices HR1/HR2 do Harmonist e os controles globais MASTER. PRE DELAY de Pitch Shifter e Harmonist reutiliza a relação de 14 bits validada no inventário. KEY do Harmonist e MASTER SETTING aponta para `master_key`; MASTER SETTING BPM usa `master_bpm` e seus componentes; MASTER EQ usa as cinco chaves `master_eq_*`. O vínculo demonstra correspondência de campo, não que cada sub-voice seja simultaneamente exibido ou editável em todos os modos.
