@@ -579,8 +579,41 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "BODY",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 8
+        },
+        {
+          "name": "LOW",
+          "type": "integer",
+          "status": "documented",
+          "min": -50,
+          "max": 50,
+          "sourcePage": 8
+        },
+        {
+          "name": "HIGH",
+          "type": "integer",
+          "status": "documented",
+          "min": -50,
+          "max": 50,
+          "sourcePage": 8
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 8
+        }
+      ]
     },
     {
       "name": "SLOW GEAR",
@@ -588,8 +621,33 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "SENS",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 8
+        },
+        {
+          "name": "RISE TIME",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 8
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 8
+        }
+      ]
     },
     {
       "name": "OCTAVE",
@@ -597,8 +655,33 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "-1 OCT",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 8
+        },
+        {
+          "name": "-2 OCT",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 8
+        },
+        {
+          "name": "D.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 8
+        }
+      ]
     },
     {
       "name": "PITCH SHIFT",
@@ -606,8 +689,60 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "PITCH",
+          "type": "integer",
+          "status": "documented",
+          "min": -24,
+          "max": 24,
+          "unit": "semitones",
+          "sourcePage": 8
+        },
+        {
+          "name": "D.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 8
+        },
+        {
+          "name": "FINE",
+          "type": "integer",
+          "status": "documented",
+          "min": -50,
+          "max": 50,
+          "sourcePage": 8
+        },
+        {
+          "name": "PRE DELAY",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "0–300 ms",
+            "BPM"
+          ],
+          "sourcePage": 8
+        },
+        {
+          "name": "E.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 8
+        },
+        {
+          "name": "FEEDBACK",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 8
+        }
+      ]
     },
     {
       "name": "HARMONIST",
@@ -615,8 +750,72 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "HARMONY",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "-2 octaves to +2 octaves"
+          ],
+          "sourcePage": 8
+        },
+        {
+          "name": "KEY",
+          "type": "enum",
+          "status": "documented",
+          "values": [
+            "C / Am",
+            "G / Em",
+            "D / Bm",
+            "A / F#m",
+            "E / C#m",
+            "B / G#m",
+            "F# / D#m",
+            "F / Dm",
+            "Bb / Gm",
+            "Eb / Cm",
+            "Ab / Fm",
+            "Db / Bbm"
+          ],
+          "sourcePage": 8
+        },
+        {
+          "name": "PRE DELAY",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "0–300 ms",
+            "BPM"
+          ],
+          "sourcePage": 9
+        },
+        {
+          "name": "FEEDBACK",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        },
+        {
+          "name": "E.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        },
+        {
+          "name": "D.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        }
+      ]
     },
     {
       "name": "OVERTONE",
@@ -624,8 +823,49 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "LOWER",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        },
+        {
+          "name": "UPPER",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        },
+        {
+          "name": "D.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        },
+        {
+          "name": "DETUNE",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        },
+        {
+          "name": "TONE",
+          "type": "integer",
+          "status": "documented",
+          "min": -50,
+          "max": 50,
+          "sourcePage": 9
+        }
+      ]
     },
     {
       "name": "FEEDBACKER",
@@ -633,8 +873,27 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "TRIGGER",
+          "type": "boolean",
+          "status": "documented",
+          "values": [
+            "OFF",
+            "ON"
+          ],
+          "sourcePage": 9
+        },
+        {
+          "name": "DEPTH1",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        }
+      ]
     },
     {
       "name": "PHASER",
@@ -642,8 +901,63 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "TYPE",
+          "type": "enum",
+          "status": "documented",
+          "values": [
+            "4 STAGE",
+            "8 STAGE",
+            "12 STAGE",
+            "BiPHASE"
+          ],
+          "sourcePage": 9
+        },
+        {
+          "name": "RATE",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "unit": "0–100; BPM synchronization available",
+          "syncMode": "MASTER BPM",
+          "sourcePage": 9
+        },
+        {
+          "name": "DEPTH",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        },
+        {
+          "name": "RESONANCE",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        },
+        {
+          "name": "MANUAL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        }
+      ]
     },
     {
       "name": "FLANGER",
@@ -651,8 +965,61 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "RATE",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "unit": "0–100; BPM synchronization available",
+          "syncMode": "MASTER BPM",
+          "sourcePage": 9
+        },
+        {
+          "name": "DEPTH",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        },
+        {
+          "name": "RESONANCE",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        },
+        {
+          "name": "MANUAL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        },
+        {
+          "name": "LOW CUT",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "FLAT",
+            "55 Hz–800 Hz"
+          ],
+          "sourcePage": 9
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 9
+        }
+      ]
     },
     {
       "name": "TREMOLO",
@@ -660,8 +1027,43 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "WAVE",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 10
+        },
+        {
+          "name": "RATE",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "unit": "0–100; BPM synchronization available",
+          "syncMode": "MASTER BPM",
+          "sourcePage": 10
+        },
+        {
+          "name": "DEPTH",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 10
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 10
+        }
+      ]
     },
     {
       "name": "ROTARY",
@@ -669,8 +1071,64 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "SPEED",
+          "type": "enum",
+          "status": "documented",
+          "values": [
+            "SLOW",
+            "FAST"
+          ],
+          "sourcePage": 10
+        },
+        {
+          "name": "RATE SLOW",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "unit": "0–100; BPM synchronization available",
+          "syncMode": "MASTER BPM",
+          "sourcePage": 10
+        },
+        {
+          "name": "RATE FAST",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "unit": "0–100; BPM synchronization available",
+          "syncMode": "MASTER BPM",
+          "sourcePage": 10
+        },
+        {
+          "name": "TRANSITION",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 10
+        },
+        {
+          "name": "B/H BAL",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "100:0 to 0:100"
+          ],
+          "sourcePage": 10
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 10
+        }
+      ]
     },
     {
       "name": "UNI-V",
@@ -678,8 +1136,35 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "RATE",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "unit": "0–100; BPM synchronization available",
+          "syncMode": "MASTER BPM",
+          "sourcePage": 10
+        },
+        {
+          "name": "DEPTH",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 10
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 10
+        }
+      ]
     },
     {
       "name": "VIBRATO",
@@ -687,8 +1172,53 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "RATE",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "unit": "0–100; BPM synchronization available",
+          "syncMode": "MASTER BPM",
+          "sourcePage": 10
+        },
+        {
+          "name": "DEPTH",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 10
+        },
+        {
+          "name": "TRIGGER",
+          "type": "boolean",
+          "status": "documented",
+          "values": [
+            "OFF",
+            "ON"
+          ],
+          "sourcePage": 10
+        },
+        {
+          "name": "RISE TIME",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 10
+        },
+        {
+          "name": "LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 10
+        }
+      ]
     },
     {
       "name": "CHORUS",
@@ -696,8 +1226,67 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "MODE",
+          "type": "enum",
+          "status": "documented",
+          "values": [
+            "MONO",
+            "STEREO1",
+            "STEREO2"
+          ],
+          "enumSource": "Parameter Guide p.10; display labels only, numeric TSL mapping is separate",
+          "sourcePage": 10
+        },
+        {
+          "name": "RATE",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "unit": "0–100; BPM synchronization available",
+          "syncMode": "MASTER BPM",
+          "sourcePage": 10
+        },
+        {
+          "name": "DEPTH",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 10
+        },
+        {
+          "name": "E.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 10
+        },
+        {
+          "name": "LOW CUT",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "FLAT",
+            "20 Hz–800 Hz"
+          ],
+          "sourcePage": 10
+        },
+        {
+          "name": "HIGH CUT",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "630 Hz–12.5 kHz",
+            "FLAT"
+          ],
+          "sourcePage": 10
+        }
+      ]
     },
     {
       "name": "SUB DELAY",
@@ -705,8 +1294,73 @@
         "FX1",
         "FX2"
       ],
-      "status": "family-listed",
-      "parameters": []
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "TYPE",
+          "type": "enum",
+          "status": "documented",
+          "values": [
+            "MONO",
+            "PAN"
+          ],
+          "sourcePage": 11
+        },
+        {
+          "name": "TIME",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "1–1000 ms",
+            "BPM"
+          ],
+          "sourcePage": 11
+        },
+        {
+          "name": "FEEDBACK",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 11
+        },
+        {
+          "name": "E.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 120,
+          "sourcePage": 11
+        },
+        {
+          "name": "HIGH CUT",
+          "type": "text",
+          "status": "documented",
+          "values": [
+            "630 Hz–12.5 kHz",
+            "FLAT"
+          ],
+          "sourcePage": 11
+        },
+        {
+          "name": "TAP TIME",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "availability": "TYPE = PAN",
+          "sourcePage": 11
+        },
+        {
+          "name": "D.LEVEL",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "sourcePage": 11
+        }
+      ]
     },
     {
       "name": "OD/DS",
@@ -848,6 +1502,84 @@
           "enumSource": "speaker type table"
         }
       ]
+    },
+    {
+      "name": "AC.PROC.",
+      "blocks": [
+        "FX1"
+      ],
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "TYPE",
+          "type": "enum",
+          "status": "documented",
+          "values": [
+            "SMALL",
+            "MEDIUM",
+            "BRIGHT",
+            "POWER"
+          ],
+          "sourcePage": 9
+        },
+        {
+          "name": "BASS",
+          "type": "integer",
+          "status": "documented",
+          "min": -50,
+          "max": 50,
+          "sourcePage": 9
+        },
+        {
+          "name": "MIDDLE",
+          "type": "integer",
+          "status": "documented",
+          "min": -50,
+          "max": 50,
+          "sourcePage": 9
+        },
+        {
+          "name": "TREBLE",
+          "type": "integer",
+          "status": "documented",
+          "min": -50,
+          "max": 50,
+          "sourcePage": 9
+        }
+      ]
+    },
+    {
+      "name": "PEDAL FX",
+      "blocks": [
+        "PEDAL_FX"
+      ],
+      "status": "partially-transcribed",
+      "parameters": [
+        {
+          "name": "TYPE",
+          "type": "enum",
+          "status": "documented",
+          "values": [
+            "CRY WAH",
+            "VO WAH",
+            "FAT WAH",
+            "LIGHT WAH",
+            "7STR WAH",
+            "RESO WAH",
+            "PEDAL BND"
+          ],
+          "sourcePage": 11
+        },
+        {
+          "name": "PDL POS",
+          "type": "integer",
+          "status": "documented",
+          "min": 0,
+          "max": 100,
+          "availability": "CRY WAH–RESO WAH; assigned to expression controller",
+          "sourcePage": 11
+        }
+      ]
     }
   ],
   "parameterRules": [
@@ -857,9 +1589,9 @@
     "Unknown parameters and raw values must survive import/export unchanged."
   ],
   "completeness": {
-    "effectFamiliesListed": 22,
+    "effectFamiliesListed": 26,
     "fullyTranscribedEffects": 0,
-    "partiallyTranscribedEffects": 9,
-    "warning": "Initial index only. Parameter definitions are transcribed for selected families; enum labels are documented display values, not internal numeric IDs. Remaining effect tables, conditional rules and all TSL parameter-key mappings require transcription and validation."
+    "partiallyTranscribedEffects": 26,
+    "warning": "Initial index only. Parameter definitions are transcribed for many families from the Parameter Guide, but parameter-key mappings in TSL, type-dependent page variants, controller semantics, numeric enum IDs and complete Delay/Reverb/Preamp/OD-DS tables remain under validation."
   }
 }
