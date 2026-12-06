@@ -99,6 +99,53 @@ public sealed class Gt1TslParserTests
         Assert.Equal("Tipo 23 (mapeamento pendente)", Assert.Single(patches[1].ActiveEffects).EffectName);
     }
 
+    [Theory]
+    [InlineData(0, "Compressor")]
+    [InlineData(1, "Limiter")]
+    [InlineData(2, "T.Wah")]
+    [InlineData(3, "Graphic EQ")]
+    [InlineData(4, "Parametric EQ")]
+    [InlineData(5, "Tone Modify")]
+    [InlineData(6, "Guitar Sim")]
+    [InlineData(7, "Acoustic Sim")]
+    [InlineData(8, "Slow Gear")]
+    [InlineData(9, "Octave")]
+    [InlineData(10, "Pitch Shifter")]
+    [InlineData(11, "Harmonist")]
+    [InlineData(12, "Overtone")]
+    [InlineData(13, "Feedbacker")]
+    [InlineData(14, "Acoustic Processor")]
+    [InlineData(15, "Phaser")]
+    [InlineData(16, "Flanger")]
+    [InlineData(17, "Tremolo")]
+    [InlineData(18, "Rotary")]
+    [InlineData(19, "Uni-V")]
+    [InlineData(20, "Vibrato")]
+    [InlineData(21, "Chorus")]
+    [InlineData(22, "Sub Delay")]
+    public void Parse_MapsEveryCatalogVerifiedFx1TypeId(int typeId, string expectedName)
+    {
+        var json = $"""
+        {
+          "device": "GT-1",
+          "patchList": [
+            { "params": {
+              "fx1_on_off": 1,
+              "fx1_fx_type": {{typeId}}
+            } }
+          ]
+        }
+        """;
+
+        var result = _parser.Parse(Encoding.UTF8.GetBytes(json));
+
+        var effect = Assert.Single(Assert.Single(result.TslMetadata!.Patches).ActiveEffects);
+        Assert.Equal("FX1", effect.Module);
+        Assert.Equal("Ligado", effect.ActivationState);
+        Assert.Equal(typeId, effect.TypeValue);
+        Assert.Equal(expectedName, effect.EffectName);
+    }
+
     [Fact]
     public void Parse_ReportsModuleActivationSeparatelyFromEffectTypeId()
     {
