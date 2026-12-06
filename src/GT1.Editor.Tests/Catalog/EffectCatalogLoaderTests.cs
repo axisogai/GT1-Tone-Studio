@@ -99,6 +99,16 @@ public sealed class EffectCatalogLoaderTests
         var mode = Assert.Single(chorus.Parameters, parameter => parameter.DisplayName == "MODE");
         Assert.Equal(new[] { "chorus_mode" }, mode.TslKeys);
 
+        var delay = Assert.Single(result.Effects, effect => effect.DisplayName == "DELAY");
+        var delayTime = Assert.Single(delay.Parameters, parameter => parameter.DisplayName == "TIME");
+        Assert.Equal(new[] { "delay_delay_time", "delay_delay_time_h", "delay_delay_time_l" }, delayTime.TslKeys);
+        Assert.Equal("base = high * 128 + low (observed exact match in 201/201 patches across three LiveSets)", delayTime.TslKeyEncoding);
+
+        var master = Assert.Single(result.Effects, effect => effect.DisplayName == "MASTER SETTING");
+        var bpm = Assert.Single(master.Parameters, parameter => parameter.DisplayName == "BPM");
+        Assert.Equal(new[] { "master_bpm", "master_bpm_h", "master_bpm_l" }, bpm.TslKeys);
+        Assert.NotNull(bpm.TslKeyEncoding);
+
         var pedalFx = Assert.Single(result.Effects, effect => effect.DisplayName == "PEDAL FX");
         var wahPosition = Assert.Single(pedalFx.Parameters, parameter => parameter.DisplayName == "PDL POS");
         Assert.Equal(new[] { "pedal_fx_wah_position" }, wahPosition.TslKeys);
