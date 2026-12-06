@@ -75,3 +75,11 @@ O arquivo `data/catalog/gt1-catalog.v0.1.json` recebeu a primeira ampliação de
 As listas TYPE acima são rótulos de interface documentados. A ordem apresentada no manual não foi convertida em IDs numéricos internos do TSL. A transcrição também não afirma que as chaves JSON correspondentes já foram identificadas. Os campos `sourcePage`, `unit`, `availability`, `enumSource` e `values` preservam proveniência e condições sem promover evidência incompleta a suporte de edição.
 
 **Limitação desta etapa:** COMP e LIMITER descrevem famílias selecionáveis no slot FX1/FX2; não validam o mapeamento do compressor dedicado separado. A biblioteca de presets ainda não forneceu amostras ativas para validar o `comp_type` dedicado.
+
+## Expansão da transcrição — páginas 8–11
+
+A transcrição do catálogo foi ampliada para as tabelas de **A.GUITAR SIM, SLOW GEAR, OCTAVE, PITCH SHIFT, HARMONIST, OVERTONE, FEEDBACKER, AC.PROC., PHASER, FLANGER, TREMOLO, ROTARY, UNI-V, VIBRATO, CHORUS, SUB DELAY e PEDAL FX**. Foram registrados os nomes das opções, intervalos, unidades textuais, sincronização BPM e condições explícitas quando indicadas nas tabelas do Parameter Guide (páginas impressas 8–11).
+
+O modelo `ParameterDefinition` e `EffectCatalogLoader` agora preservam também `Unit`, `SourcePage`, `EnumSource` e `SyncMode`, além de faixa, valores permitidos, estado de evidência e condição de disponibilidade. Isso evita perder a proveniência ou a semântica BPM quando o JSON é carregado para o domínio.
+
+O catálogo possui agora 26 entradas de efeito/família, todas marcadas como `partially-transcribed`; nenhuma foi promovida a definição completa. Isso inclui famílias de FX1/FX2, efeitos dedicados, OD/DS, PREAMP e PEDAL FX. Os IDs numéricos internos do TSL e os identificadores de parâmetro ainda exigem auditoria independente antes de qualquer editor de valores.
