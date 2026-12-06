@@ -1594,8 +1594,13 @@
           "sourcePage": 11,
           "tslKeys": [
             "fx1_sub_delay_time",
-            "fx2_sub_delay_time"
-          ]
+            "fx1_sub_delay_time_h",
+            "fx1_sub_delay_time_l",
+            "fx2_sub_delay_time",
+            "fx2_sub_delay_time_h",
+            "fx2_sub_delay_time_l"
+          ],
+          "tslKeyEncoding": "base = high * 128 + low (observed exact match in 201/201 patches across three LiveSets)"
         },
         {
           "name": "FEEDBACK",
@@ -2232,8 +2237,11 @@
           "syncMode": "MASTER BPM",
           "sourcePage": 14,
           "tslKeys": [
-            "delay_delay_time"
-          ]
+            "delay_delay_time",
+            "delay_delay_time_h",
+            "delay_delay_time_l"
+          ],
+          "tslKeyEncoding": "base = high * 128 + low (observed exact match in 201/201 patches across three LiveSets)"
         },
         {
           "name": "FEEDBACK",
@@ -2476,7 +2484,13 @@
           "min": 40,
           "max": 250,
           "unit": "BPM",
-          "sourcePage": 16
+          "sourcePage": 16,
+          "tslKeys": [
+            "master_bpm",
+            "master_bpm_h",
+            "master_bpm_l"
+          ],
+          "tslKeyEncoding": "base = high * 128 + low (observed exact match in 201/201 patches across three LiveSets)"
         },
         {
           "name": "KEY",
