@@ -10562,5 +10562,373 @@
       "observedMin": 50,
       "observedMax": 50
     }
-  ]
+  ],
+  "compositeFieldEncodings": {
+    "description": "For each listed triplet, the base numeric field exactly equals its high and low 7-bit components combined as high * 128 + low in every observed patch. This is an observed storage relationship, not a claim about units or editable ranges.",
+    "tripletCount": 40,
+    "totalSamples": 201,
+    "allTripletsMatch": true,
+    "triplets": [
+      {
+        "base": "fx1_harmonist_hr1pre_dly",
+        "highKey": "fx1_harmonist_hr1pre_dly_h",
+        "lowKey": "fx1_harmonist_hr1pre_dly_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "reverb_dd_delaytime",
+        "highKey": "reverb_dd_delaytime_h",
+        "lowKey": "reverb_dd_delaytime_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign1_target",
+        "highKey": "assign1_target_h",
+        "lowKey": "assign1_target_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign1_target_min",
+        "highKey": "assign1_target_min_h",
+        "lowKey": "assign1_target_min_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign1_target_max",
+        "highKey": "assign1_target_max_h",
+        "lowKey": "assign1_target_max_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign2_target",
+        "highKey": "assign2_target_h",
+        "lowKey": "assign2_target_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign2_target_min",
+        "highKey": "assign2_target_min_h",
+        "lowKey": "assign2_target_min_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign2_target_max",
+        "highKey": "assign2_target_max_h",
+        "lowKey": "assign2_target_max_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign3_target",
+        "highKey": "assign3_target_h",
+        "lowKey": "assign3_target_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign3_target_min",
+        "highKey": "assign3_target_min_h",
+        "lowKey": "assign3_target_min_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign3_target_max",
+        "highKey": "assign3_target_max_h",
+        "lowKey": "assign3_target_max_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign4_target",
+        "highKey": "assign4_target_h",
+        "lowKey": "assign4_target_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign4_target_min",
+        "highKey": "assign4_target_min_h",
+        "lowKey": "assign4_target_min_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign4_target_max",
+        "highKey": "assign4_target_max_h",
+        "lowKey": "assign4_target_max_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign5_target",
+        "highKey": "assign5_target_h",
+        "lowKey": "assign5_target_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign5_target_min",
+        "highKey": "assign5_target_min_h",
+        "lowKey": "assign5_target_min_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign5_target_max",
+        "highKey": "assign5_target_max_h",
+        "lowKey": "assign5_target_max_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "fx1_harmonist_hr2pre_dly",
+        "highKey": "fx1_harmonist_hr2pre_dly_h",
+        "lowKey": "fx1_harmonist_hr2pre_dly_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign6_target",
+        "highKey": "assign6_target_h",
+        "lowKey": "assign6_target_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign6_target_min",
+        "highKey": "assign6_target_min_h",
+        "lowKey": "assign6_target_min_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign6_target_max",
+        "highKey": "assign6_target_max_h",
+        "lowKey": "assign6_target_max_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign7_target",
+        "highKey": "assign7_target_h",
+        "lowKey": "assign7_target_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign7_target_min",
+        "highKey": "assign7_target_min_h",
+        "lowKey": "assign7_target_min_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign7_target_max",
+        "highKey": "assign7_target_max_h",
+        "lowKey": "assign7_target_max_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign8_target",
+        "highKey": "assign8_target_h",
+        "lowKey": "assign8_target_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign8_target_min",
+        "highKey": "assign8_target_min_h",
+        "lowKey": "assign8_target_min_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "assign8_target_max",
+        "highKey": "assign8_target_max_h",
+        "lowKey": "assign8_target_max_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "delay_delay_time",
+        "highKey": "delay_delay_time_h",
+        "lowKey": "delay_delay_time_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "delay_d1_time",
+        "highKey": "delay_d1_time_h",
+        "lowKey": "delay_d1_time_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "delay_d2_time",
+        "highKey": "delay_d2_time_h",
+        "lowKey": "delay_d2_time_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "reverb_pre_delay",
+        "highKey": "reverb_pre_delay_h",
+        "lowKey": "reverb_pre_delay_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "fx1_sub_delay_time",
+        "highKey": "fx1_sub_delay_time_h",
+        "lowKey": "fx1_sub_delay_time_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "fx2_pitch_shifter_ps1pre_dly",
+        "highKey": "fx2_pitch_shifter_ps1pre_dly_h",
+        "lowKey": "fx2_pitch_shifter_ps1pre_dly_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "fx2_harmonist_hr1pre_dly",
+        "highKey": "fx2_harmonist_hr1pre_dly_h",
+        "lowKey": "fx2_harmonist_hr1pre_dly_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "fx2_harmonist_hr2pre_dly",
+        "highKey": "fx2_harmonist_hr2pre_dly_h",
+        "lowKey": "fx2_harmonist_hr2pre_dly_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "master_bpm",
+        "highKey": "master_bpm_h",
+        "lowKey": "master_bpm_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "fx1_pitch_shifter_ps1pre_dly",
+        "highKey": "fx1_pitch_shifter_ps1pre_dly_h",
+        "lowKey": "fx1_pitch_shifter_ps1pre_dly_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "fx2_sub_delay_time",
+        "highKey": "fx2_sub_delay_time_h",
+        "lowKey": "fx2_sub_delay_time_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "fx1_pitch_shifter_ps2pre_dly",
+        "highKey": "fx1_pitch_shifter_ps2pre_dly_h",
+        "lowKey": "fx1_pitch_shifter_ps2pre_dly_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      },
+      {
+        "base": "fx2_pitch_shifter_ps2pre_dly",
+        "highKey": "fx2_pitch_shifter_ps2pre_dly_h",
+        "lowKey": "fx2_pitch_shifter_ps2pre_dly_l",
+        "formula": "base = high * 128 + low",
+        "samples": 201,
+        "matches": 201,
+        "mismatches": 0
+      }
+    ]
+  }
 }
