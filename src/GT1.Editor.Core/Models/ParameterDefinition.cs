@@ -13,4 +13,6 @@ public sealed record ParameterDefinition(
     string EvidenceStatus = "unverified",
     string? SourceId = null,
     int? SourcePage = null,
-    string? AvailabilityCondition = null);
+    string? AvailabilityCondition = null,
+    string? EnumSource = null,
+    string? SyncMode = null);
