@@ -20,7 +20,7 @@ public sealed class EffectCatalogLoaderTests
         Assert.Equal("GT-1", result.Model);
         Assert.Equal("partial", result.Status);
         Assert.Equal(11, result.BlockFamilies.Count);
-        Assert.Equal(26, result.Effects.Count);
+        Assert.Equal(32, result.Effects.Count);
         Assert.Contains(result.Warnings, warning => warning.Contains("not production-complete", StringComparison.Ordinal));
         Assert.Contains(result.Effects, effect => effect.DisplayName == "PREAMP" &&
             effect.EvidenceStatus == "partially-transcribed");
@@ -52,6 +52,29 @@ public sealed class EffectCatalogLoaderTests
         var chorus = Assert.Single(result.Effects, effect => effect.DisplayName == "CHORUS");
         var rate = Assert.Single(chorus.Parameters, parameter => parameter.DisplayName == "RATE");
         Assert.Equal("MASTER BPM", rate.SyncMode);
+    }
+
+
+    [Fact]
+    public void LoadsDelayReverbAndControllerDependentParameterMetadata()
+    {
+        var result = _loader.Load(File.ReadAllText(FixturePath));
+
+        var delay = Assert.Single(result.Effects, effect => effect.DisplayName == "DELAY");
+        var delayType = Assert.Single(delay.Parameters, parameter => parameter.DisplayName == "TYPE");
+        Assert.Equal(7, delayType.AllowedValues!.Count);
+        var delayTime = Assert.Single(delay.Parameters, parameter => parameter.DisplayName == "TIME");
+        Assert.Equal("MASTER BPM", delayTime.SyncMode);
+        var panTap = Assert.Single(delay.Parameters, parameter => parameter.DisplayName == "TAP TIME");
+        Assert.Equal("TYPE = PAN", panTap.AvailabilityCondition);
+
+        var reverb = Assert.Single(result.Effects, effect => effect.DisplayName == "REVERB");
+        var spring = Assert.Single(reverb.Parameters, parameter => parameter.DisplayName == "SPRING");
+        Assert.Equal("TYPE = SPRING", spring.AvailabilityCondition);
+
+        var pedalFx = Assert.Single(result.Effects, effect => effect.DisplayName == "PEDAL FX");
+        var bendPitch = Assert.Single(pedalFx.Parameters, parameter => parameter.DisplayName == "PITCH (PEDAL BEND)");
+        Assert.Equal("TYPE = PEDAL BND", bendPitch.AvailabilityCondition);
     }
 
     [Fact]
