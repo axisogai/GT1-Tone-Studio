@@ -41,8 +41,8 @@ public sealed class EffectCatalogLoaderTests
         var graphicEq = Assert.Single(result.Effects, effect => effect.DisplayName == "GEQ");
         var band = Assert.Single(graphicEq.Parameters, parameter => parameter.DisplayName == "100Hz");
         Assert.Equal("dB", band.Unit);
-        Assert.Equal(-20, band.Minimum);
-        Assert.Equal(20, band.Maximum);
+        Assert.Equal(-20m, band.Minimum);
+        Assert.Equal(20m, band.Maximum);
         Assert.Equal(7, band.SourcePage);
 
         var toneModify = Assert.Single(result.Effects, effect => effect.DisplayName == "TONE MOD");
