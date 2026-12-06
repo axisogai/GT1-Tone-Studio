@@ -200,17 +200,18 @@ public sealed class Gt1TslParserTests
     [InlineData(17, "BG Drive")]
     public void Parse_MapsObservedPreampAIds(int typeId, string expectedName)
     {
-        var json = $"""
+        const string jsonTemplate = """
         {
           "device": "GT-1",
           "patchList": [
             { "params": {
               "preamp_a_on_off": 1,
-              "preamp_a_type": {{typeId}}
+              "preamp_a_type": 0
             } }
           ]
         }
         """;
+        var json = jsonTemplate.Replace("\"preamp_a_type\": 0", $"\"preamp_a_type\": {typeId}");
 
         var result = _parser.Parse(Encoding.UTF8.GetBytes(json));
         var effect = Assert.Single(Assert.Single(result.TslMetadata!.Patches).ActiveEffects);
