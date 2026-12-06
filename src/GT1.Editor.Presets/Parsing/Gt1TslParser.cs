@@ -141,8 +141,12 @@ public sealed class Gt1TslParser : IPresetParser
         void Add(string module, string enabledKey, string? typeKey,
             IReadOnlyDictionary<int, string>? knownTypes = null)
         {
-            if (!TryGetInt(p, enabledKey, out var enabled) || enabled == 0)
+            if (!p.TryGetProperty(enabledKey, out var enabledElement))
                 return;
+
+            var activationState = TryGetInt(p, enabledKey, out var enabled)
+                ? enabled == 1 ? "Ligado" : enabled == 0 ? "Desligado" : $"Valor inválido ({enabled})"
+                : "Não identificado";
 
             int? typeValue = typeKey is not null && TryGetInt(p, typeKey, out var value)
                 ? value
@@ -151,7 +155,7 @@ public sealed class Gt1TslParser : IPresetParser
                 ? known
                 : typeValue is int rawType ? $"Tipo {rawType} (mapeamento pendente)" : module;
 
-            effects.Add(new Gt1TslEffectSummary(module, effectName, typeValue));
+            effects.Add(new Gt1TslEffectSummary(module, activationState, effectName, typeValue));
         }
     }
 
@@ -199,5 +203,6 @@ public sealed record Gt1TslPatchSummary(
 
 public sealed record Gt1TslEffectSummary(
     string Module,
+    string ActivationState,
     string EffectName,
     int? TypeValue);
