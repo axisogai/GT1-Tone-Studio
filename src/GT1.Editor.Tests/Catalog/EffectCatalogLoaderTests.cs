@@ -109,6 +109,26 @@ public sealed class EffectCatalogLoaderTests
         Assert.Equal(new[] { "send_return_mode" }, sendMode.TslKeys);
     }
 
+
+    [Fact]
+    public void EveryDeclaredTslKeyExistsInTheObservedKeyInventory()
+    {
+        var catalog = _loader.Load(File.ReadAllText(FixturePath));
+        var auditPath = Path.Combine(AppContext.BaseDirectory, "Fixtures", "gt1-tsl-key-audit.v0.1.json");
+        using var audit = System.Text.Json.JsonDocument.Parse(File.ReadAllText(auditPath));
+        var observed = audit.RootElement.GetProperty("keys").EnumerateArray()
+            .Select(item => item.GetProperty("key").GetString())
+            .Where(key => !string.IsNullOrWhiteSpace(key))
+            .ToHashSet(StringComparer.Ordinal);
+        var missing = catalog.Effects
+            .SelectMany(effect => effect.Parameters.SelectMany(parameter =>
+                (parameter.TslKeys ?? Array.Empty<string>()).Select(key => $"{effect.DisplayName}.{parameter.DisplayName}: {key}")))
+            .Where(binding => !observed.Contains(binding.Split(": ", 2)[1]))
+            .ToArray();
+
+        Assert.Empty(missing);
+    }
+
     [Fact]
     public void RejectsDuplicateEffectIdentifiers()
     {
