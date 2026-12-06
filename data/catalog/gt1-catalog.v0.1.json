@@ -869,14 +869,6 @@
           "status": "documented",
           "min": 0,
           "max": 100,
-          "sourcePage": 8
-        },
-        {
-          "name": "D.LEVEL",
-          "type": "integer",
-          "min": 0,
-          "max": 100,
-          "status": "documented",
           "sourcePage": 8,
           "tslKeys": [
             "fx1_octave_direct_mix",
@@ -908,7 +900,11 @@
           "status": "documented",
           "min": 0,
           "max": 100,
-          "sourcePage": 8
+          "sourcePage": 8,
+          "tslKeys": [
+            "fx1_pitch_shifter_direct_mix",
+            "fx2_pitch_shifter_direct_mix"
+          ]
         },
         {
           "name": "FINE",
@@ -943,18 +939,6 @@
           "min": 0,
           "max": 100,
           "sourcePage": 8
-        },
-        {
-          "name": "D.LEVEL",
-          "type": "integer",
-          "min": 0,
-          "max": 100,
-          "status": "documented",
-          "sourcePage": 8,
-          "tslKeys": [
-            "fx1_pitch_shifter_direct_mix",
-            "fx2_pitch_shifter_direct_mix"
-          ]
         }
       ]
     },
@@ -1057,15 +1041,7 @@
           "status": "documented",
           "min": 0,
           "max": 100,
-          "sourcePage": 9
-        },
-        {
-          "name": "D.LEVEL",
-          "type": "integer",
-          "min": 0,
-          "max": 100,
-          "status": "documented",
-          "sourcePage": 8,
+          "sourcePage": 9,
           "tslKeys": [
             "fx1_harmonist_direct_mix",
             "fx2_harmonist_direct_mix"
@@ -1806,14 +1782,6 @@
           "status": "documented",
           "min": 0,
           "max": 100,
-          "sourcePage": 11
-        },
-        {
-          "name": "D.LEVEL",
-          "type": "integer",
-          "min": 0,
-          "max": 100,
-          "status": "documented",
           "sourcePage": 11,
           "tslKeys": [
             "fx1_sub_delay_direct_mix",
@@ -1925,14 +1893,6 @@
           "status": "documented",
           "min": 0,
           "max": 100,
-          "sourcePage": 12
-        },
-        {
-          "name": "D.LEVEL",
-          "type": "integer",
-          "min": 0,
-          "max": 100,
-          "status": "documented",
           "sourcePage": 12,
           "tslKeys": [
             "od_ds_direct_mix"
