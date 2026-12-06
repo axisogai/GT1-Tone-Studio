@@ -123,7 +123,7 @@ public sealed class Gt1TslParser : IPresetParser
             [0] = "Natural Clean", [1] = "Full Range", [2] = "Combo Crunch", [3] = "Stack Crunch",
             [4] = "HiGain Stack", [5] = "Power Drive", [6] = "Extreme Lead", [7] = "Core Metal",
             [8] = "JC-120", [9] = "Clean Twin", [10] = "Pro Crunch", [11] = "Tweed",
-            [12] = "Deluxe Crunch", [13] = "VO Drive", [14] = "VO Lead", [15] = "Match Drive",
+            [12] = "Deluxe Crunch", [13] = "VO Drive", [14] = "VO Lead", [15] = "Match Drive", [16] = "BG Lead",
             [17] = "BG Drive", [18] = "BMS1959 I", [19] = "BMS1959 I+II", [20] = "R-Fier Vintage",
             [21] = "R-Fier Modern", [22] = "T-Amp Lead", [23] = "SLDN", [24] = "5150 Drive",
             [25] = "BGNR UB Metal", [26] = "Orng Rock Reverb"
