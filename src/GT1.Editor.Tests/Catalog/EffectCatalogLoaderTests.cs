@@ -72,6 +72,11 @@ public sealed class EffectCatalogLoaderTests
         var spring = Assert.Single(reverb.Parameters, parameter => parameter.DisplayName == "SPRING");
         Assert.Equal("TYPE = SPRING", spring.AvailabilityCondition);
 
+        var reverbDelayTime = Assert.Single(reverb.Parameters, parameter => parameter.DisplayName == "DELAY TIME");
+        Assert.Equal("TYPE = DELAY", reverbDelayTime.AvailabilityCondition);
+        Assert.Equal(new[] { "reverb_dd_delaytime", "reverb_dd_delaytime_h", "reverb_dd_delaytime_l" }, reverbDelayTime.TslKeys);
+        Assert.NotNull(reverbDelayTime.TslKeyEncoding);
+
         var pedalFx = Assert.Single(result.Effects, effect => effect.DisplayName == "PEDAL FX");
         var bendPitch = Assert.Single(pedalFx.Parameters, parameter => parameter.DisplayName == "PITCH (PEDAL BEND)");
         Assert.Equal("TYPE = PEDAL BND", bendPitch.AvailabilityCondition);
