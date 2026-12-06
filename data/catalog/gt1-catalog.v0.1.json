@@ -367,18 +367,6 @@
             "fx1_t_wah_effect_level",
             "fx2_t_wah_effect_level"
           ]
-        },
-        {
-          "name": "D.LEVEL",
-          "type": "integer",
-          "min": 0,
-          "max": 100,
-          "status": "documented",
-          "sourcePage": 7,
-          "tslKeys": [
-            "fx1_t_wah_direct_mix",
-            "fx2_t_wah_direct_mix"
-          ]
         }
       ]
     },
@@ -1367,7 +1355,11 @@
           "values": [
             "100:0 to 0:100"
           ],
-          "sourcePage": 10
+          "sourcePage": 10,
+          "tslKeys": [
+            "fx1_rotary2_balance",
+            "fx2_rotary2_balance"
+          ]
         },
         {
           "name": "LEVEL",
@@ -2441,7 +2433,10 @@
           "min": 0,
           "max": 100,
           "availability": "TYPE = TERA ECHO",
-          "sourcePage": 15
+          "sourcePage": 15,
+          "tslKeys": [
+            "delay_direct_mix"
+          ]
         },
         {
           "name": "HOLD",
@@ -2829,17 +2824,6 @@
           "sourcePage": 10,
           "tslKeys": [
             "chorus_high_cut"
-          ]
-        },
-        {
-          "name": "D.LEVEL",
-          "type": "integer",
-          "min": 0,
-          "max": 100,
-          "status": "documented",
-          "sourcePage": 10,
-          "tslKeys": [
-            "chorus_direct_level"
           ]
         }
       ]
