@@ -139,7 +139,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="12">
                         <TextBlock Text="Análise local de preset" FontSize="18" FontWeight="SemiBold" />
-                        <TextBlock Text="A importação reconhece os LiveSets GT-1, lista os patches e mostra os módulos ativos encontrados. Os tipos sem catálogo validado são exibidos como códigos brutos; os bytes originais são preservados."
+                        <TextBlock Text="A importação reconhece os LiveSets GT-1, lista os patches e mostra o estado dos módulos identificados. Ligado/desligado é separado do ID do tipo; os bytes originais são preservados."
                                    TextWrapping="Wrap" Margin="0,6,0,12" />
                         <Button Content="Selecionar arquivo .TSL e importar"
                                 Command="{Binding PresetImport.ImportCommand}"
@@ -190,18 +190,19 @@
                                 <DataGridTextColumn Header="Posições" Binding="{Binding ChainPositions}" Width="75" />
                             </DataGrid.Columns>
                         </DataGrid>
-                        <TextBlock Text="Efeitos e módulos ativos encontrados" FontWeight="SemiBold" Margin="0,12,0,4" />
+                        <TextBlock Text="Estado dos módulos e efeitos identificados" FontWeight="SemiBold" Margin="0,12,0,4" />
                         <DataGrid ItemsSource="{Binding PresetImport.ActiveEffects}" IsReadOnly="True"
                                   AutoGenerateColumns="False" CanUserAddRows="False" Height="190">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Patch" Binding="{Binding PatchName}" Width="180" />
                                 <DataGridTextColumn Header="Slot" Binding="{Binding PatchNumber}" Width="65" />
-                                <DataGridTextColumn Header="Módulo" Binding="{Binding Module}" Width="160" />
+                                <DataGridTextColumn Header="Módulo" Binding="{Binding Module}" Width="145" />
+                                <DataGridTextColumn Header="Estado" Binding="{Binding ActivationState}" Width="100" />
                                 <DataGridTextColumn Header="Efeito / tipo" Binding="{Binding EffectName}" Width="*" />
                                 <DataGridTextColumn Header="ID" Binding="{Binding TypeValue}" Width="55" />
                             </DataGrid.Columns>
                         </DataGrid>
-                        <TextBlock Text="Nota: somente os nomes de Reverb foram associados aos IDs validados nos oito patches de referência. Outros módulos aparecem com seu tipo numérico até a validação do catálogo." TextWrapping="Wrap" Foreground="#475569" Margin="0,4,0,8" />
+                        <TextBlock Text="Nota: Ligado/desligado vem do campo *_on_off. O ID identifica o tipo do módulo e pode ficar vazio quando não se aplica ou não foi encontrado. Somente os nomes de Reverb estão associados aos IDs validados." TextWrapping="Wrap" Foreground="#475569" Margin="0,4,0,8" />
                         <TextBlock Text="Inspeção hexadecimal bruta (máximo 256 bytes; sem interpretação de campos)" FontWeight="SemiBold" Margin="0,8,0,4" />
                         <TextBox Text="{Binding PresetImport.HexPreview, Mode=OneWay}" IsReadOnly="True"
                                  TextWrapping="Wrap" AcceptsReturn="True" MinHeight="120"
