@@ -90,8 +90,8 @@ Foram acrescentadas ao JSON as definições de **PEDAL FX, NS, FOOT VOL, DELAY, 
 
 O catálogo contém agora **32 entradas**, todas explicitamente `partially-transcribed`. A contagem não significa 32 efeitos totalmente decodificados: ainda não há correspondência validada entre cada nome de parâmetro do manual e as chaves internas do TSL, nem entre todas as opções de TYPE e seus códigos binários.
 
-### Divergência que exige auditoria antes de alterar o mapa PREAMP A
-A tabela PREAMP TYPE do Parameter Guide (páginas 12–13) apresenta, nessa ordem, **BG LEAD** e **BG DRIVE**. O mapa numérico atual do parser não atribui nome ao ID 16 e associa BG Drive ao ID 17. A lista de nomes do manual foi transcrita para o catálogo sem converter sua ordem em IDs. A associação binária desses dois nomes precisa ser confrontada com presets que usem esses modelos antes de corrigir ou confirmar o parser.
+### PREAMP A — ID 16 confirmado como BG LEAD
+A tabela PREAMP TYPE do Parameter Guide (páginas 12–13) apresenta BG LEAD imediatamente antes de BG DRIVE. A auditoria dos três LiveSets encontrou o ID 16 em seis patches, e o ID 17 em amostras separadas. O parser agora associa **16 = BG Lead** e mantém **17 = BG Drive**. Foram acrescentados testes específicos para os dois IDs. A confirmação combina a ordem oficial da lista com ocorrência real do ID 16 nos presets; a evidência de nome não depende apenas de inferência pela sequência.
 
 ### Limites mantidos
 - Os parâmetros do catálogo são referência documental, não campos editáveis automaticamente.
