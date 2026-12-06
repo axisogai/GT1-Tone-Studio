@@ -194,6 +194,50 @@ public sealed class Gt1TslParserTests
         Assert.Equal(expectedName, effect.EffectName);
     }
 
+    [Theory]
+    [InlineData(0, "Mono")]
+    [InlineData(1, "Stereo 1")]
+    [InlineData(2, "Stereo 2")]
+    public void Parse_MapsDocumentedChorusModes(int mode, string expectedName)
+    {
+        const string jsonTemplate = """
+        {
+          "device": "GT-1",
+          "patchList": [
+            { "params": {
+              "chorus_on_off": 1,
+              "chorus_mode": 0
+            } }
+          ]
+        }
+        """;
+        var json = jsonTemplate.Replace("\"chorus_mode\": 0", $"\"chorus_mode\": {mode}");
+
+        var result = _parser.Parse(Encoding.UTF8.GetBytes(json));
+        var effect = Assert.Single(Assert.Single(result.TslMetadata!.Patches).ActiveEffects);
+        Assert.Equal("Chorus", effect.Module);
+        Assert.Equal("Ligado", effect.ActivationState);
+        Assert.Equal(mode, effect.TypeValue);
+        Assert.Equal(expectedName, effect.EffectName);
+    }
+
+    [Fact]
+    public void Parse_LeavesUnknownChorusModeExplicit()
+    {
+        const string json = """
+        {
+          "device": "GT-1",
+          "patchList": [
+            { "params": { "chorus_on_off": 1, "chorus_mode": 3 } }
+          ]
+        }
+        """;
+
+        var result = _parser.Parse(Encoding.UTF8.GetBytes(json));
+        var effect = Assert.Single(Assert.Single(result.TslMetadata!.Patches).ActiveEffects);
+        Assert.Equal("Tipo 3 (mapeamento pendente)", effect.EffectName);
+    }
+
     [Fact]
     public void Parse_LeavesUnknownFx2TypeIdExplicit()
     {
