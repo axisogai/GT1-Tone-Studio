@@ -58,6 +58,7 @@ public sealed class Gt1TslParserTests
         Assert.Equal(4, patch.ChainPositionCount);
         Assert.Equal(new[]
         {
+            "FX1",
             "Chorus",
             "Tipo 2 (mapeamento pendente)",
             "Tipo 3 (mapeamento pendente)",
@@ -70,6 +71,35 @@ public sealed class Gt1TslParserTests
         Assert.Empty(result.Document.Blocks);
         Assert.Equal(bytes, result.Document.SourceBytes.ToArray());
         Assert.Equal(bytes, result.Document.UnparsedRecords[0].Bytes.ToArray());
+    }
+
+    [Fact]
+    public void Parse_ReportsModuleActivationSeparatelyFromEffectTypeId()
+    {
+        const string json = """
+        {
+          "device": "GT-1",
+          "patchList": [
+            { "params": {
+              "ns1_on_off": 1,
+              "ns2_on_off": 0,
+              "preamp_b_on_off": 1,
+              "preamp_b_type": 0,
+              "chorus_on_off": "invalid"
+            } }
+          ]
+        }
+        """;
+
+        var result = _parser.Parse(Encoding.UTF8.GetBytes(json));
+        var effects = Assert.Single(result.TslMetadata!.Patches).ActiveEffects;
+
+        Assert.Equal("Ligado", Assert.Single(effects.Where(x => x.Module == "Noise Suppressor 1")).ActivationState);
+        Assert.Equal("Desligado", Assert.Single(effects.Where(x => x.Module == "Noise Suppressor 2")).ActivationState);
+        var preampB = Assert.Single(effects.Where(x => x.Module == "Preamp B"));
+        Assert.Equal("Ligado", preampB.ActivationState);
+        Assert.Equal(0, preampB.TypeValue);
+        Assert.Equal("Não identificado", Assert.Single(effects.Where(x => x.Module == "Chorus")).ActivationState);
     }
 
     [Fact]
