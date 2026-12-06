@@ -947,8 +947,7 @@
           "max": 100,
           "sourcePage": 9,
           "tslKeys": [
-            "fx1_overtone_lower_level",
-            "fx2_overtone_lower_level"
+            "fx1_overtone_lower_level"
           ]
         },
         {
@@ -959,8 +958,7 @@
           "max": 100,
           "sourcePage": 9,
           "tslKeys": [
-            "fx1_overtone_upper_level",
-            "fx2_overtone_upper_level"
+            "fx1_overtone_upper_level"
           ]
         },
         {
@@ -971,8 +969,7 @@
           "max": 100,
           "sourcePage": 9,
           "tslKeys": [
-            "fx1_overtone_direct_level",
-            "fx2_overtone_direct_level"
+            "fx1_overtone_direct_level"
           ]
         },
         {
@@ -983,8 +980,7 @@
           "max": 100,
           "sourcePage": 9,
           "tslKeys": [
-            "fx1_overtone_detune",
-            "fx2_overtone_detune"
+            "fx1_overtone_detune"
           ]
         },
         {
@@ -995,8 +991,7 @@
           "max": 50,
           "sourcePage": 9,
           "tslKeys": [
-            "fx1_overtone_tone",
-            "fx2_overtone_tone"
+            "fx1_overtone_tone"
           ]
         }
       ]
@@ -1336,11 +1331,7 @@
           "values": [
             "100:0 to 0:100"
           ],
-          "sourcePage": 10,
-          "tslKeys": [
-            "fx1_rotary_balance",
-            "fx2_rotary_balance"
-          ]
+          "sourcePage": 10
         },
         {
           "name": "LEVEL",
