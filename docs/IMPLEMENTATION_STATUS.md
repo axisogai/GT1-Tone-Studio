@@ -86,3 +86,12 @@
 - A read-only **Catálogo técnico** tab is now connected to the WPF shell. It loads `data/catalog/gt1-catalog.v0.1.json` through `EffectCatalogLoader`, lists effect families, filters by name/module/evidence status and displays parameter ranges, units, documented enum labels, conditional availability, source pages, TSL key bindings and composite-key encoding metadata.
 - The catalog view reports the current evidence status and loader warnings. It does not expose parameter editing, write preset files or communicate with the GT-1. Unverified fields and incomplete effect definitions remain visibly marked.
 - The WPF app copies the runtime effect catalog JSON to its output directory and references `GT1.Editor.Effects` directly. The UI integration is committed; GitHub Actions run #162 passed Restore, Build and Test. A manual Windows visual check is the remaining acceptance step.
+
+
+## Pedal color identity — specification added
+
+- Added `data/assets/pedal-color-rules.v1.json` as the single versioned source for generic pedal color categories, hex values, precedence, fallback and presentation-only safety rules.
+- Extended `docs/STUDIO_VIEW_VISUAL_CONTRACT.md` with the approved mapping: Phaser green, Flanger purple, Overdrive yellow, Distortion orange, Delay pink, Booster white, other Modulations blue, and all remaining/unknown categories black.
+- The same classification result is intended for both Signal Chain and Studio View; a shared presentation service must own the resolution.
+- This is a specification/data milestone only. Runtime loading, schema validation, category resolution, shared view projection, legend UI and WPF rendering are not implemented by these documentation/data changes.
+- The supplied generic pedal ZIPs were audited separately; their images must remain immutable. Any recolored derivative requires a separate generated file and audit record. The green pedal's irregular alpha remains a separate asset-quality issue.
