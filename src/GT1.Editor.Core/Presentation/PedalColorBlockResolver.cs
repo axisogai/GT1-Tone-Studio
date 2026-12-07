@@ -31,7 +31,7 @@ public static class PedalColorBlockResolver
         }
 
         if (definition is null)
-            return PedalColorResolver.Resolve(null);
+            return PedalColorResolver.Resolve((string?)null);
 
         var selectedType = definition.CategoryKey == "drive-distortion"
             ? NormalizeDriveType(block.EffectId)
