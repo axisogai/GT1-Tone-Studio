@@ -85,4 +85,16 @@ public sealed class PedalColorResolverTests
         Assert.Equal("black", result.ColorName);
         Assert.True(result.IsFallback);
     }
+    [Fact]
+    public void Resolve_ConsumesCatalogEffectCategoryMetadata()
+    {
+        var definition = new EffectDefinition(
+            "PHASER", "PHASER", new[] { "FX1", "FX2" },
+            Array.Empty<ParameterDefinition>(), "partially-transcribed", "phaser");
+
+        var result = PedalColorResolver.Resolve(definition);
+
+        Assert.Equal("green", result.ColorName);
+        Assert.Equal("phaser", result.CategoryKey);
+    }
 }
