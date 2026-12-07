@@ -77,10 +77,10 @@ public sealed class PresetImportViewModel : ObservableObject
 
     public PresetImportViewModel()
     {
-        ImportCommand = new AsyncRelayCommand(SelectAndImportAsync, () => !IsBusy);
+        ImportCommand = new AsyncRelayCommand(SelectAndImportAsync, () => !IsBusy);\n        StudioView = new StudioViewViewModel();
     }
 
-    public AsyncRelayCommand ImportCommand { get; }
+    public AsyncRelayCommand ImportCommand { get; }\n    public StudioViewViewModel StudioView { get; }
     public ObservableCollection<PresetRawRecordRowViewModel> RawRecords { get; } = [];
     public ObservableCollection<string> Diagnostics { get; } = [];
     public ObservableCollection<Gt1TslPatchRowViewModel> Patches { get; } = [];
@@ -128,7 +128,7 @@ public sealed class PresetImportViewModel : ObservableObject
             var result = await PresetFileImportService.ImportFileAsync(
                 dialog.FileName, new Gt1TslParser());
 
-            var document = result.Document;
+            var document = result.Document;\n            StudioView.Load(result.TslMetadata);
             FilePath = dialog.FileName;
             FileSize = $"{document.SourceBytes.Length:N0} bytes";
             Sha256 = Convert.ToHexString(SHA256.HashData(document.SourceBytes.Span));
