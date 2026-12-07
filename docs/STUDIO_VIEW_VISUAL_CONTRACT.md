@@ -111,3 +111,47 @@ Adiado até haver modelo e testes:
 ## Estado
 
 Especificação documental inicial. A implementação WPF, o carregamento real de imagens e os testes de sincronização ainda não existem. O contrato deve ser implementado após o domínio de preset/blocos estar estável.
+
+
+## Identidade cromática dos pedais genéricos
+
+A identidade cromática é uma regra central de apresentação, compartilhada pela Signal Chain e pela Studio View. As duas vistas devem consumir a mesma classificação/projeção; não podem manter tabelas de cores independentes.
+
+| Categoria do efeito selecionado | Cor do pedal genérico |
+|---|---|
+| Phaser | Verde |
+| Flanger | Roxo |
+| Overdrive | Amarelo |
+| Distorção | Laranja |
+| Delay | Rosa |
+| Booster | Branco |
+| Demais modulações | Azul |
+| Qualquer outra categoria, desconhecida ou ainda não classificada | Preto |
+
+### Precedência e classificação
+
+1. Phaser e Flanger são categorias específicas e prevalecem sobre a categoria ampla Modulações.
+2. Overdrive, Distorção, Delay e Booster usam suas cores específicas.
+3. Outros efeitos classificados como Modulação usam azul.
+4. Categorias restantes, IDs desconhecidos ou classificação ausente usam preto.
+
+A classificação deve derivar dos metadados/catálogo do efeito GT-1 efetivamente selecionado no preset, nunca do nome ou da cor do equipamento ilustrativo. A regra deve ser implementada uma única vez em componente/serviço de apresentação compartilhado, e ambas as vistas devem consumir o mesmo resultado.
+
+### Limites semânticos e acessibilidade
+
+- A cor identifica somente a família visual do efeito; não altera nome, ID, parâmetros, valores, estado ON/OFF ou comportamento do efeito.
+- A cor não prova que o pedal ilustrado seja o equipamento real que originou o algoritmo GT-1.
+- A legenda de cores deve estar disponível na Studio View.
+- A cor nunca será o único indicador: nome/categoria textual permanece visível e estados ON/OFF/seleção continuam com indicadores próprios.
+- Pedais genéricos de 2, 3 ou 4 controles podem ser escolhidos conforme a quantidade de controles visuais que melhor acomode a apresentação, sem esconder nem alterar parâmetros reais.
+- Os PNGs originais fornecidos permanecem imutáveis. Se for necessária uma variante cromática derivada, ela deve ser um novo arquivo, documentado e auditável; não recolorir silenciosamente os originais.
+- A auditoria de transparência irregular do pedal verde permanece um problema de qualidade de asset separado da classificação cromática.
+
+### Critérios de aceitação adicionais
+
+1. A mesma categoria de efeito produz a mesma cor na Signal Chain e na Studio View.
+2. Phaser e Flanger nunca caem na regra genérica azul de Modulações.
+3. Um efeito sem classificação usa o pedal preto e não causa falha de renderização.
+4. A legenda explica todas as cores, inclusive o preto como fallback.
+5. Trocar a categoria/efeito atualiza a apresentação sem modificar o documento de preset.
+6. Nenhum asset original é alterado durante a seleção ou aplicação da cor.
