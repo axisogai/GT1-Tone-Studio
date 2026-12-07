@@ -115,3 +115,9 @@
 - OD/DS classification is intentionally deferred to its selected TYPE value: documented boost types resolve white, overdrive types yellow and distortion/fuzz types orange. Unrecognized values remain black.
 - Added loader tests for category metadata and resolver tests for representative OD/DS type values.
 - This is catalog/model integration only. The preset block-to-catalog lookup and shared WPF Signal Chain/Studio View projection still need implementation. The current preset parser's enum-value decoding must be verified before passing an OD/DS TYPE into the resolver; raw numeric values must never be guessed.
+
+
+- Added `PedalColorBlockResolver` to match a parsed preset block to explicit catalog metadata. It matches a known effect ID first, then permits a unique OD/DS block-family match; ambiguous FX1/FX2 families and unknown IDs use black.
+- Added a verified alias for the parser's existing `TUBE_SCREAM` identifier to the documented `T-SCREAM` OD/DS algorithm label. No raw numeric enum is interpreted as a display label.
+- Added tests for Phaser resolution, OD/DS Tube Screamer resolution and ambiguous/unknown fallback.
+- CI initially exposed a mismatch for the literal `T-SCREAM` enum label; the resolver normalization was corrected and the subsequent CI run passed. The newest catalog-block resolver tests are awaiting the current CI run.
