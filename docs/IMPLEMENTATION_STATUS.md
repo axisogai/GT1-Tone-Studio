@@ -121,3 +121,6 @@
 - Added a verified alias for the parser's existing `TUBE_SCREAM` identifier to the documented `T-SCREAM` OD/DS algorithm label. No raw numeric enum is interpreted as a display label.
 - Added tests for Phaser resolution, OD/DS Tube Screamer resolution and ambiguous/unknown fallback.
 - CI initially exposed a mismatch for the literal `T-SCREAM` enum label; the resolver normalization was corrected and the subsequent CI run passed. The newest catalog-block resolver tests are awaiting the current CI run.
+
+- The block resolver uses catalog IDs first and permits only the unique OD/DS family fallback. A regression test covers the existing `TUBE_SCREAM` parser identifier; it is normalized to the documented T-SCREAM algorithm before color classification.
+- The first compile of the direct `EffectDefinition` overload tests found missing model namespace imports; the test file now imports `GT1.Editor.Core.Models`. The latest commit is awaiting CI validation.
