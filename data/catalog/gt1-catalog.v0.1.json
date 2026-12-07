@@ -1277,7 +1277,8 @@
             "fx2_phaser_effect_level"
           ]
         }
-      ]
+      ],
+      "category": "phaser"
     },
     {
       "name": "FLANGER",
@@ -1363,7 +1364,8 @@
             "fx2_flanger_effect_level"
           ]
         }
-      ]
+      ],
+      "category": "flanger"
     },
     {
       "name": "TREMOLO",
@@ -1423,7 +1425,8 @@
             "fx2_tremolo_level"
           ]
         }
-      ]
+      ],
+      "category": "modulation"
     },
     {
       "name": "ROTARY",
@@ -1508,7 +1511,8 @@
             "fx2_rotary_level"
           ]
         }
-      ]
+      ],
+      "category": "modulation"
     },
     {
       "name": "UNI-V",
@@ -1556,7 +1560,8 @@
             "fx2_uni_v_level"
           ]
         }
-      ]
+      ],
+      "category": "modulation"
     },
     {
       "name": "VIBRATO",
@@ -1630,7 +1635,8 @@
             "fx2_vibrato_level"
           ]
         }
-      ]
+      ],
+      "category": "modulation"
     },
     {
       "name": "CHORUS",
@@ -1722,7 +1728,8 @@
             "fx2_chorus_hicut"
           ]
         }
-      ]
+      ],
+      "category": "modulation"
     },
     {
       "name": "SUB DELAY",
@@ -1829,7 +1836,8 @@
             "fx2_sub_delay_direct_mix"
           ]
         }
-      ]
+      ],
+      "category": "delay"
     },
     {
       "name": "OD/DS",
@@ -1939,7 +1947,8 @@
             "od_ds_direct_mix"
           ]
         }
-      ]
+      ],
+      "category": "drive-distortion"
     },
     {
       "name": "PREAMP",
@@ -2568,7 +2577,8 @@
           "availability": "TYPE = TERA ECHO",
           "sourcePage": 15
         }
-      ]
+      ],
+      "category": "delay"
     },
     {
       "name": "REVERB",
@@ -3019,7 +3029,8 @@
             "chorus_high_cut"
           ]
         }
-      ]
+      ],
+      "category": "modulation"
     },
     {
       "name": "SEND/RETURN",
