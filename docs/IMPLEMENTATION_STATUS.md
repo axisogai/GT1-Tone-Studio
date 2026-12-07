@@ -95,3 +95,13 @@
 - The same classification result is intended for both Signal Chain and Studio View; a shared presentation service must own the resolution.
 - This is a specification/data milestone only. Runtime loading, schema validation, category resolution, shared view projection, legend UI and WPF rendering are not implemented by these documentation/data changes.
 - The supplied generic pedal ZIPs were audited separately; their images must remain immutable. Any recolored derivative requires a separate generated file and audit record. The green pedal's irregular alpha remains a separate asset-quality issue.
+
+
+## Pedal color resolver — Core implementation started
+
+- Added `PedalColorResolver` in `GT1.Editor.Core/Presentation`. It accepts an explicit effect-category key and returns a presentation-only color descriptor (category key, label, color name, hexadecimal value and fallback flag).
+- The resolver implements the approved precedence: Phaser green and Flanger purple are resolved before broad Modulation blue; Overdrive yellow, Distortion orange, Delay pink and Booster white have dedicated colors; missing/unknown categories use black.
+- Added xUnit tests for every approved color, case-insensitive lookup, Portuguese category labels, Phaser/Flanger precedence and black fallback.
+- This change does not yet connect effect-category metadata to the current effect catalog or preset blocks. It intentionally does not infer categories from effect names, block IDs or pedal artwork.
+- The resolver and tests are committed on `feature/pedal-color-coding`; CI/build results are pending. The WPF Signal Chain, Studio View and legend are not yet wired to this resolver.
+- The JSON rule catalog remains the versioned design contract. A runtime JSON loader/schema consistency check is still required before treating the JSON file as the runtime source of truth.
