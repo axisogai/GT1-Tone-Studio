@@ -1,3 +1,5 @@
+using GT1.Editor.Core.Models;
+
 namespace GT1.Editor.Core.Presentation;
 
 /// <summary>
@@ -16,6 +18,12 @@ public sealed record PedalColorPresentation(
 /// </summary>
 public static class PedalColorResolver
 {
+    public static PedalColorPresentation Resolve(EffectDefinition effect, string? selectedType = null)
+    {
+        ArgumentNullException.ThrowIfNull(effect);
+        return Resolve(effect.CategoryKey, selectedType);
+    }
+
     public static PedalColorPresentation Resolve(string? effectCategory, string? selectedType = null)
     {
         var key = Normalize(effectCategory);
