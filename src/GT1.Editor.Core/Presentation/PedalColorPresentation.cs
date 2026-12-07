@@ -11,14 +11,17 @@ public sealed record PedalColorPresentation(
     bool IsFallback);
 
 /// <summary>
-/// Resolves the generic pedal color from an already-classified GT-1 effect category.
-/// This resolver deliberately does not infer categories from effect names or image assets.
+/// Resolves the generic pedal color from explicit effect-catalog metadata and, where
+/// required, the selected algorithm type. It never infers categories from asset filenames.
 /// </summary>
 public static class PedalColorResolver
 {
-    public static PedalColorPresentation Resolve(string? effectCategory)
+    public static PedalColorPresentation Resolve(string? effectCategory, string? selectedType = null)
     {
         var key = Normalize(effectCategory);
+        if (key == "drive-distortion")
+            return ResolveDriveDistortionType(selectedType);
+
         return key switch
         {
             "phaser" => Create("phaser", "Phaser", "green", "#36A852"),
@@ -30,6 +33,24 @@ public static class PedalColorResolver
             "modulation" or "modulacao" => Create("modulation", "Modulações", "blue", "#2878D0"),
             _ => Create("other", "Outros / não classificado", "black", "#202124", true)
         };
+    }
+
+    private static PedalColorPresentation ResolveDriveDistortionType(string? selectedType)
+    {
+        var type = Normalize(selectedType).Replace(" ", string.Empty, StringComparison.Ordinal);
+        if (type is "midboost" or "cleanbst" or "treblebst")
+            return Create("booster", "Booster", "white", "#F5F5F5");
+
+        if (type is "crunch" or "naturalod" or "warmod" or "bluesod"
+            or "od-1" or "tscream" or "turbood")
+            return Create("overdrive", "Overdrive", "yellow", "#F2C230");
+
+        if (type is "fatds" or "leadds" or "metalds" or "octfuzz" or "a-dist"
+            or "distortion" or "rat" or "guvds" or "dst+" or "metaltzone"
+            or "60sfuzz" or "mufffuzz")
+            return Create("distortion", "Distorção", "orange", "#E87524");
+
+        return Create("other", "Tipo OD/DS não classificado", "black", "#202124", true);
     }
 
     private static string Normalize(string? value)
