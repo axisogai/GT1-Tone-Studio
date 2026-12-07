@@ -46,7 +46,7 @@ public static class PedalColorResolver
             return Create("overdrive", "Overdrive", "yellow", "#F2C230");
 
         if (type is "fatds" or "leadds" or "metalds" or "octfuzz" or "a-dist"
-            or "distortion" or "rat" or "guvds" or "dst+" or "metaltzone"
+            or "distortion" or "rat" or "guvds" or "dst+" or "metalzone"
             or "60sfuzz" or "mufffuzz")
             return Create("distortion", "Distorção", "orange", "#E87524");
 
