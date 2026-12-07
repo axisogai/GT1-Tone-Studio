@@ -42,7 +42,7 @@ public static class PedalColorResolver
             return Create("booster", "Booster", "white", "#F5F5F5");
 
         if (type is "crunch" or "naturalod" or "warmod" or "bluesod"
-            or "od-1" or "tscream" or "turbood")
+            or "od-1" or "t-scream" or "turbood")
             return Create("overdrive", "Overdrive", "yellow", "#F2C230");
 
         if (type is "fatds" or "leadds" or "metalds" or "octfuzz" or "a-dist"
