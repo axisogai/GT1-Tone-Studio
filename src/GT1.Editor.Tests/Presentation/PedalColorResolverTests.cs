@@ -56,4 +56,33 @@ public sealed class PedalColorResolverTests
         Assert.Equal("delay", result.CategoryKey);
         Assert.Equal("Delay", result.Label);
     }
+
+    [Theory]
+    [InlineData("MID BOOST", "white")]
+    [InlineData("CLEAN BST", "white")]
+    [InlineData("TREBLE BST", "white")]
+    [InlineData("NATURAL OD", "yellow")]
+    [InlineData("T-SCREAM", "yellow")]
+    [InlineData("CRUNCH", "yellow")]
+    [InlineData("FAT DS", "orange")]
+    [InlineData("METAL ZONE", "orange")]
+    [InlineData("60S FUZZ", "orange")]
+    public void Resolve_DriveDistortionUsesSelectedAlgorithmType(string selectedType, string expectedColor)
+    {
+        var result = PedalColorResolver.Resolve("drive-distortion", selectedType);
+
+        Assert.Equal(expectedColor, result.ColorName);
+        Assert.False(result.IsFallback);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("unmapped OD/DS algorithm")]
+    public void Resolve_UnknownDriveDistortionTypeUsesBlackFallback(string? selectedType)
+    {
+        var result = PedalColorResolver.Resolve("drive-distortion", selectedType);
+
+        Assert.Equal("black", result.ColorName);
+        Assert.True(result.IsFallback);
+    }
 }
