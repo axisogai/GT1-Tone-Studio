@@ -5,7 +5,8 @@ public sealed record EffectDefinition(
     string DisplayName,
     IReadOnlyList<string> SupportedBlocks,
     IReadOnlyList<ParameterDefinition> Parameters,
-    string EvidenceStatus = "unverified");
+    string EvidenceStatus = "unverified",
+    string? CategoryKey = null);
 
 public sealed record EffectBlock(
     string BlockId,
