@@ -105,3 +105,13 @@
 - This change does not yet connect effect-category metadata to the current effect catalog or preset blocks. It intentionally does not infer categories from effect names, block IDs or pedal artwork.
 - The resolver and tests are committed on `feature/pedal-color-coding`; CI/build results are pending. The WPF Signal Chain, Studio View and legend are not yet wired to this resolver.
 - The JSON rule catalog remains the versioned design contract. A runtime JSON loader/schema consistency check is still required before treating the JSON file as the runtime source of truth.
+
+
+## Effect category metadata — catalog integration
+
+- Extended `EffectDefinition` with optional `CategoryKey`; existing catalog entries remain compatible and unclassified entries remain null.
+- `EffectCatalogLoader` now reads the explicit `category` field from the GT-1 catalog. It does not infer categories from effect names.
+- Added explicit metadata for PHASER, FLANGER, modulation-family effects, DELAY/SUB DELAY and the OD/DS family.
+- OD/DS classification is intentionally deferred to its selected TYPE value: documented boost types resolve white, overdrive types yellow and distortion/fuzz types orange. Unrecognized values remain black.
+- Added loader tests for category metadata and resolver tests for representative OD/DS type values.
+- This is catalog/model integration only. The preset block-to-catalog lookup and shared WPF Signal Chain/Studio View projection still need implementation. The current preset parser's enum-value decoding must be verified before passing an OD/DS TYPE into the resolver; raw numeric values must never be guessed.
