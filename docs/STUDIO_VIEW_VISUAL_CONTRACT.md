@@ -160,3 +160,8 @@ A classificação deve derivar dos metadados/catálogo do efeito GT-1 efetivamen
 ## Generic pedal source assets
 
 The generic pedal archives are maintained in the ChatGPT Library under `/GT1 Pedalboard`. Their audited inventory is recorded in `data/assets/generic-pedal-assets.v1.json`. They are illustrative generic BOSS-style pedals only; do not map them to named real-world models or use their knob count as GT-1 parameter count. The green source image is excluded from production pending alpha review. The white three-knob neutral image is the provisional Booster visual. The PNGs themselves are not yet included in the application package, so the current WPF preview still uses category color strips rather than pedal illustrations.
+
+
+## Generic pedal rendering and installation
+
+The WPF Studio View resolves a generic PNG by the approved presentation category, never by matching a real-world pedal model name. The white neutral three-knob image is used for Booster. Phaser temporarily uses a neutral generic three-knob image plus the green category indicator because the green colored source has an unresolved alpha defect. If source images are not installed locally, the view falls back to the color strip without failing. The PowerShell installer validates each archive entry against the SHA-256 inventory before copying it and never overwrites a different existing file. Knob count remains decorative and is not a parameter count.
