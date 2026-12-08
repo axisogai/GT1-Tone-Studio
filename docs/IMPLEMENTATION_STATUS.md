@@ -157,3 +157,13 @@
 - The green source remains excluded pending alpha review; Phaser temporarily uses a neutral three-knob generic illustration with a green category strip. This does not infer a hardware model.
 - If the local images have not been installed, the view retains the category strip and card without failing.
 - The application package still does not contain the PNG bytes from the Library archives. Local installation of the two source archives is required before the pedal illustrations appear.
+
+## Auditoria complementar de equipamentos reais — 2026-12-08
+
+- Inspecionados visualmente e por metadados 30 WebP individuais da Biblioteca do ChatGPT em `/GT1 Pedalboard`: 29 conteúdos únicos, todos decodificáveis e com transparência preservada.
+- Identificada uma duplicata binária: os dois arquivos nomeados como variantes Marshall 1959 possuem o mesmo SHA-256 e bytes idênticos. Os originais foram mantidos.
+- Dimensões, bytes, percentuais de transparência/alpha parcial e SHA-256 dos 30 arquivos foram registrados em `docs/REAL_EQUIPMENT_ASSET_AUDIT.md`.
+- Localizados assets complementares na pasta `/AmpAll`: referências de wah Cry Baby e Colorsound e uma imagem BOSS treadle em vista superior que pode servir como candidato genérico de pedal de expressão. Ainda não há auditoria dos bytes/hashes desses arquivos.
+- Folhas de contato, recortes de faceplate e capturas de tela do aplicativo foram classificados como referências, não como equipamentos individuais.
+- Nenhum desses novos arquivos foi empacotado na aplicação e nenhuma associação com efeitos GT-1 foi aprovada. O catálogo atual aceita apenas categorias já definidas e o resolvedor de caminho limita-se a PNG; suporte a WebP e novas categorias de equipamento é uma etapa de implementação separada.
+- O relatório de auditoria foi adicionado à branch `feature/pedal-color-coding`. CI do commit de documentação `a7e7770` (run #211) concluiu Restore, Build e Test com sucesso.
