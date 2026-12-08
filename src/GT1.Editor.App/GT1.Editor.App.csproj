@@ -15,6 +15,10 @@
       <Link>data/catalog/%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="../../data/assets/pedals/**/*.png">
+      <Link>data/assets/pedals/%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <ProjectReference Include="../GT1.Editor.Presets/GT1.Editor.Presets.csproj" />
     <ProjectReference Include="../GT1.Editor.Effects/GT1.Editor.Effects.csproj" />
     <ProjectReference Include="../GT1.Editor.Infrastructure/GT1.Editor.Infrastructure.csproj" />
