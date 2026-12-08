@@ -135,3 +135,15 @@
 - Limite importante: o parser TSL atual ainda não produz blocos semânticos completos nem parâmetros editáveis. Esta tela é uma prévia baseada em resumos de módulos, não a Studio View final baseada em `PresetDocument`.
 - Ainda pendentes: importar os PNGs genéricos auditados para o pacote do aplicativo, renderizar os pedais reais, separar a área de amplificadores, criar Signal Chain e sincronizar seleção/painel de parâmetros entre as duas vistas.
 - O CI da nova integração WPF está em execução; não considerar esta etapa validada até Restore, Build e Test concluírem com sucesso.
+
+
+## Generic pedal illustration inventory
+
+- The source archives were located in the ChatGPT Library under `/GT1 Pedalboard`, not in Dropbox: `boss color.zip` and `boss generico`.
+- Audited 13 PNGs: seven colored three-knob generic pedals and six neutral generic pedals with two-, three-, and four-knob variants.
+- The seven colored files have 896×1200 dimensions. The six neutral files have 1920×2568 dimensions.
+- SHA-256 values, dimensions, visible knob counts, intended visual category, and provenance are recorded in `data/assets/generic-pedal-assets.v1.json`.
+- The green colored PNG has approximately 46.18% partially transparent pixels and is quarantined from production use pending a separately documented alpha correction. Its original remains unchanged.
+- The white three-knob neutral generic pedal is provisionally suitable for the Booster visual category. The other neutral variants are layout-only alternatives; knob count is not parameter count.
+- These are generic BOSS-style illustrations, not evidence that a given GT-1 effect corresponds to a real BOSS pedal model.
+- The archives and PNG bytes are not yet packaged in the WPF application. The manifest is in the repository; asset packaging/rendering remains a separate pending step.
