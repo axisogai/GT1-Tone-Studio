@@ -136,7 +136,7 @@ public sealed class StudioViewViewModel : ObservableObject
     }
 
     private static string NormalizeId(string value) =>
-        new(value.Trim().ToUpperInvariant()
+        new string(value.Trim().ToUpperInvariant()
             .Select(character => char.IsLetterOrDigit(character) ? character : '_').ToArray()).Trim('_');
 }
 
