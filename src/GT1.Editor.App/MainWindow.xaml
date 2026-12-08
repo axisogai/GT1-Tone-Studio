@@ -273,6 +273,10 @@
                                 <Border Width="13" Height="13" Background="#202124" CornerRadius="3" Margin="0,0,5,0" />
                                 <TextBlock Text="Outros / não classificados" VerticalAlignment="Center" />
                             </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#3A4654" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Amplificador (área separada)" VerticalAlignment="Center" />
+                            </StackPanel>
                         </WrapPanel>
                     </StackPanel>
                     <Border DockPanel.Dock="Bottom" Background="#EEF2F6" CornerRadius="6" Padding="9" Margin="0,8,0,0">
