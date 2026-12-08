@@ -167,3 +167,13 @@
 - Folhas de contato, recortes de faceplate e capturas de tela do aplicativo foram classificados como referências, não como equipamentos individuais.
 - Nenhum desses novos arquivos foi empacotado na aplicação e nenhuma associação com efeitos GT-1 foi aprovada. O catálogo atual aceita apenas categorias já definidas e o resolvedor de caminho limita-se a PNG; suporte a WebP e novas categorias de equipamento é uma etapa de implementação separada.
 - O relatório de auditoria foi adicionado à branch `feature/pedal-color-coding`. CI do commit de documentação `a7e7770` (run #211) concluiu Restore, Build e Test com sucesso.
+
+## Catálogo de equipamentos reais e suporte inicial a WebP — 2026-12-08
+
+- Criado `data/assets/real-equipment-manifest.v1.json`: inventário separado com 29 imagens WebP únicas auditadas, hashes SHA-256, dimensões, tamanho em bytes, categoria, origem e estado `unreviewed`.
+- A duplicata Marshall 1959 foi excluída do conjunto de assets únicos, mas permanece documentada na auditoria; nenhum original da Biblioteca foi apagado ou alterado.
+- O loader do catálogo agora aceita categorias `wah`, `rack-processor` e `cabinet`, além das categorias existentes, e valida nomes PNG/WebP.
+- O resolvedor seguro de caminhos agora reconhece extensões PNG e WebP e informa o formato detectado. Continua limitado ao nome do arquivo, impedindo traversal e ignorando caminhos de origem externos.
+- Testes adicionados para resolução WebP, extensão não suportada e carregamento das novas categorias.
+- Limitação deliberada: reconhecer/resolver WebP não equivale a decodificá-lo na interface WPF. O renderizador atual e o auditor estrutural ainda são orientados a PNG; decodificação WebP, auditoria estrutural WebP e empacotamento dos binários continuam pendentes. Até lá, nenhum WebP real é selecionado nem exibido na Studio View.
+- Todos os assets reais permanecem sem associação GT-1 (`gt1EffectMapping: null`) e sem aprovação (`approvalStatus: unreviewed`). Os pedais genéricos coloridos continuam sendo a apresentação visual padrão.
