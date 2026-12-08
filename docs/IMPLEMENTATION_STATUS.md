@@ -147,3 +147,13 @@
 - The white three-knob neutral generic pedal is provisionally suitable for the Booster visual category. The other neutral variants are layout-only alternatives; knob count is not parameter count.
 - These are generic BOSS-style illustrations, not evidence that a given GT-1 effect corresponds to a real BOSS pedal model.
 - The archives and PNG bytes are not yet packaged in the WPF application. The manifest is in the repository; asset packaging/rendering remains a separate pending step.
+
+
+### Asset installation and WPF rendering
+
+- Added `tools/AssetAudit/Install-GenericPedalAssets.ps1`. It extracts only the 13 inventoried PNGs from the two source archives, verifies every SHA-256 against the manifest, preserves source archive files, skips already-correct destinations, and refuses to overwrite a destination with different bytes.
+- The WPF project now copies `data/assets/pedals/**/*.png` to the output directory when those files have been installed.
+- Studio View now resolves the generic illustration by approved color category: blue, yellow, orange, pink, purple and black use the corresponding colored source image; Booster uses the neutral white three-knob variant.
+- The green source remains excluded pending alpha review; Phaser temporarily uses a neutral three-knob generic illustration with a green category strip. This does not infer a hardware model.
+- If the local images have not been installed, the view retains the category strip and card without failing.
+- The application package still does not contain the PNG bytes from the Library archives. Local installation of the two source archives is required before the pedal illustrations appear.
