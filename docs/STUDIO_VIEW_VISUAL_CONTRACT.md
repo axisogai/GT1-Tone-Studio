@@ -155,3 +155,8 @@ A classificação deve derivar dos metadados/catálogo do efeito GT-1 efetivamen
 4. A legenda explica todas as cores, inclusive o preto como fallback.
 5. Trocar a categoria/efeito atualiza a apresentação sem modificar o documento de preset.
 6. Nenhum asset original é alterado durante a seleção ou aplicação da cor.
+
+
+## Generic pedal source assets
+
+The generic pedal archives are maintained in the ChatGPT Library under `/GT1 Pedalboard`. Their audited inventory is recorded in `data/assets/generic-pedal-assets.v1.json`. They are illustrative generic BOSS-style pedals only; do not map them to named real-world models or use their knob count as GT-1 parameter count. The green source image is excluded from production pending alpha review. The white three-knob neutral image is the provisional Booster visual. The PNGs themselves are not yet included in the application package, so the current WPF preview still uses category color strips rather than pedal illustrations.
