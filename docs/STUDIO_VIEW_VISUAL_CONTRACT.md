@@ -110,7 +110,7 @@ Adiado até haver modelo e testes:
 
 ## Estado
 
-Especificação documental inicial. A implementação WPF, o carregamento real de imagens e os testes de sincronização ainda não existem. O contrato deve ser implementado após o domínio de preset/blocos estar estável.
+Especificação documental com uma primeira prévia WPF somente leitura. A aba Studio View já lista os resumos de módulos extraídos do LiveSet TSL, permite escolher o patch, exibe estado e classificação cromática e apresenta a legenda. Esta prévia ainda não é a implementação final do contrato: o parser não fornece blocos semânticos completos nem parâmetros; os PNGs genéricos ainda não estão integrados ao pacote; Signal Chain, seleção compartilhada e painel comum de parâmetros permanecem pendentes.
 
 
 ## Identidade cromática dos pedais genéricos
