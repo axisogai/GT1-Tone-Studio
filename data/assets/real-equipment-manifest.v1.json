@@ -1,0 +1,579 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "GT1-Tone-Studio",
+  "source": {
+    "provider": "ChatGPT Library",
+    "folder": "/GT1 Pedalboard/",
+    "retrievedAt": "2026-12-08",
+    "originalsMustRemainUnmodified": true
+  },
+  "summary": {
+    "totalAssets": 29,
+    "uniqueAssets": 29,
+    "duplicateFilesExcluded": 1,
+    "amplifiers": 15,
+    "pedalsAndProcessors": 13,
+    "rackProcessors": 1
+  },
+  "assetPolicy": {
+    "preserveOriginalFiles": true,
+    "neverFlattenOrRedrawOriginals": true,
+    "deriveOptimizedCopiesOnlyAfterAudit": true,
+    "doNotInferGt1EffectMappingFromRealWorldProductName": true,
+    "unknownMetadataMustRemainNull": true,
+    "notPackagedInApplication": true
+  },
+  "assets": [
+    {
+      "id": "real-boss-bd2",
+      "fileName": "BOSS BD-2 vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/BOSS BD-2 vetorial.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1103,
+        "height": 1963
+      },
+      "fileBytes": 73832,
+      "sha256": "caac0ae94ed00e9f373f26f56276ce32f992aec4f9fcac07533d64c9eb5093bf",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-boss-cs3",
+      "fileName": "BOSS CS-3 vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/BOSS CS-3 vetorial.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 849,
+        "height": 1500
+      },
+      "fileBytes": 67262,
+      "sha256": "adc11b66bddbbf8f8aab27e4ea09c3770d51477bcc8d971a395aaafd2bf277e4",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-boss-mt2",
+      "fileName": "BOSS MT-2 vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/BOSS MT-2 vetorial.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1092,
+        "height": 2070
+      },
+      "fileBytes": 186124,
+      "sha256": "a96895872033ca41d6a33d10a97b9cceee2c781407996fc30ee1fc1f7f5b2a58",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-boss-od1",
+      "fileName": "BOSS OD-1 vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/BOSS OD-1 vetorial.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1019,
+        "height": 1826
+      },
+      "fileBytes": 61660,
+      "sha256": "06024eedfe1f0df9fc94cf27f6a97b206935f4931ca1e5f65040adbdcd39e7bd",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-boss-od2",
+      "fileName": "BOSS OD-2 vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/BOSS OD-2 vetorial.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 848,
+        "height": 1264
+      },
+      "fileBytes": 36642,
+      "sha256": "046123877abf2b9c0772fda4e28b4fc004fdaa646a58f65b1e33e48cab3d73cf",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-bogner-uberschall",
+      "fileName": "Bogner Uberschall · alto ganho vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Bogner Uberschall · alto ganho vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1905,
+        "height": 810
+      },
+      "fileBytes": 42414,
+      "sha256": "075e00508b1e125bc21e231f22d1cab7eea66d19ee20b601149db9fef3110b54",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-dan-armstrong-orange-squeezer",
+      "fileName": "Dan Armstrong Orange Squeezer vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Dan Armstrong Orange Squeezer vetorial.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 994,
+        "height": 986
+      },
+      "fileBytes": 61252,
+      "sha256": "4a133525c29b02117db65aa8b47d0e08f67a5d3d274b6a6593a6accac1836b69",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-ehx-big-muff",
+      "fileName": "EHX Big Muff vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/EHX Big Muff vetorial.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1327,
+        "height": 1629
+      },
+      "fileBytes": 181540,
+      "sha256": "d8b6bd5bd141eedd12a44e793ac95fe57ce20e6fb7398571603df8e98c66209b",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-fender-bassman-410",
+      "fileName": "Fender Bassman 4x10 vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Fender Bassman 4x10 vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1371,
+        "height": 1466
+      },
+      "fileBytes": 163872,
+      "sha256": "bf9aedb18034326410e7ed3ea1cd70770abb7aa9cb1ae3859d94ac787b460618",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-fender-deluxe-reverb",
+      "fileName": "Fender Deluxe Reverb vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Fender Deluxe Reverb vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1200,
+        "height": 896
+      },
+      "fileBytes": 143896,
+      "sha256": "2f8957651445011cb58f9b4f43a2e85bf65d3d58df52f0f765179776eaec6956",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-fender-pro-reverb",
+      "fileName": "Fender Pro Reverb vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Fender Pro Reverb vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1200,
+        "height": 896
+      },
+      "fileBytes": 178044,
+      "sha256": "b2dd2c85a0459c95450189fa321ea2b544742c4ebed8eade2974b793a7d77c3d",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-fender-twin-reverb",
+      "fileName": "Fender Twin Reverb.webp",
+      "sourcePath": "/GT1 Pedalboard/Fender Twin Reverb.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1200,
+        "height": 896
+      },
+      "fileBytes": 200232,
+      "sha256": "92357751056d8f338b507b286645f884914b9abb0c2ebb12082d334979f310f6",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-fuzz-face",
+      "fileName": "Fuzz Face vetorial a.webp",
+      "sourcePath": "/GT1 Pedalboard/Fuzz Face vetorial a.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1200,
+        "height": 896
+      },
+      "fileBytes": 65878,
+      "sha256": "327e2b0f18356d1adb59cdfc4042caef8d4d49c152e817a135d39070dfb4c967",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-hughes-kettner-triamp",
+      "fileName": "Hughes & Kettner Triamp AMP3 vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Hughes & Kettner Triamp AMP3 vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1376,
+        "height": 768
+      },
+      "fileBytes": 67484,
+      "sha256": "3607811fa76a8bf40be57bfaa6fe590b7f3a1646f8801b2d66074b2c2d24c9ea",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-ibanez-ts808",
+      "fileName": "Ibanez TS-808 vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Ibanez TS-808 vetorial.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1147,
+        "height": 1836
+      },
+      "fileBytes": 79450,
+      "sha256": "674d70ad6a02eb19d614c2c3ab66e07570fdbb26cc1b48df769c6f9ee789e167",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-mesa-boogie-combo-lead",
+      "fileName": "MESA Boogie combo · lead vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/MESA Boogie combo · lead vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1273,
+        "height": 1157
+      },
+      "fileBytes": 51368,
+      "sha256": "b2c21afe23c1bce9c64502fe8189bf42677a37b80dfcf0b971a72e641270b732",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-mesa-dual-rectifier-modern",
+      "fileName": "MESA Dual Rectifier · Modern vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/MESA Dual Rectifier · Modern vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1568,
+        "height": 1262
+      },
+      "fileBytes": 248874,
+      "sha256": "4a4e64117f3623532b310b7ae8541d5ea8e1c948e3f84ef5584054e5a4b3fd02",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-mesa-dual-rectifier-vintage",
+      "fileName": "MESA Dual Rectifier · Vintage vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/MESA Dual Rectifier · Vintage vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1430,
+        "height": 1447
+      },
+      "fileBytes": 379240,
+      "sha256": "b9ca014a8cffd08594a12661a6c62e2746294e50f107f80752df1d583e56c75f",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-mxr-dyna-comp",
+      "fileName": "MXR Dyna Comp vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/MXR Dyna Comp vetorial.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 914,
+        "height": 1668
+      },
+      "fileBytes": 57392,
+      "sha256": "917387afeaa8d8a25545d242ca74d728de415230c7d3c967833613fdfb33c189",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-marshall-1959",
+      "fileName": "Marshall 1959 · entrada I vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Marshall 1959 · entrada I vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1376,
+        "height": 768
+      },
+      "fileBytes": 46628,
+      "sha256": "db9dc01af351cff1a24ffdd7d3aab8adb6615350c1c27728c7435a4f50d7fece",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-marshall-guvnor",
+      "fileName": "Marshall GUVNOR vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Marshall GUVNOR vetorial.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1052,
+        "height": 1820
+      },
+      "fileBytes": 87152,
+      "sha256": "49843db3f0ce327fe493e6d36af304b007334fdaa99bfe2c956e6c3ea3c0698b",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-matchless-dc30",
+      "fileName": "Matchless D-C-30 VETORIAL.webp",
+      "sourcePath": "/GT1 Pedalboard/Matchless D-C-30 VETORIAL.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1462,
+        "height": 1116
+      },
+      "fileBytes": 171670,
+      "sha256": "d2b70ff9e086065e2145305f8b2068e25d4e551408643988b5a2bbec16c9c75e",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-octave-fuzz",
+      "fileName": "Octave fuzz vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Octave fuzz vetorial.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 848,
+        "height": 1264
+      },
+      "fileBytes": 32872,
+      "sha256": "083ef770ad1ad938c6bc4b2dcc3004d2f1d1df1f7d191b063dbe0bbe39442daa",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-orange-rockerverb",
+      "fileName": "Orange Rockerverb · canal sujo vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Orange Rockerverb · canal sujo vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1230,
+        "height": 737
+      },
+      "fileBytes": 65250,
+      "sha256": "71bc41485819dcd158ced16558bdc65566faa729183cd0078fabe0921ad4f585",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-peavey-evh-5150",
+      "fileName": "Peavey EVH 5150 · lead vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Peavey EVH 5150 · lead vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1558,
+        "height": 768
+      },
+      "fileBytes": 82662,
+      "sha256": "3f5124740d3be90b1b2db0e4877d9294fc15eb7636ea1ef4eafd1fbe8acfffff",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-roland-jc120",
+      "fileName": "Roland JC-120 vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Roland JC-120 vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1433,
+        "height": 1123
+      },
+      "fileBytes": 89060,
+      "sha256": "bd3bc770600ace95749b27adebca24ea99db4d86823a0b77ed558f00edfc14b7",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-soldano-slo100",
+      "fileName": "Soldano SLO-100 vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/Soldano SLO-100 vetorial.webp",
+      "category": "amplifier",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1528,
+        "height": 635
+      },
+      "fileBytes": 216998,
+      "sha256": "07cea04109bc3a537dd051e8285d6a45f834e61e51ee7654674f02ea489382e8",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-dbx-160x",
+      "fileName": "dbx 160X vetorial.webp",
+      "sourcePath": "/GT1 Pedalboard/dbx 160X vetorial.webp",
+      "category": "rack-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 2016,
+        "height": 336
+      },
+      "fileBytes": 33446,
+      "sha256": "62b91d667b8424d9fb9c6ee8cb88664b38357a50806ec3b86d020904c2b47e9b",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-boss-compressor-unidentified",
+      "fileName": "pedal_cinza_compressor_boss_original.webp",
+      "sourcePath": "/GT1 Pedalboard/pedal_cinza_compressor_boss_original.webp",
+      "category": "pedal-or-processor",
+      "format": "webp",
+      "view": "unverified",
+      "dimensions": {
+        "width": 1072,
+        "height": 2151
+      },
+      "fileBytes": 45136,
+      "sha256": "5cb196134442a513bb7bf7dfbbeb7c649fc466a72cecd14b125b68c19421db44",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "metadata-audited",
+      "approvalStatus": "unreviewed"
+    }
+  ]
+}
