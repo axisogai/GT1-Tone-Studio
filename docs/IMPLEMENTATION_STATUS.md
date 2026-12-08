@@ -124,3 +124,14 @@
 
 - The block resolver uses catalog IDs first and permits only the unique OD/DS family fallback. A regression test covers the existing `TUBE_SCREAM` parser identifier; it is normalized to the documented T-SCREAM algorithm before color classification.
 - The first compile of the direct `EffectDefinition` overload tests found missing model namespace imports; the test file now imports `GT1.Editor.Core.Models`. The latest commit is awaiting CI validation.
+
+
+## Studio View — primeira prévia WPF
+
+- Adicionado `StudioViewViewModel`, que transforma os resumos de efeitos reconhecidos pelo parser TSL em itens visuais de apresentação, sem alterar os bytes ou o documento de origem.
+- A nova aba `Studio View` permite selecionar um patch do LiveSet, visualizar os módulos encontrados e consultar nome, estado e classificação visual do item selecionado.
+- A classificação utiliza as categorias explícitas do catálogo; OD/DS usa o rótulo de algoritmo já apresentado pelo parser. Categorias ausentes ou desconhecidas permanecem pretas. Amplificadores são identificados separadamente.
+- A legenda aprovada está visível na aba. A cor é apenas apresentação e não altera o preset.
+- Limite importante: o parser TSL atual ainda não produz blocos semânticos completos nem parâmetros editáveis. Esta tela é uma prévia baseada em resumos de módulos, não a Studio View final baseada em `PresetDocument`.
+- Ainda pendentes: importar os PNGs genéricos auditados para o pacote do aplicativo, renderizar os pedais reais, separar a área de amplificadores, criar Signal Chain e sincronizar seleção/painel de parâmetros entre as duas vistas.
+- O CI da nova integração WPF está em execução; não considerar esta etapa validada até Restore, Build e Test concluírem com sucesso.
