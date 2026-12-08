@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using GT1.Editor.Core.Models;
 using GT1.Editor.Core.Presentation;
 using GT1.Editor.Effects.Catalog;
@@ -132,7 +134,37 @@ public sealed class StudioViewViewModel : ObservableObject
                 : PedalColorResolver.Resolve(definition);
         }
 
-        return new StudioBlockItemViewModel(effect, color, isAmplifier);
+        return new StudioBlockItemViewModel(effect, color, isAmplifier, LoadPedalImage(color, isAmplifier));
+    }
+
+    private static ImageSource? LoadPedalImage(PedalColorPresentation color, bool isAmplifier)
+    {
+        if (isAmplifier)
+            return null;
+
+        var relativePath = color.CategoryKey switch
+        {
+            "modulation" => Path.Combine("colored", "boss blue.png"),
+            "overdrive" => Path.Combine("colored", "boss yellow.png"),
+            "distortion" => Path.Combine("colored", "boss orange.png"),
+            "phaser" => Path.Combine("neutral", "BackgroundEraser_20261207_073945313.png"),
+            "delay" => Path.Combine("colored", "boss pink.png"),
+            "flanger" => Path.Combine("colored", "boss purple.png"),
+            "booster" => Path.Combine("neutral", "BackgroundEraser_20261207_073512031.png"),
+            _ => Path.Combine("colored", "boss black.png")
+        };
+
+        var path = Path.Combine(AppContext.BaseDirectory, "data", "assets", "pedals", relativePath);
+        if (!File.Exists(path))
+            return null;
+
+        var image = new BitmapImage();
+        image.BeginInit();
+        image.UriSource = new Uri(path, UriKind.Absolute);
+        image.CacheOption = BitmapCacheOption.OnLoad;
+        image.EndInit();
+        image.Freeze();
+        return image;
     }
 
     private static string NormalizeId(string value) =>
@@ -163,7 +195,8 @@ public sealed class StudioBlockItemViewModel
     public StudioBlockItemViewModel(
         Gt1TslEffectSummary effect,
         PedalColorPresentation color,
-        bool isAmplifier)
+        bool isAmplifier,
+        ImageSource? pedalImage)
     {
         Module = effect.Module;
         EffectName = effect.EffectName;
@@ -173,8 +206,10 @@ public sealed class StudioBlockItemViewModel
         CategoryKey = color.CategoryKey;
         IsFallback = color.IsFallback;
         IsAmplifier = isAmplifier;
+        PedalImage = pedalImage;
     }
 
+    public ImageSource? PedalImage { get; }
     public string Module { get; }
     public string EffectName { get; }
     public string ActivationState { get; }
