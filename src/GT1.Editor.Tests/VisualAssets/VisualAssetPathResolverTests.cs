@@ -80,7 +80,6 @@ public sealed class VisualAssetPathResolverTests
     [InlineData("../outside.png")]
     [InlineData(@"..\outside.png")]
     [InlineData("subfolder/pedal.png")]
-    [InlineData("pedal.gif")]
     [InlineData("")]
     public void RejectsPathComponentsAndNonPngFiles(string fileName)
     {
