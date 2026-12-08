@@ -29,6 +29,38 @@ public sealed class VisualAssetPathResolverTests
     }
 
     [Fact]
+    public void ResolvesExistingWebpInsideConfiguredDirectory()
+    {
+        var root = CreateTemporaryDirectory();
+        try
+        {
+            var filePath = Path.Combine(root, "wah.webp");
+            File.WriteAllBytes(filePath, "RIFF0000WEBP"u8.ToArray());
+
+            var result = new VisualAssetPathResolver(root).Resolve(CreateAsset("wah.webp"));
+
+            Assert.True(result.IsAvailable);
+            Assert.Equal(VisualAssetFileStatus.Available, result.Status);
+            Assert.Equal(VisualAssetImageFormat.Webp, result.Format);
+            Assert.Equal(filePath, result.FullPath);
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    }
+
+    [Fact]
+    public void ReportsUnsupportedImageExtensionSeparately()
+    {
+        var root = CreateTemporaryDirectory();
+        try
+        {
+            var result = new VisualAssetPathResolver(root).Resolve(CreateAsset("pedal.jpg"));
+            Assert.Equal(VisualAssetFileStatus.UnsupportedFormat, result.Status);
+            Assert.Null(result.FullPath);
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    }
+
+    [Fact]
     public void ReportsMissingFileWithoutFailingCatalogResolution()
     {
         var root = CreateTemporaryDirectory();
@@ -48,7 +80,7 @@ public sealed class VisualAssetPathResolverTests
     [InlineData("../outside.png")]
     [InlineData(@"..\outside.png")]
     [InlineData("subfolder/pedal.png")]
-    [InlineData("pedal.jpg")]
+    [InlineData("pedal.gif")]
     [InlineData("")]
     public void RejectsPathComponentsAndNonPngFiles(string fileName)
     {
