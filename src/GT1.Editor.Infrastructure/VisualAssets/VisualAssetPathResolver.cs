@@ -4,22 +4,30 @@ public enum VisualAssetFileStatus
 {
     Available,
     Missing,
-    InvalidFileName
+    InvalidFileName,
+    UnsupportedFormat
+}
+
+public enum VisualAssetImageFormat
+{
+    Png,
+    Webp
 }
 
 public sealed record VisualAssetFileResolution(
     VisualAsset Asset,
     VisualAssetFileStatus Status,
     string? FullPath,
-    string? Message)
+    string? Message,
+    VisualAssetImageFormat? Format = null)
 {
     public bool IsAvailable => Status == VisualAssetFileStatus.Available;
 }
 
 /// <summary>
-/// Resolves catalogued image files beneath one explicitly configured directory.
-/// It uses only the manifest filename, never an arbitrary manifest source path.
-/// This service is read-only and does not load or modify image contents.
+/// Resolves catalogued PNG/WebP image files beneath one explicitly configured
+/// directory. It uses only the manifest filename, never an arbitrary source path.
+/// Resolution does not decode, modify, or load image contents.
 /// </summary>
 public sealed class VisualAssetPathResolver
 {
@@ -48,13 +56,20 @@ public sealed class VisualAssetPathResolver
             fileName is "." or ".." ||
             fileName.Contains('/') ||
             fileName.IndexOf((char)92) >= 0 ||
-            !string.Equals(Path.GetFileName(fileName), fileName, StringComparison.Ordinal) ||
-            !string.Equals(Path.GetExtension(fileName), ".png", StringComparison.OrdinalIgnoreCase))
+            !string.Equals(Path.GetFileName(fileName), fileName, StringComparison.Ordinal))
         {
-            return new VisualAssetFileResolution(
-                asset, VisualAssetFileStatus.InvalidFileName, null,
-                "Asset filename must be a single PNG filename without directory components.");
+            return Invalid(asset, "Asset filename must be a single filename without directory components.");
         }
+
+        var extension = Path.GetExtension(fileName);
+        var format = extension.Equals(".png", StringComparison.OrdinalIgnoreCase)
+            ? VisualAssetImageFormat.Png
+            : extension.Equals(".webp", StringComparison.OrdinalIgnoreCase)
+                ? VisualAssetImageFormat.Webp
+                : (VisualAssetImageFormat?)null;
+        if (format is null)
+            return new VisualAssetFileResolution(asset, VisualAssetFileStatus.UnsupportedFormat,
+                null, "Only PNG and WebP assets are supported by the catalog resolver.");
 
         string candidate;
         try
@@ -63,22 +78,18 @@ public sealed class VisualAssetPathResolver
         }
         catch (Exception exception) when (exception is ArgumentException or NotSupportedException or PathTooLongException)
         {
-            return new VisualAssetFileResolution(
-                asset, VisualAssetFileStatus.InvalidFileName, null,
-                "Asset filename could not be resolved safely.");
+            return Invalid(asset, "Asset filename could not be resolved safely.");
         }
 
         if (!candidate.StartsWith(_assetRootWithSeparator, _pathComparison))
-        {
-            return new VisualAssetFileResolution(
-                asset, VisualAssetFileStatus.InvalidFileName, null,
-                "Resolved asset path is outside the configured asset directory.");
-        }
+            return Invalid(asset, "Resolved asset path is outside the configured asset directory.");
 
         return File.Exists(candidate)
-            ? new VisualAssetFileResolution(asset, VisualAssetFileStatus.Available, candidate, null)
-            : new VisualAssetFileResolution(
-                asset, VisualAssetFileStatus.Missing, candidate,
-                "Asset file was not found; the view should use its generic fallback.");
+            ? new VisualAssetFileResolution(asset, VisualAssetFileStatus.Available, candidate, null, format)
+            : new VisualAssetFileResolution(asset, VisualAssetFileStatus.Missing, candidate,
+                "Asset file was not found; the view should use its generic fallback.", format);
     }
+
+    private static VisualAssetFileResolution Invalid(VisualAsset asset, string message) =>
+        new(asset, VisualAssetFileStatus.InvalidFileName, null, message);
 }
