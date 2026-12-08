@@ -46,7 +46,7 @@ public static class PedalColorResolver
     private static PedalColorPresentation ResolveDriveDistortionType(string? selectedType)
     {
         var type = Normalize(selectedType).Replace(" ", string.Empty, StringComparison.Ordinal);
-        if (type is "midboost" or "cleanbst" or "treblebst")
+        if (type is "midboost" or "cleanbst" or "cleanboost" or "treblebst" or "trebleboost")
             return Create("booster", "Booster", "white", "#F5F5F5");
 
         if (type is "crunch" or "naturalod" or "warmod" or "bluesod"
