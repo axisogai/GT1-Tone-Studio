@@ -310,9 +310,22 @@
                         </ListBox.ItemContainerStyle>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <Border Width="190" MinHeight="112" Background="#202936"
+                                <Border Width="190" MinHeight="176" Background="#202936"
                                         BorderBrush="#475569" BorderThickness="1" CornerRadius="9" Padding="10">
                                     <StackPanel>
+                                        <Image Source="{Binding PedalImage}" Width="76" Height="92"
+                                               Stretch="Uniform" HorizontalAlignment="Center" Margin="0,0,0,5">
+                                            <Image.Style>
+                                                <Style TargetType="Image">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsAmplifier}" Value="True">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Image.Style>
+                                        </Image>
                                         <Border Height="9" Background="{Binding ColorHex}" CornerRadius="4" Margin="0,0,0,8" />
                                         <TextBlock Text="{Binding Module}" Foreground="#CBD5E1" FontSize="11" />
                                         <TextBlock Text="{Binding EffectName}" Foreground="White"
