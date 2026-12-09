@@ -34,24 +34,24 @@ The current application is WPF on .NET 10 for Windows. Do not add Web CSS or And
 
 When the label-overlay component is implemented:
 
-- Bundle a pinned Outfit font file as a WPF Resource under the app's font assets folder, with the matching OFL license and copyright notice beside it.
-- Reference the embedded family by its internal family name through a WPF FontFamily resource; do not depend on Google Fonts or an internet connection at runtime.
-- Define reusable styles/resources for pedal title, model code, and secondary label. Set only FontFamily, FontWeight, CharacterSpacing (or a measured equivalent if the target WPF control lacks the needed property), and text casing. Do not restructure existing grids, cards, templates, margins, or image geometry.
-- Keep the text as data bound to the generic illustration's label metadata. Do not bake effect/model names into the original PNG.
-- Add tests for font resource presence, label fallback, long-name clipping/wrapping, and model-code rendering at supported UI sizes.
+- Bundle the upstream Outfit variable TTF as a WPF Resource at `src/GT1.Editor.App/Assets/Fonts/Outfit-Variable.ttf`, with the matching upstream `OFL.txt` copied beside the app output.
+- Reference the embedded family through the WPF FontFamily resource `pack://application:,,,/Assets/Fonts/#Outfit`; runtime use is offline and does not call Google Fonts.
+- Reusable WPF styles are defined for pedal names and model codes. The first integration applies Outfit SemiBold to the existing Studio View effect-name label only; it does not move or resize cards, images, grids, margins, or templates.
+- WPF `TextBlock` does not expose a CSS-like `letter-spacing`/`CharacterSpacing` property. The initial implementation deliberately avoids unsupported XAML properties; measured glyph tracking and dedicated vector lettering remain follow-up work.
+- Keep names data-bound and separate from the original PNG. The model-code style is available but is not yet applied because the current parser does not provide a distinct verified model-code field.
+- Add/retain tests for resource packaging and long-name clipping before expanding label placement. The existing UI remains read-only.
 
-Illustrative XAML shape (adapt only when the label overlay is actually added):
+Current WPF style integration (effect-name text only; the layout and pedal image remain unchanged):
 
 ~~~xml
-<TextBlock Text="{Binding PedalLabel}"
-           FontFamily="{StaticResource PedalLabelFont}"
-           FontWeight="SemiBold"
-           CharacterSpacing="40"
-           TextTrimming="CharacterEllipsis"
-           TextWrapping="NoWrap" />
+<Style x:Key="GenericPedalNameStyle" TargetType="{x:Type TextBlock}">
+    <Setter Property="FontFamily" Value="{StaticResource PedalLabelFont}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+</Style>
 ~~~
 
-WPF CharacterSpacing is expressed in thousandths of an em; the example value is a starting point, not a universal setting. Confirm actual visual spacing against the final font file and target control.
+Do not use a `CharacterSpacing` XAML attribute on WPF `TextBlock`: it is not a WPF property. If tracking is later required, implement and test a measured text-rendering component rather than inserting spaces into effect names.
 
 ## Current implementation status
 

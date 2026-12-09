@@ -4,6 +4,24 @@
         Title="GT-1 Tone Studio" Height="760" Width="1180"
         MinHeight="620" MinWidth="900"
         WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <FontFamily x:Key="PedalLabelFont">pack://application:,,,/Assets/Fonts/#Outfit</FontFamily>
+        <Style x:Key="GenericPedalNameStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontFamily" Value="{StaticResource PedalLabelFont}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style x:Key="GenericPedalModelCodeStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontFamily" Value="{StaticResource PedalLabelFont}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+    </Window.Resources>
     <DockPanel Margin="16">
         <Border DockPanel.Dock="Top" Padding="12" Margin="0,0,0,12"
                 Background="#202936" CornerRadius="8">
@@ -328,8 +346,8 @@
                                         </Image>
                                         <Border Height="9" Background="{Binding ColorHex}" CornerRadius="4" Margin="0,0,0,8" />
                                         <TextBlock Text="{Binding Module}" Foreground="#CBD5E1" FontSize="11" />
-                                        <TextBlock Text="{Binding EffectName}" Foreground="White"
-                                                   FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,3,0,6" />
+                                        <TextBlock Text="{Binding EffectName}" Style="{StaticResource GenericPedalNameStyle}"
+                                                   Margin="0,3,0,6" />
                                         <TextBlock Text="{Binding ActivationState}" Foreground="#E2E8F0" />
                                         <TextBlock Text="{Binding ColorName}" Foreground="#94A3B8" FontSize="11" />
                                     </StackPanel>
