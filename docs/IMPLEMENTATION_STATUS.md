@@ -14,7 +14,7 @@ This section supersedes older status statements below when they conflict. The hi
 - The green generic pedal source remains quarantined for alpha/transparency review. Phaser uses a neutral generic illustration with a green category indicator.
 - Outfit variable font is bundled as a WPF Resource with its SIL OFL 1.1 license. The current Studio View effect-name label uses Outfit SemiBold. Editable faceplate overlays, verified model-code data, and measured letter spacing remain future work.
 - Real-equipment WebP records are metadata-only. WPF WebP decoding, binary packaging, image approval, and effect bindings remain pending.
-- The additional Dropbox assets reported on 2026-12-07 (three EQ pedal images, generic pedal ZIP, and BOSS amp/head/cabinet images) have not yet been extracted or audited. No manifest entries or effect bindings have been created from those files.
+- Dropbox now exposes the new visual files individually as well as in archives: three EQ PNGs (`1000990513.png`, `1000990515.png`, `1000990517.png`), six generic pedal PNGs in `/GT1/genericos/` (2-, 3-, and 4-control variants in gray/white), and `boss amp.png`, `boss head.png`, `boss 4x12.png`. Their file listings and preview availability were confirmed, but their original bytes have not yet undergone technical dimension/alpha/hash audit. No manifest entries or effect bindings have been created from these new files.
 
 ## Validation and delivery
 - GitHub Actions run `48294952974` for commit `fb6ee185027f93cbafc66302073ba27257d6d81b` completed successfully on 2026-12-09. Setup .NET 10, Restore, Build, and Test all passed.
