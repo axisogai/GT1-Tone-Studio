@@ -1,3 +1,28 @@
+# Current verified snapshot — 2026-12-09
+
+This section supersedes older status statements below when they conflict. The historical implementation notes are retained as a development record.
+
+## Application and parser
+- Desktop application: WPF on `.NET 10.0-windows`.
+- Local preset library supports indexing, hashing, search, duplicate detection and read-only inspection.
+- The current TSL import path uses `Gt1TslParser`; it recognizes LiveSet/patch summaries and active-effect summaries. Semantic parameter decoding, a verified complete effect-block model, and safe preset editing/serialization are not yet implemented.
+- The Studio View is a read-only projection of the currently exposed effect summaries. It does not yet share a semantic selection/document model with a Signal Chain or parameter editor.
+- No hardware communication, preset writing, or preset loading is implemented in this workflow.
+
+## Visual assets and presentation
+- Generic pedal color rules and the 13-image generic pedal inventory are documented. Their PNG source bytes are still not packaged in the repository; the local UI falls back safely when they are absent.
+- The green generic pedal source remains quarantined for alpha/transparency review. Phaser uses a neutral generic illustration with a green category indicator.
+- Outfit variable font is bundled as a WPF Resource with its SIL OFL 1.1 license. The current Studio View effect-name label uses Outfit SemiBold. Editable faceplate overlays, verified model-code data, and measured letter spacing remain future work.
+- Real-equipment WebP records are metadata-only. WPF WebP decoding, binary packaging, image approval, and effect bindings remain pending.
+- The additional Dropbox assets reported on 2026-12-07 (three EQ pedal images, generic pedal ZIP, and BOSS amp/head/cabinet images) have not yet been extracted or audited. No manifest entries or effect bindings have been created from those files.
+
+## Validation and delivery
+- GitHub Actions run `48294952974` for commit `fb6ee185027f93cbafc66302073ba27257d6d81b` completed successfully on 2026-12-09. Setup .NET 10, Restore, Build, and Test all passed.
+- PR #1 remains open and Draft, targeting `main`. No merge has been performed.
+- The latest validation is CI evidence; the application has not yet been manually launched and visually checked on the user's Windows machine.
+
+---
+
 # Implementation status
 
 ## Implemented in the initial code foundation
