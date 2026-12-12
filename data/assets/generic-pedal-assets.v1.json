@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "GT1-Tone-Studio",
+  "purpose": "Inventory of user-supplied generic BOSS-style pedal illustrations. These are generic visual assets, not claims about the real GT-1 effect hardware.",
+  "source": {
+    "provider": "ChatGPT Library",
+    "folder": "/GT1 Pedalboard",
+    "archives": [
+      {
+        "name": "boss color.zip",
+        "libraryFileId": "file_0000000063d8820ea74dfe8004f6790c",
+        "sha256": null,
+        "contents": "Seven colored three-knob generic pedal PNGs."
+      },
+      {
+        "name": "boss generico",
+        "libraryFileId": "file_00000000e9d4820e8e8f0d917d20eea1",
+        "sha256": null,
+        "contents": "Six neutral generic pedal PNGs with two, three, and four visible knobs."
+      }
+    ],
+    "originalsMustRemainUnmodified": true
+  },
+  "installLayout": {
+    "colored": "data/assets/pedals/colored/",
+    "neutral": "data/assets/pedals/neutral/",
+    "note": "Original PNGs are inventoried here but are not yet committed to the repository. Preserve the archive filenames when extracting."
+  },
+  "policy": {
+    "assetRelationship": "generic",
+    "noRealModelAssociation": true,
+    "noEffectIdentityInferenceFromImage": true,
+    "colorIsPresentationOnly": true,
+    "neverOverwriteOriginals": true,
+    "noAutomaticRecoloring": true,
+    "knobCountIsIllustrativeOnly": true,
+    "knobCountDoesNotRepresentParameterCount": true
+  },
+  "coloredAssets": [
+    {
+      "fileName": "boss black.png",
+      "relativePath": "colored/boss black.png",
+      "dimensions": [896, 1200],
+      "sha256": "b2ec5074986c35a50609ce7a2431ea7597605a1ddcad791554a2e4d3e9fbdbce",
+      "visibleKnobs": 3,
+      "visualCategory": "other",
+      "status": "audited"
+    },
+    {
+      "fileName": "boss blue.png",
+      "relativePath": "colored/boss blue.png",
+      "dimensions": [896, 1200],
+      "sha256": "187ff651a1dc04b9403fce02f36837827c39a5f9b54cf632aa059d0dce934d48",
+      "visibleKnobs": 3,
+      "visualCategory": "modulation",
+      "status": "audited"
+    },
+    {
+      "fileName": "boss green.png",
+      "relativePath": "colored/boss green.png",
+      "dimensions": [896, 1200],
+      "sha256": "3ec954af9b0e7c918334659fd4698022b43b78fc3d424d8df0356c7e285be36f",
+      "visibleKnobs": 3,
+      "visualCategory": "phaser",
+      "status": "quarantined-alpha-review",
+      "alphaPartialPixelsPercent": 46.18,
+      "note": "Preserve the original. Do not use in the production view until a separately documented alpha correction is reviewed."
+    },
+    {
+      "fileName": "boss orange.png",
+      "relativePath": "colored/boss orange.png",
+      "dimensions": [896, 1200],
+      "sha256": "f95c2e510e16ef884c81b85d624950d00db8567f1689f7d3a29e1f5a286a5b40",
+      "visibleKnobs": 3,
+      "visualCategory": "distortion",
+      "status": "audited"
+    },
+    {
+      "fileName": "boss pink.png",
+      "relativePath": "colored/boss pink.png",
+      "dimensions": [896, 1200],
+      "sha256": "6dc52dba7685bd895c7170253e7994151c5ca6fb2ccc44da392386ddeeb77e97",
+      "visibleKnobs": 3,
+      "visualCategory": "delay",
+      "status": "audited"
+    },
+    {
+      "fileName": "boss purple.png",
+      "relativePath": "colored/boss purple.png",
+      "dimensions": [896, 1200],
+      "sha256": "a4554b781c405ab903fd8b9a11e00172fa3eee2378000d24d49f5f66a36fb4dc",
+      "visibleKnobs": 3,
+      "visualCategory": "flanger",
+      "status": "audited"
+    },
+    {
+      "fileName": "boss yellow.png",
+      "relativePath": "colored/boss yellow.png",
+      "dimensions": [896, 1200],
+      "sha256": "a25e4b10ac58592d30458ddde2a3d90098dba48a08eb3777c0fde1d2ec8b1154",
+      "visibleKnobs": 3,
+      "visualCategory": "overdrive",
+      "status": "audited"
+    }
+  ],
+  "neutralAssets": [
+    {
+      "fileName": "BackgroundEraser_20261207_073405464.png",
+      "relativePath": "neutral/BackgroundEraser_20261207_073405464.png",
+      "dimensions": [1920, 2568],
+      "sha256": "902415122a4c7cc076341747758fcdf794e7ce76cba9740975febf2dda7eeb0f",
+      "visibleKnobs": 2,
+      "bodyTone": "gray",
+      "status": "audited"
+    },
+    {
+      "fileName": "BackgroundEraser_20261207_073512031.png",
+      "relativePath": "neutral/BackgroundEraser_20261207_073512031.png",
+      "dimensions": [1920, 2568],
+      "sha256": "a7f417133b9d75a4e4cf333c1f3b8c42a3d2476e325625ba158fa658989b05d4",
+      "visibleKnobs": 3,
+      "bodyTone": "white",
+      "status": "audited",
+      "suggestedVisualUse": "Booster / white category illustration only; no real model association."
+    },
+    {
+      "fileName": "BackgroundEraser_20261207_073602422.png",
+      "relativePath": "neutral/BackgroundEraser_20261207_073602422.png",
+      "dimensions": [1920, 2568],
+      "sha256": "a9b732a2ecdb25a9c6db4623e493f21e4d898f4f65f3b06e91165694a01a7207",
+      "visibleKnobs": 4,
+      "bodyTone": "gray",
+      "status": "audited"
+    },
+    {
+      "fileName": "BackgroundEraser_20261207_073628233.png",
+      "relativePath": "neutral/BackgroundEraser_20261207_073628233.png",
+      "dimensions": [1920, 2568],
+      "sha256": "48e51d7b546d63c7410861597ac108c4e82bccd27399c4f5ab7428d53d70277b",
+      "visibleKnobs": 4,
+      "bodyTone": "white",
+      "status": "audited"
+    },
+    {
+      "fileName": "BackgroundEraser_20261207_073647693.png",
+      "relativePath": "neutral/BackgroundEraser_20261207_073647693.png",
+      "dimensions": [1920, 2568],
+      "sha256": "d7db837254ba330c9918f5d20764237c1be3f0b2bcc28a57c4c2e1ecaa19f73e",
+      "visibleKnobs": 2,
+      "bodyTone": "white",
+      "status": "audited"
+    },
+    {
+      "fileName": "BackgroundEraser_20261207_073945313.png",
+      "relativePath": "neutral/BackgroundEraser_20261207_073945313.png",
+      "dimensions": [1920, 2568],
+      "sha256": "25488692c217448a556cfe0ad174bb7787d2dd1d13e1bc0407a7672ffb6bc00e",
+      "visibleKnobs": 3,
+      "bodyTone": "gray",
+      "status": "audited"
+    }
+  ],
+  "limitations": [
+    "These illustrations are not BOSS GT-1 physical hardware and are not mapped to specific GT-1 effect algorithms.",
+    "The colored green image is excluded from production use until its alpha/transparency issue is reviewed.",
+    "The white/neutral generic pedals are illustrative; the three-knob white variant is the provisional visual for Booster.",
+    "The two-, three-, and four-knob variants are visual styles only. They do not encode the count, value, or semantics of GT-1 parameters.",
+    "The archive source files remain in ChatGPT Library; PNGs have not yet been added to the application package."
+  ]
+}

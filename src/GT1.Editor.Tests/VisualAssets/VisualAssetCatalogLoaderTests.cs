@@ -27,6 +27,28 @@ public sealed class VisualAssetCatalogLoaderTests
     }
 
     [Fact]
+    public void LoadsRealEquipmentCategoriesAndWebpAssetsWithoutBindings()
+    {
+        const string manifest = """
+        {
+          "schemaVersion":"1.0.0",
+          "assets":[
+            {"id":"wah-1","fileName":"cry-baby.webp","sourcePath":"/library/cry-baby.webp","category":"wah","view":"perspective"},
+            {"id":"rack-1","fileName":"dbx-160x.webp","sourcePath":"/library/dbx-160x.webp","category":"rack-processor","view":"front"},
+            {"id":"cab-1","fileName":"cabinet.png","sourcePath":"/library/cabinet.png","category":"cabinet","view":"front"}
+          ]
+        }
+        """;
+
+        var catalog = _loader.Load(manifest, ReadFixture("visual-bindings.v1.json"));
+
+        Assert.Equal(3, catalog.Assets.Count);
+        Assert.Equal(new[] { "wah", "rack-processor", "cabinet" },
+            catalog.Assets.Select(x => x.Category));
+        Assert.Empty(catalog.Bindings);
+    }
+
+    [Fact]
     public void RejectsDuplicateAssetIdentifiers()
     {
         const string manifest = """

@@ -1,3 +1,28 @@
+# Current verified snapshot — 2026-12-12
+
+This section supersedes older status statements below when they conflict. The historical implementation notes are retained as a development record.
+
+## Application and parser
+- Desktop application: WPF on `.NET 10.0-windows`.
+- Local preset library supports indexing, hashing, search, duplicate detection and read-only inspection.
+- The current TSL import path uses `Gt1TslParser`; it recognizes LiveSet/patch summaries and active-effect summaries. Semantic parameter decoding, a verified complete effect-block model, and safe preset editing/serialization are not yet implemented.
+- The Studio View is a read-only projection of the currently exposed effect summaries. It does not yet share a semantic selection/document model with a Signal Chain or parameter editor.
+- No hardware communication, preset writing, or preset loading is implemented in this workflow.
+
+## Visual assets and presentation
+- Generic pedal color rules and the 13-image generic pedal inventory are documented. Their PNG source bytes are still not packaged in the repository; the local UI falls back safely when they are absent.
+- The green generic pedal source remains quarantined for alpha/transparency review. Phaser uses a neutral generic illustration with a green category indicator.
+- Outfit variable font is bundled as a WPF Resource with its SIL OFL 1.1 license. The current Studio View effect-name label uses Outfit SemiBold. Editable faceplate overlays, verified model-code data, and measured letter spacing remain future work.
+- Real-equipment WebP records are metadata-only. WPF WebP decoding, binary packaging, image approval, and effect bindings remain pending.
+- Dropbox previously exposed three EQ PNGs, six generic pedal PNGs, and three BOSS amplifier images under `/GT1`; their binary audit and application packaging remain separate pending work.\n- On 2026-12-12, the user uploaded 56 additional generic BOSS-style pedal PNGs (34,423,022 bytes) into `dev-assets/inbox/` on `feature/pedal-color-coding`. The set contains nine enclosure-color families and multiple visible-knob layouts, including separately named `_nobg` variants. Listing and representative visual samples were checked; full PNG/alpha/dimension/SHA-256/duplicate audit is pending. The intake inventory is recorded in `docs/VISUAL_ASSET_INBOX_2026-12-12.md`. No new manifest entries, runtime assets, or effect/model bindings have been created.
+
+## Validation and delivery
+- GitHub Actions run `48294952974` for commit `fb6ee185027f93cbafc66302073ba27257d6d81b` completed successfully on 2026-12-09. Setup .NET 10, Restore, Build, and Test all passed.
+- PR #1 remains open and Draft, targeting `main`. No merge has been performed.
+- The latest validation is CI evidence; the application has not yet been manually launched and visually checked on the user's Windows machine.
+
+---
+
 # Implementation status
 
 ## Implemented in the initial code foundation
@@ -86,3 +111,94 @@
 - A read-only **Catálogo técnico** tab is now connected to the WPF shell. It loads `data/catalog/gt1-catalog.v0.1.json` through `EffectCatalogLoader`, lists effect families, filters by name/module/evidence status and displays parameter ranges, units, documented enum labels, conditional availability, source pages, TSL key bindings and composite-key encoding metadata.
 - The catalog view reports the current evidence status and loader warnings. It does not expose parameter editing, write preset files or communicate with the GT-1. Unverified fields and incomplete effect definitions remain visibly marked.
 - The WPF app copies the runtime effect catalog JSON to its output directory and references `GT1.Editor.Effects` directly. The UI integration is committed; GitHub Actions run #162 passed Restore, Build and Test. A manual Windows visual check is the remaining acceptance step.
+
+
+## Pedal color identity — specification added
+
+- Added `data/assets/pedal-color-rules.v1.json` as the single versioned source for generic pedal color categories, hex values, precedence, fallback and presentation-only safety rules.
+- Extended `docs/STUDIO_VIEW_VISUAL_CONTRACT.md` with the approved mapping: Phaser green, Flanger purple, Overdrive yellow, Distortion orange, Delay pink, Booster white, other Modulations blue, and all remaining/unknown categories black.
+- The same classification result is intended for both Signal Chain and Studio View; a shared presentation service must own the resolution.
+- This is a specification/data milestone only. Runtime loading, schema validation, category resolution, shared view projection, legend UI and WPF rendering are not implemented by these documentation/data changes.
+- The supplied generic pedal ZIPs were audited separately; their images must remain immutable. Any recolored derivative requires a separate generated file and audit record. The green pedal's irregular alpha remains a separate asset-quality issue.
+
+
+## Pedal color resolver — Core implementation started
+
+- Added `PedalColorResolver` in `GT1.Editor.Core/Presentation`. It accepts an explicit effect-category key and returns a presentation-only color descriptor (category key, label, color name, hexadecimal value and fallback flag).
+- The resolver implements the approved precedence: Phaser green and Flanger purple are resolved before broad Modulation blue; Overdrive yellow, Distortion orange, Delay pink and Booster white have dedicated colors; missing/unknown categories use black.
+- Added xUnit tests for every approved color, case-insensitive lookup, Portuguese category labels, Phaser/Flanger precedence and black fallback.
+- This change does not yet connect effect-category metadata to the current effect catalog or preset blocks. It intentionally does not infer categories from effect names, block IDs or pedal artwork.
+- The resolver and tests are committed on `feature/pedal-color-coding`; CI/build results are pending. The WPF Signal Chain, Studio View and legend are not yet wired to this resolver.
+- The JSON rule catalog remains the versioned design contract. A runtime JSON loader/schema consistency check is still required before treating the JSON file as the runtime source of truth.
+
+
+## Effect category metadata — catalog integration
+
+- Extended `EffectDefinition` with optional `CategoryKey`; existing catalog entries remain compatible and unclassified entries remain null.
+- `EffectCatalogLoader` now reads the explicit `category` field from the GT-1 catalog. It does not infer categories from effect names.
+- Added explicit metadata for PHASER, FLANGER, modulation-family effects, DELAY/SUB DELAY and the OD/DS family.
+- OD/DS classification is intentionally deferred to its selected TYPE value: documented boost types resolve white, overdrive types yellow and distortion/fuzz types orange. Unrecognized values remain black.
+- Added loader tests for category metadata and resolver tests for representative OD/DS type values.
+- This is catalog/model integration only. The preset block-to-catalog lookup and shared WPF Signal Chain/Studio View projection still need implementation. The current preset parser's enum-value decoding must be verified before passing an OD/DS TYPE into the resolver; raw numeric values must never be guessed.
+
+
+- Added `PedalColorBlockResolver` to match a parsed preset block to explicit catalog metadata. It matches a known effect ID first, then permits a unique OD/DS block-family match; ambiguous FX1/FX2 families and unknown IDs use black.
+- Added a verified alias for the parser's existing `TUBE_SCREAM` identifier to the documented `T-SCREAM` OD/DS algorithm label. No raw numeric enum is interpreted as a display label.
+- Added tests for Phaser resolution, OD/DS Tube Screamer resolution and ambiguous/unknown fallback.
+- CI initially exposed a mismatch for the literal `T-SCREAM` enum label; the resolver normalization was corrected and the subsequent CI run passed. The newest catalog-block resolver tests are awaiting the current CI run.
+
+- The block resolver uses catalog IDs first and permits only the unique OD/DS family fallback. A regression test covers the existing `TUBE_SCREAM` parser identifier; it is normalized to the documented T-SCREAM algorithm before color classification.
+- The first compile of the direct `EffectDefinition` overload tests found missing model namespace imports; the test file now imports `GT1.Editor.Core.Models`. The latest commit is awaiting CI validation.
+
+
+## Studio View — primeira prévia WPF
+
+- Adicionado `StudioViewViewModel`, que transforma os resumos de efeitos reconhecidos pelo parser TSL em itens visuais de apresentação, sem alterar os bytes ou o documento de origem.
+- A nova aba `Studio View` permite selecionar um patch do LiveSet, visualizar os módulos encontrados e consultar nome, estado e classificação visual do item selecionado.
+- A classificação utiliza as categorias explícitas do catálogo; OD/DS usa o rótulo de algoritmo já apresentado pelo parser. Categorias ausentes ou desconhecidas permanecem pretas. Amplificadores são identificados separadamente.
+- A legenda aprovada está visível na aba. A cor é apenas apresentação e não altera o preset.
+- Limite importante: o parser TSL atual ainda não produz blocos semânticos completos nem parâmetros editáveis. Esta tela é uma prévia baseada em resumos de módulos, não a Studio View final baseada em `PresetDocument`.
+- Ainda pendentes: importar os PNGs genéricos auditados para o pacote do aplicativo, renderizar os pedais reais, separar a área de amplificadores, criar Signal Chain e sincronizar seleção/painel de parâmetros entre as duas vistas.
+- O CI da nova integração WPF está em execução; não considerar esta etapa validada até Restore, Build e Test concluírem com sucesso.
+
+
+## Generic pedal illustration inventory
+
+- The source archives were located in the ChatGPT Library under `/GT1 Pedalboard`, not in Dropbox: `boss color.zip` and `boss generico`.
+- Audited 13 PNGs: seven colored three-knob generic pedals and six neutral generic pedals with two-, three-, and four-knob variants.
+- The seven colored files have 896×1200 dimensions. The six neutral files have 1920×2568 dimensions.
+- SHA-256 values, dimensions, visible knob counts, intended visual category, and provenance are recorded in `data/assets/generic-pedal-assets.v1.json`.
+- The green colored PNG has approximately 46.18% partially transparent pixels and is quarantined from production use pending a separately documented alpha correction. Its original remains unchanged.
+- The white three-knob neutral generic pedal is provisionally suitable for the Booster visual category. The other neutral variants are layout-only alternatives; knob count is not parameter count.
+- These are generic BOSS-style illustrations, not evidence that a given GT-1 effect corresponds to a real BOSS pedal model.
+- The archives and PNG bytes are not yet packaged in the WPF application. The manifest is in the repository; asset packaging/rendering remains a separate pending step.
+
+
+### Asset installation and WPF rendering
+
+- Added `tools/AssetAudit/Install-GenericPedalAssets.ps1`. It extracts only the 13 inventoried PNGs from the two source archives, verifies every SHA-256 against the manifest, preserves source archive files, skips already-correct destinations, and refuses to overwrite a destination with different bytes.
+- The WPF project now copies `data/assets/pedals/**/*.png` to the output directory when those files have been installed.
+- Studio View now resolves the generic illustration by approved color category: blue, yellow, orange, pink, purple and black use the corresponding colored source image; Booster uses the neutral white three-knob variant.
+- The green source remains excluded pending alpha review; Phaser temporarily uses a neutral three-knob generic illustration with a green category strip. This does not infer a hardware model.
+- If the local images have not been installed, the view retains the category strip and card without failing.
+- The application package still does not contain the PNG bytes from the Library archives. Local installation of the two source archives is required before the pedal illustrations appear.
+
+## Auditoria complementar de equipamentos reais — 2026-12-08
+
+- Inspecionados visualmente e por metadados 30 WebP individuais da Biblioteca do ChatGPT em `/GT1 Pedalboard`: 29 conteúdos únicos, todos decodificáveis e com transparência preservada.
+- Identificada uma duplicata binária: os dois arquivos nomeados como variantes Marshall 1959 possuem o mesmo SHA-256 e bytes idênticos. Os originais foram mantidos.
+- Dimensões, bytes, percentuais de transparência/alpha parcial e SHA-256 dos 30 arquivos foram registrados em `docs/REAL_EQUIPMENT_ASSET_AUDIT.md`.
+- Localizados assets complementares na pasta `/AmpAll`: referências de wah Cry Baby e Colorsound e uma imagem BOSS treadle em vista superior que pode servir como candidato genérico de pedal de expressão. Ainda não há auditoria dos bytes/hashes desses arquivos.
+- Folhas de contato, recortes de faceplate e capturas de tela do aplicativo foram classificados como referências, não como equipamentos individuais.
+- Nenhum desses novos arquivos foi empacotado na aplicação e nenhuma associação com efeitos GT-1 foi aprovada. O catálogo atual aceita apenas categorias já definidas e o resolvedor de caminho limita-se a PNG; suporte a WebP e novas categorias de equipamento é uma etapa de implementação separada.
+- O relatório de auditoria foi adicionado à branch `feature/pedal-color-coding`. CI do commit de documentação `a7e7770` (run #211) concluiu Restore, Build e Test com sucesso.
+
+## Catálogo de equipamentos reais e suporte inicial a WebP — 2026-12-08
+
+- Criado `data/assets/real-equipment-manifest.v1.json`: inventário separado com 29 imagens WebP únicas auditadas, hashes SHA-256, dimensões, tamanho em bytes, categoria, origem e estado `unreviewed`.
+- A duplicata Marshall 1959 foi excluída do conjunto de assets únicos, mas permanece documentada na auditoria; nenhum original da Biblioteca foi apagado ou alterado.
+- O loader do catálogo agora aceita categorias `wah`, `rack-processor` e `cabinet`, além das categorias existentes, e valida nomes PNG/WebP.
+- O resolvedor seguro de caminhos agora reconhece extensões PNG e WebP e informa o formato detectado. Continua limitado ao nome do arquivo, impedindo traversal e ignorando caminhos de origem externos.
+- Testes adicionados para resolução WebP, extensão não suportada e carregamento das novas categorias.
+- Limitação deliberada: reconhecer/resolver WebP não equivale a decodificá-lo na interface WPF. O renderizador atual e o auditor estrutural ainda são orientados a PNG; decodificação WebP, auditoria estrutural WebP e empacotamento dos binários continuam pendentes. Até lá, nenhum WebP real é selecionado nem exibido na Studio View.
+- Todos os assets reais permanecem sem associação GT-1 (`gt1EffectMapping: null`) e sem aprovação (`approvalStatus: unreviewed`). Os pedais genéricos coloridos continuam sendo a apresentação visual padrão.

@@ -9,7 +9,7 @@ namespace GT1.Editor.Infrastructure.VisualAssets;
 public sealed class VisualAssetCatalogLoader
 {
     private static readonly HashSet<string> Categories = new(StringComparer.Ordinal)
-        { "amplifier", "pedal-or-processor", "expression-pedal" };
+        { "amplifier", "pedal-or-processor", "expression-pedal", "wah", "rack-processor", "cabinet" };
     private static readonly HashSet<string> Relationships = new(StringComparer.Ordinal)
         { "exact", "illustrative", "generic", "unassigned" };
     private static readonly HashSet<string> Approvals = new(StringComparer.Ordinal)
@@ -40,6 +40,10 @@ public sealed class VisualAssetCatalogLoader
             var id = RequiredString(item, "id");
             var fileName = RequiredString(item, "fileName");
             var sourcePath = RequiredString(item, "sourcePath");
+            var extension = Path.GetExtension(fileName);
+            if (!extension.Equals(".png", StringComparison.OrdinalIgnoreCase) &&
+                !extension.Equals(".webp", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException($"Asset '{id}' must use a PNG or WebP filename.");
             var category = RequiredString(item, "category");
             if (!Categories.Contains(category))
                 throw new InvalidDataException($"Asset '{id}' has unsupported category '{category}'.");

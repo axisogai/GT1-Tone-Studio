@@ -217,4 +217,17 @@ public sealed class EffectCatalogLoaderTests
     {
         Assert.ThrowsAny<System.Text.Json.JsonException>(() => _loader.Load("{ invalid"));
     }
+
+    [Fact]
+    public void LoadsExplicitPedalColorCategoriesFromEffectMetadata()
+    {
+        var result = _loader.Load(File.ReadAllText(FixturePath));
+
+        Assert.Equal("phaser", Assert.Single(result.Effects, effect => effect.DisplayName == "PHASER").CategoryKey);
+        Assert.Equal("flanger", Assert.Single(result.Effects, effect => effect.DisplayName == "FLANGER").CategoryKey);
+        Assert.Equal("modulation", Assert.Single(result.Effects, effect => effect.DisplayName == "CHORUS").CategoryKey);
+        Assert.Equal("delay", Assert.Single(result.Effects, effect => effect.DisplayName == "DELAY").CategoryKey);
+        Assert.Equal("drive-distortion", Assert.Single(result.Effects, effect => effect.DisplayName == "OD/DS").CategoryKey);
+        Assert.Null(Assert.Single(result.Effects, effect => effect.DisplayName == "REVERB").CategoryKey);
+    }
 }

@@ -4,6 +4,24 @@
         Title="GT-1 Tone Studio" Height="760" Width="1180"
         MinHeight="620" MinWidth="900"
         WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <FontFamily x:Key="PedalLabelFont">pack://application:,,,/Assets/Fonts/#Outfit</FontFamily>
+        <Style x:Key="GenericPedalNameStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontFamily" Value="{StaticResource PedalLabelFont}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style x:Key="GenericPedalModelCodeStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontFamily" Value="{StaticResource PedalLabelFont}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+    </Window.Resources>
     <DockPanel Margin="16">
         <Border DockPanel.Dock="Top" Padding="12" Margin="0,0,0,12"
                 Background="#202936" CornerRadius="8">
@@ -228,6 +246,116 @@
                         </ItemsControl>
                     </StackPanel>
                 </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Studio View">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <TextBlock Text="Visão visual do LiveSet" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="Selecione um patch para visualizar os módulos reconhecidos. As cores vêm exclusivamente das categorias explícitas do catálogo; itens sem classificação permanecem pretos." TextWrapping="Wrap" Margin="0,4,0,8" />
+                        <ComboBox ItemsSource="{Binding PresetImport.StudioView.Patches}"
+                                  SelectedItem="{Binding PresetImport.StudioView.SelectedPatch, Mode=TwoWay}"
+                                  DisplayMemberPath="DisplayLabel" MinWidth="260"
+                                  HorizontalAlignment="Left" />
+                        <TextBlock Text="{Binding PresetImport.StudioView.StatusMessage}"
+                                   TextWrapping="Wrap" Foreground="#475569" Margin="0,6,0,4" />
+                        <WrapPanel Margin="0,4,0,0">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#2878D0" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Modulações" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#F2C230" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Overdrive" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#E87524" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Distorção" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#36A852" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Phaser" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#E879B9" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Delay" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#8054C7" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Flanger" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#F5F5F5" BorderBrush="#64748B" BorderThickness="1" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Booster" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#202124" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Outros / não classificados" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#3A4654" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Amplificador (área separada)" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </WrapPanel>
+                    </StackPanel>
+                    <Border DockPanel.Dock="Bottom" Background="#EEF2F6" CornerRadius="6" Padding="9" Margin="0,8,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.DisplayTitle, TargetNullValue='Nenhum módulo selecionado'}"
+                                       FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}"
+                                       Margin="0,2,0,0" />
+                            <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ColorName, StringFormat='Classificação visual: {0}'}"
+                                       Foreground="#475569" />
+                            <TextBlock Text="Prévia baseada nos metadados do TSL. Parâmetros semânticos ainda não são exibidos nem editados nesta etapa."
+                                       TextWrapping="Wrap" Foreground="#475569" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <ListBox ItemsSource="{Binding PresetImport.StudioView.Blocks}"
+                             SelectedItem="{Binding PresetImport.StudioView.SelectedBlock, Mode=TwoWay}"
+                             BorderThickness="0" Background="Transparent"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="4" />
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="190" MinHeight="176" Background="#202936"
+                                        BorderBrush="#475569" BorderThickness="1" CornerRadius="9" Padding="10">
+                                    <StackPanel>
+                                        <Image Source="{Binding PedalImage}" Width="76" Height="92"
+                                               Stretch="Uniform" HorizontalAlignment="Center" Margin="0,0,0,5">
+                                            <Image.Style>
+                                                <Style TargetType="Image">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsAmplifier}" Value="True">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Image.Style>
+                                        </Image>
+                                        <Border Height="9" Background="{Binding ColorHex}" CornerRadius="4" Margin="0,0,0,8" />
+                                        <TextBlock Text="{Binding Module}" Foreground="#CBD5E1" FontSize="11" />
+                                        <TextBlock Text="{Binding EffectName}" Style="{StaticResource GenericPedalNameStyle}"
+                                                   Margin="0,3,0,6" />
+                                        <TextBlock Text="{Binding ActivationState}" Foreground="#E2E8F0" />
+                                        <TextBlock Text="{Binding ColorName}" Foreground="#94A3B8" FontSize="11" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
             </TabItem>
             <TabItem Header="Catálogo técnico">
                 <DockPanel Margin="8">
