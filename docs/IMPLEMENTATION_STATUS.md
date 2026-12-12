@@ -1,4 +1,4 @@
-# Current verified snapshot — 2026-12-09
+# Current verified snapshot — 2026-12-12
 
 This section supersedes older status statements below when they conflict. The historical implementation notes are retained as a development record.
 
@@ -14,7 +14,7 @@ This section supersedes older status statements below when they conflict. The hi
 - The green generic pedal source remains quarantined for alpha/transparency review. Phaser uses a neutral generic illustration with a green category indicator.
 - Outfit variable font is bundled as a WPF Resource with its SIL OFL 1.1 license. The current Studio View effect-name label uses Outfit SemiBold. Editable faceplate overlays, verified model-code data, and measured letter spacing remain future work.
 - Real-equipment WebP records are metadata-only. WPF WebP decoding, binary packaging, image approval, and effect bindings remain pending.
-- Dropbox now exposes the new visual files individually as well as in archives: three EQ PNGs (`1000990513.png`, `1000990515.png`, `1000990517.png`), six generic pedal PNGs in `/GT1/genericos/` (2-, 3-, and 4-control variants in gray/white), and `boss amp.png`, `boss head.png`, `boss 4x12.png`. Their file listings and preview availability were confirmed, but their original bytes have not yet undergone technical dimension/alpha/hash audit. No manifest entries or effect bindings have been created from these new files.
+- Dropbox previously exposed three EQ PNGs, six generic pedal PNGs, and three BOSS amplifier images under `/GT1`; their binary audit and application packaging remain separate pending work.\n- On 2026-12-12, the user uploaded 56 additional generic BOSS-style pedal PNGs (34,423,022 bytes) into `dev-assets/inbox/` on `feature/pedal-color-coding`. The set contains nine enclosure-color families and multiple visible-knob layouts, including separately named `_nobg` variants. Listing and representative visual samples were checked; full PNG/alpha/dimension/SHA-256/duplicate audit is pending. The intake inventory is recorded in `docs/VISUAL_ASSET_INBOX_2026-12-12.md`. No new manifest entries, runtime assets, or effect/model bindings have been created.
 
 ## Validation and delivery
 - GitHub Actions run `48294952974` for commit `fb6ee185027f93cbafc66302073ba27257d6d81b` completed successfully on 2026-12-09. Setup .NET 10, Restore, Build, and Test all passed.
