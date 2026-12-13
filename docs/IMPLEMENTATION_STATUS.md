@@ -1,3 +1,21 @@
+# Current verified snapshot — 2026-12-13
+
+This section supersedes older status statements below when they conflict. Historical implementation notes are retained as a development record.
+
+## Latest repository state
+- Working branch: `feature/pedal-color-coding`; PR #1 remains open and Draft, targeting `main`. No merge or change to `main` has been performed.
+- The PR branch now includes the BOSS-to-GT-1 equivalence lookup catalog and its WPF read-only view. The structured catalog contains 34 entries.
+- Owner-confirmed distinctions are explicit: BOSS PS-5 → `PITCH SHIFTER`; BOSS PS-6 → `HARMONIST`; BOSS CH-1 → `CHORUS`.
+- For the Roland RE-201 Space Echo reference, the owner selected the uploaded Roland RE-101 Space Echo illustration as the visual stand-in. This is a visual-reference choice, not a claim that RE-101 and RE-201 are the same model.
+- BOSS CS-3 remains the illustrative reference for `BOSS COMP`; its approved illustrative PNG is already in the branch runtime asset set.
+- The new PS-5, PS-6, CH-1 and RE-101 image candidates remain in `dev-assets/inbox/`. They are recorded as inbox-only and are not loaded by the application.
+- The 2026-12-13 intake audit covers 14 newly uploaded PNGs and the owner-provided XLSX workbook. The workbook contents have not yet been extracted and cross-checked. The new image binaries still require pixel/alpha and visual-quality review before runtime promotion.
+- Ten separate BOSS illustrations (BF-3, CS-3, DS-1, NS-2, PH-3, RV-6, SL-20, TE-2, TR-2 and VB-2) have candidate/runtime copies for illustrative catalog preview. Their documented review is limited to visible identity and PNG header metadata; alpha pixel bounds and edge-quality review remain outstanding.
+- Latest recorded CI success before the two equivalence documentation/catalog commits: workflow run #274 for commit `165ad1767cb500a411c5106614878f60f4905a81`. No CI result is recorded yet for the subsequent catalog/documentation commits `bdc15dfa` and `43b46c15`.
+- No preset bytes, hardware, or device memory are modified. No hardware connection or write operation is part of this work.
+
+---
+
 # Current verified snapshot — 2026-12-12
 
 This section supersedes older status statements below when they conflict. The historical implementation notes are retained as a development record.
