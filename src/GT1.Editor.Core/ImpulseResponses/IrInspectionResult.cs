@@ -6,9 +6,9 @@ public sealed record IrInspectionResult(
     string? ErrorMessage,
     IrAudioFormat? Format,
     long DataBytes,
-    double PeakEstimate,
+    double? PeakEstimate,
     IReadOnlyList<string> Warnings)
 {
     public static IrInspectionResult Unsupported(string code, string message) =>
-        new(false, code, message, null, 0, 0d, Array.Empty<string>());
+        new(false, code, message, null, 0, null, Array.Empty<string>());
 }
