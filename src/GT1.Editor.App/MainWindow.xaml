@@ -386,6 +386,33 @@
                         <Border Grid.Column="1" Margin="10,0,0,0" Padding="14"
                                 Background="#F1F5F9" CornerRadius="6">
                             <StackPanel>
+                                <Image Source="{Binding BossGt1Equivalences.SelectedEntry.VisualAssetImage}"
+                                       Width="190" Height="210" Stretch="Uniform"
+                                       HorizontalAlignment="Center" Margin="0,0,0,10">
+                                    <Image.Style>
+                                        <Style TargetType="Image">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding BossGt1Equivalences.SelectedEntry.VisualAssetImage}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Image.Style>
+                                </Image>
+                                <TextBlock Text="Imagem indisponível; mantenha a representação genérica."
+                                           TextWrapping="Wrap" Foreground="#64748B" Margin="0,0,0,8">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding BossGt1Equivalences.SelectedEntry.VisualAssetImage}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
                                 <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.Pedal, TargetNullValue='Selecione um pedal'}"
                                            FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
                                 <TextBlock Text="Nome na GT-1" FontWeight="SemiBold" Margin="0,14,0,2" />
