@@ -1,30 +1,33 @@
 # BOSS real-equipment image candidates
 
-These files are staged as candidate visual assets copied by Git tree reference from `dev-assets/inbox/`. The original inbox files remain unchanged.
+These candidate images were copied by Git tree reference from `dev-assets/inbox/`. Original inbox files remain unchanged.
 
-## Status
+## Review status
 
-- Candidate-only; not approved for application runtime.
-- Not included by the WPF project content rules.
-- No semantic GT-1 parameter or knob mapping is implied.
-- The image/model match, transparency, crop, orientation and visual legibility still require review.
-- Keep the generic pedal illustration as fallback until an individual candidate is approved.
+- All ten files received a visual identity review and PNG-header metadata audit.
+- The visible model labels match the inventory below, with one correction: the former `boss-sl2.png` was renamed `boss-sl20.png` because its artwork is an SL-20.
+- Each file is PNG RGBA, 8-bit, with an alpha channel. This confirms channel presence, not that every outer pixel is fully transparent.
+- The artwork is a rendered illustration, not evidence of an official BOSS-supplied source image or exact physical-product geometry.
+- Candidate-only: not approved for application runtime.
+- The WPF project does not package this candidate directory.
+- No GT-1 parameter, knob count, parameter order or circuit-emulation mapping is inferred.
+- Keep the generic pedal illustration as fallback until a candidate is explicitly promoted.
 
 ## Candidate inventory
 
-| Candidate file | BOSS model | Intended GT-1 lookup association | Review note |
-|---|---|---|---|
-| `boss-bf3.png` | BF-3 | FLANGER | Candidate image |
-| `boss-cs3.png` | CS-3 | COMPRESSOR | Candidate image; existing WebP also remains unreviewed |
-| `boss-ds1.png` | DS-1 | DISTORTION | Candidate image |
-| `boss-ns2.png` | NS-2 | NS | Candidate image |
-| `boss-ph3.png` | PH-3 | PHASER | Candidate image |
-| `boss-rv6.png` | RV-6 | REVERB | Candidate image |
-| `boss-sl2.png` | SL-2 | SLICER | Exact model is SL-2, not SL-20 |
-| `boss-te2.png` | TE-2 | TERA ECHO | Candidate image |
-| `boss-tr2.png` | TR-2 | TREMOLO | Candidate image |
-| `boss-vb2.png` | VB-2 | VIBRATO | Candidate image |
+| Candidate file | BOSS model | GT-1 lookup association | Dimensions | Review |
+|---|---|---|---:|---|
+| `boss-bf3.png` | BF-3 | FLANGER | 864 × 1152 | Visible label matches |
+| `boss-cs3.png` | CS-3 | BOSS COMP | 864 × 1152 | Visible label matches |
+| `boss-ds1.png` | DS-1 | DISTORTION | 864 × 1152 | Visible label matches |
+| `boss-ns2.png` | NS-2 | NS | 864 × 1152 | Visible label matches |
+| `boss-ph3.png` | PH-3 | PHASER | 864 × 1152 | Visible label matches |
+| `boss-rv6.png` | RV-6 | REVERB | 864 × 1152 | Visible label matches |
+| `boss-sl20.png` | SL-20 | SLICER | 1152 × 864 | Corrected from mistaken SL-2 filename |
+| `boss-te2.png` | TE-2 | TERA ECHO | 864 × 1152 | Visible label matches |
+| `boss-tr2.png` | TR-2 | TREMOLO | 864 × 1152 | Visible label matches |
+| `boss-vb2.png` | VB-2 | VIBRATO | 864 × 1152 | Visible label matches |
 
 ## Promotion gate
 
-Before runtime use, inspect each source image and record its dimensions, SHA-256, alpha-channel properties, visual-review result and approval status in the asset manifest. Then add only approved files to the runtime asset folder and update the WPF packaging rule. Do not modify the originals or promote the entire candidate directory.
+Before runtime use, inspect actual alpha values and visual bounds, calculate SHA-256 from the complete file bytes, and record a per-asset approval decision. Then copy only approved files to the runtime asset folder and update the WPF packaging rule. Do not package this candidate directory wholesale.
