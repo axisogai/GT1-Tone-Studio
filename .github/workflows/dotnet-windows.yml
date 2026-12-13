@@ -2,7 +2,7 @@ name: .NET Windows CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, feature/impulse-response ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
