@@ -202,3 +202,16 @@ This section supersedes older status statements below when they conflict. The hi
 - Testes adicionados para resolução WebP, extensão não suportada e carregamento das novas categorias.
 - Limitação deliberada: reconhecer/resolver WebP não equivale a decodificá-lo na interface WPF. O renderizador atual e o auditor estrutural ainda são orientados a PNG; decodificação WebP, auditoria estrutural WebP e empacotamento dos binários continuam pendentes. Até lá, nenhum WebP real é selecionado nem exibido na Studio View.
 - Todos os assets reais permanecem sem associação GT-1 (`gt1EffectMapping: null`) e sem aprovação (`approvalStatus: unreviewed`). Os pedais genéricos coloridos continuam sendo a apresentação visual padrão.
+
+
+## Imagens ilustrativas BOSS no catálogo BOSS ↔ GT-1 — 2026-12-13
+
+- Revisadas visualmente dez imagens PNG do inbox do Git. Os rótulos visíveis identificam BF-3, CS-3, DS-1, NS-2, PH-3, RV-6, SL-20, TE-2, TR-2 e VB-2.
+- Corrigido o nome incorreto do arquivo de Slicer: o desenho mostrava SL-20, não SL-2. O original no inbox foi preservado; a cópia organizada passou a se chamar `boss-sl20.png`.
+- Confirmado no cabeçalho PNG: 8-bit RGBA (color type 6) e canal alfa presente. Isso não mede a extensão de pixels transparentes nem a qualidade das bordas.
+- Criadas cópias explícitas em `data/assets/pedals/boss/`. O glob já existente no WPF (`data/assets/pedals/**/*.png`) as inclui no output sem empacotar a pasta de candidatos inteira.
+- Manifesto atualizado com dez IDs `*-illustration`, dimensões, bytes, Git blob SHA-1, caminhos de origem/runtime e aprovação limitada a uso ilustrativo. SHA-256 do arquivo ainda não foi calculado; os SHA-1 registrados são identificadores Git, não substitutos de SHA-256.
+- O catálogo de equivalências agora associa os dez modelos/famílias aos efeitos de consulta fornecidos. A associação continua sendo referência funcional/de usuário; não prova emulação circuital nem correspondência de parâmetros.
+- A aba BOSS ↔ GT-1 agora carrega a imagem selecionada com `BitmapImage`, valida o nome de arquivo, usa carregamento `OnLoad` e mantém mensagem de fallback quando a imagem está ausente ou não pode ser decodificada.
+- Os dez PNGs foram aprovados apenas como ilustrações de catálogo. Os WebP preexistentes permanecem `unreviewed`; nenhum asset genérico foi removido e a Studio View continua usando seus próprios visuais genéricos.
+- CI para os commits de assets/documentação está sendo executado; o CI da alteração de código e XAML ainda precisa concluir. Nenhum teste manual do aplicativo foi realizado nesta sessão.
