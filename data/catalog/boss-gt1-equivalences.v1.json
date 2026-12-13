@@ -181,14 +181,26 @@
       "visualAssetStatus": "no-approved-specific-asset"
     },
     {
-      "pedal": "PS-5 / PS-6 Super Shifter / Harmonist",
-      "gt1EffectName": "PITCH SHIFTER / HARMONIST",
+      "pedal": "PS-5 Super Shifter",
+      "gt1EffectName": "PITCH SHIFTER",
       "gt1Block": "FX1 / FX2",
-      "category": "pitch-harmony",
-      "description": "Pitch shifting and intelligent harmonies",
-      "associationType": "functional",
+      "category": "pitch-shifter",
+      "description": "Dedicated reference for the GT-1 PITCH SHIFTER effect; use the BOSS PS-5 illustration from the inbox after asset review.",
+      "associationType": "userReference",
       "visualAssetId": null,
-      "visualAssetStatus": "no-approved-specific-asset"
+      "visualAssetStatus": "inbox-only; visual review pending",
+      "inboxCandidateFileName": "Boss ps5.png"
+    },
+    {
+      "pedal": "PS-6 Harmonist",
+      "gt1EffectName": "HARMONIST",
+      "gt1Block": "FX1 / FX2",
+      "category": "harmonizer",
+      "description": "Dedicated reference for the GT-1 HARMONIST effect; use the BOSS PS-6 illustration from the inbox after asset review.",
+      "associationType": "userReference",
+      "visualAssetId": null,
+      "visualAssetStatus": "inbox-only; visual review pending",
+      "inboxCandidateFileName": "boss ps6_nobg.png"
     },
     {
       "pedal": "MO-2 Multi Overtone",
@@ -222,14 +234,25 @@
       "visualAssetFileName": "boss-ns2.png"
     },
     {
-      "pedal": "CE-1 / CE-2 / CH-1",
+      "pedal": "CE-1 / CE-2",
       "gt1EffectName": "CHORUS / 2X2 CHORUS",
       "gt1Block": "CHORUS / FX1 / FX2",
       "category": "chorus",
-      "description": "Chorus modulation family",
+      "description": "Chorus modulation family; broad functional reference.",
       "associationType": "functional",
       "visualAssetId": null,
       "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "CH-1 Super Chorus",
+      "gt1EffectName": "CHORUS",
+      "gt1Block": "CHORUS / FX1 / FX2",
+      "category": "chorus",
+      "description": "Owner-selected BOSS CH-1 reference for the GT-1 CHORUS effect; the uploaded CH-1 image remains pending asset review.",
+      "associationType": "userReference",
+      "visualAssetId": null,
+      "visualAssetStatus": "inbox-only; visual review pending",
+      "inboxCandidateFileName": "Boss ch1.png"
     },
     {
       "pedal": "DC-2 Dimension C",
@@ -321,10 +344,11 @@
       "gt1EffectName": "DELAY (TAPE)",
       "gt1Block": "DELAY",
       "category": "tape-echo",
-      "description": "Tape echo association",
+      "description": "Roland RE-201 Space Echo reference; use the uploaded Roland RE-101 Space Echo vector illustration as the visual stand-in, pending image audit.",
       "associationType": "functional",
       "visualAssetId": null,
-      "visualAssetStatus": "no-approved-specific-asset"
+      "visualAssetStatus": "inbox-only; visual review pending",
+      "inboxCandidateFileName": "Roland - RE-101 Space Echo vectorial.png"
     },
     {
       "pedal": "TE-2 Tera Echo",
@@ -411,6 +435,9 @@
     "Do not infer parameter count, control positions, numeric IDs, or circuit-level emulation from the pedal model name.",
     "Only bind a real equipment image after its file has passed visual and metadata review and approval.",
     "Until approval, keep the existing generic visual fallback; inbox images remain non-runtime assets.",
-    "Do not change the TSL parser, preset bytes, hardware memory, or main branch as part of this reference addition."
+    "Do not change the TSL parser, preset bytes, hardware memory, or main branch as part of this reference addition.",
+    "Owner-approved lookup distinctions: BOSS PS-5 maps to PITCH SHIFTER; BOSS PS-6 maps to HARMONIST; BOSS CH-1 maps to CHORUS.",
+    "For the Roland RE-201 Space Echo entry, the owner selected the Roland RE-101 Space Echo illustration as its visual stand-in; keep it inbox-only until image audit and approval.",
+    "Inbox candidate filenames are references only and must never be loaded by the application as runtime assets."
   ]
 }
