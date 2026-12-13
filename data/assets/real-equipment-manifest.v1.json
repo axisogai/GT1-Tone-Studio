@@ -797,5 +797,17 @@
       "runtimePath": "data/assets/pedals/boss/boss-vb2.png",
       "assetRole": "illustrative-product-reference"
     }
+  ],
+  "packagedAssetIds": [
+    "real-boss-bf3-illustration",
+    "real-boss-cs3-illustration",
+    "real-boss-ds1-illustration",
+    "real-boss-ns2-illustration",
+    "real-boss-ph3-illustration",
+    "real-boss-rv6-illustration",
+    "real-boss-sl20-illustration",
+    "real-boss-te2-illustration",
+    "real-boss-tr2-illustration",
+    "real-boss-vb2-illustration"
   ]
 }
