@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using GT1.Editor.Core.Models;
 using GT1.Editor.Effects.Catalog;
 
@@ -104,7 +106,14 @@ public sealed class BossGt1EquivalenceItemViewModel
             _ => item.AssociationType
         };
         VisualAssetId = item.VisualAssetId ?? "—";
-        VisualAssetStatus = item.VisualAssetStatus;
+        VisualAssetStatus = item.VisualAssetStatus switch
+        {
+            "approved-illustrative" => "Aprovado para uso ilustrativo",
+            "no-approved-specific-asset" => "Sem imagem específica aprovada",
+            _ => item.VisualAssetStatus
+        };
+        VisualAssetImage = LoadVisualAssetImage(item.VisualAssetFileName);
+        VisualAssetFileName = item.VisualAssetFileName ?? "—";
     }
 
     public string Pedal { get; }
@@ -115,4 +124,35 @@ public sealed class BossGt1EquivalenceItemViewModel
     public string AssociationType { get; }
     public string VisualAssetId { get; }
     public string VisualAssetStatus { get; }
+    public string VisualAssetFileName { get; }
+    public ImageSource? VisualAssetImage { get; }
+
+    private static ImageSource? LoadVisualAssetImage(string? fileName)
+    {
+        if (string.IsNullOrWhiteSpace(fileName) ||
+            fileName is "." or ".." ||
+            fileName.Contains('/') ||
+            fileName.IndexOf((char)92) >= 0 ||
+            !string.Equals(Path.GetFileName(fileName), fileName, StringComparison.Ordinal))
+            return null;
+
+        var path = Path.Combine(AppContext.BaseDirectory, "data", "assets", "pedals", "boss", fileName);
+        if (!File.Exists(path))
+            return null;
+
+        try
+        {
+            var image = new BitmapImage();
+            image.BeginInit();
+            image.UriSource = new Uri(path, UriKind.Absolute);
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.EndInit();
+            image.Freeze();
+            return image;
+        }
+        catch (Exception exception) when (exception is IOException or InvalidOperationException or NotSupportedException)
+        {
+            return null;
+        }
+    }
 }
