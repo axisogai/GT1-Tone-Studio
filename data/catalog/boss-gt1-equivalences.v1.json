@@ -55,8 +55,9 @@
       "category": "distortion",
       "description": "Classic cutting distortion",
       "associationType": "functional",
-      "visualAssetId": null,
-      "visualAssetStatus": "no-approved-specific-asset"
+      "visualAssetId": "real-boss-ds1-illustration",
+      "visualAssetStatus": "approved-illustrative",
+      "visualAssetFileName": "boss-ds1.png"
     },
     {
       "pedal": "OS-2 OverDrive/Distortion",
@@ -115,8 +116,9 @@
       "category": "compressor",
       "description": "Compressor type associated with the BOSS compact compressor family",
       "associationType": "userReference",
-      "visualAssetId": "real-boss-cs3",
-      "visualAssetStatus": "existing-real-equipment-asset-unreviewed"
+      "visualAssetId": "real-boss-cs3-illustration",
+      "visualAssetStatus": "approved-illustrative",
+      "visualAssetFileName": "boss-cs3.png"
     },
     {
       "pedal": "LM-2 Limiter",
@@ -215,8 +217,9 @@
       "category": "noise-suppression",
       "description": "Noise reduction",
       "associationType": "functional",
-      "visualAssetId": null,
-      "visualAssetStatus": "no-approved-specific-asset"
+      "visualAssetId": "real-boss-ns2-illustration",
+      "visualAssetStatus": "approved-illustrative",
+      "visualAssetFileName": "boss-ns2.png"
     },
     {
       "pedal": "CE-1 / CE-2 / CH-1",
@@ -245,8 +248,9 @@
       "category": "phaser",
       "description": "Phase modulation family",
       "associationType": "functional",
-      "visualAssetId": null,
-      "visualAssetStatus": "no-approved-specific-asset"
+      "visualAssetId": "real-boss-ph3-illustration",
+      "visualAssetStatus": "approved-illustrative",
+      "visualAssetFileName": "boss-ph3.png"
     },
     {
       "pedal": "BF-2 / BF-3",
@@ -255,8 +259,9 @@
       "category": "flanger",
       "description": "Flanging modulation family",
       "associationType": "functional",
-      "visualAssetId": null,
-      "visualAssetStatus": "no-approved-specific-asset"
+      "visualAssetId": "real-boss-bf3-illustration",
+      "visualAssetStatus": "approved-illustrative",
+      "visualAssetFileName": "boss-bf3.png"
     },
     {
       "pedal": "TR-2",
@@ -265,8 +270,9 @@
       "category": "tremolo",
       "description": "Tremolo amplitude modulation",
       "associationType": "functional",
-      "visualAssetId": null,
-      "visualAssetStatus": "no-approved-specific-asset"
+      "visualAssetId": "real-boss-tr2-illustration",
+      "visualAssetStatus": "approved-illustrative",
+      "visualAssetFileName": "boss-tr2.png"
     },
     {
       "pedal": "VB-2",
@@ -275,8 +281,9 @@
       "category": "vibrato",
       "description": "Pitch modulation",
       "associationType": "functional",
-      "visualAssetId": null,
-      "visualAssetStatus": "no-approved-specific-asset"
+      "visualAssetId": "real-boss-vb2-illustration",
+      "visualAssetStatus": "approved-illustrative",
+      "visualAssetFileName": "boss-vb2.png"
     },
     {
       "pedal": "SL-20",
@@ -285,8 +292,9 @@
       "category": "slicer",
       "description": "Rhythmic slicing effect",
       "associationType": "functional",
-      "visualAssetId": null,
-      "visualAssetStatus": "no-approved-specific-asset"
+      "visualAssetId": "real-boss-sl20-illustration",
+      "visualAssetStatus": "approved-illustrative",
+      "visualAssetFileName": "boss-sl20.png"
     },
     {
       "pedal": "DD-3 / DD-7",
@@ -325,8 +333,9 @@
       "category": "tera-echo",
       "description": "Tera Echo effect",
       "associationType": "exactName",
-      "visualAssetId": null,
-      "visualAssetStatus": "no-approved-specific-asset"
+      "visualAssetId": "real-boss-te2-illustration",
+      "visualAssetStatus": "approved-illustrative",
+      "visualAssetFileName": "boss-te2.png"
     },
     {
       "pedal": "RV-5 / RV-6",
@@ -335,8 +344,9 @@
       "category": "reverb",
       "description": "Room, hall, plate, spring and other reverb algorithms",
       "associationType": "functional",
-      "visualAssetId": null,
-      "visualAssetStatus": "no-approved-specific-asset"
+      "visualAssetId": "real-boss-rv6-illustration",
+      "visualAssetStatus": "approved-illustrative",
+      "visualAssetFileName": "boss-rv6.png"
     }
   ],
   "inboxCandidates": [
