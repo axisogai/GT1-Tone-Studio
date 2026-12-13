@@ -25,6 +25,23 @@ Ela registra:
 - identificador de asset real, quando existe;
 - estado da imagem e candidatos que permanecem no inbox.
 
+## Distinções confirmadas pelo proprietário — 2026-12-13
+
+As associações abaixo foram separadas no catálogo para evitar a ambiguidade da entrada combinada anterior:
+
+| Equipamento de referência | Efeito GT-1 | Arquivo de imagem indicado | Estado |
+|---|---|---|---|
+| BOSS PS-5 Super Shifter | PITCH SHIFTER | `Boss ps5.png` | Inbox; auditoria pendente |
+| BOSS PS-6 Harmonist | HARMONIST | `boss ps6_nobg.png` | Inbox; auditoria pendente |
+| BOSS CH-1 Super Chorus | CHORUS | `Boss ch1.png` | Inbox; auditoria pendente |
+| Roland RE-201 Space Echo | DELAY (TAPE) | `Roland - RE-101 Space Echo vectorial.png` | Referência visual escolhida; auditoria pendente |
+
+Para o RE-201, foi escolhida a ilustração do Roland RE-101 como representação visual. Isso é uma escolha de referência visual, não uma afirmação de que os dois equipamentos sejam o mesmo modelo.
+
+O BOSS CS-3 permanece associado a BOSS COMP e sua ilustração aprovada para uso ilustrativo é `boss-cs3.png`. A semelhança/identidade dos controles da ilustração não autoriza inferir quantidade, ordem ou significado dos parâmetros internos da GT-1.
+
+Essas imagens candidatas continuam no inbox e não são carregadas pela aplicação. Só poderão virar assets de runtime após auditoria visual/técnica e aprovação.
+
 ## Imagens encontradas no Git
 
 ### Assets reais já presentes no manifesto de equipamentos
