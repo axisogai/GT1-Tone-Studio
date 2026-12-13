@@ -8,11 +8,11 @@
     "originalsMustRemainUnmodified": true
   },
   "summary": {
-    "totalAssets": 29,
-    "uniqueAssets": 29,
+    "totalAssets": 39,
+    "uniqueAssets": 39,
     "duplicateFilesExcluded": 1,
     "amplifiers": 15,
-    "pedalsAndProcessors": 13,
+    "pedalsAndProcessors": 23,
     "rackProcessors": 1
   },
   "assetPolicy": {
@@ -21,7 +21,9 @@
     "deriveOptimizedCopiesOnlyAfterAudit": true,
     "doNotInferGt1EffectMappingFromRealWorldProductName": true,
     "unknownMetadataMustRemainNull": true,
-    "notPackagedInApplication": true
+    "notPackagedInApplication": false,
+    "realEquipmentIllustrationsRequireVisualReview": true,
+    "unreviewedAssetsMustNotBeUsed": true
   },
   "assets": [
     {
@@ -574,6 +576,226 @@
       "gt1EffectMapping": null,
       "auditStatus": "metadata-audited",
       "approvalStatus": "unreviewed"
+    },
+    {
+      "id": "real-boss-bf3-illustration",
+      "fileName": "boss-bf3.png",
+      "sourcePath": "dev-assets/inbox/boss bf3_nobg.png",
+      "category": "pedal-or-processor",
+      "format": "png",
+      "view": "front",
+      "dimensions": {
+        "width": 864,
+        "height": 1152
+      },
+      "fileBytes": 813639,
+      "sha256": null,
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "visual-identity-reviewed-png-header-audited",
+      "approvalStatus": "approved-illustrative",
+      "sourceGitBlobSha1": "cb8feaa11234b7c8d31ce97854dfd0fa9ff9e4cf",
+      "runtimePath": "data/assets/pedals/boss/boss-bf3.png",
+      "assetRole": "illustrative-product-reference"
+    },
+    {
+      "id": "real-boss-cs3-illustration",
+      "fileName": "boss-cs3.png",
+      "sourcePath": "dev-assets/inbox/boss cs3_nobg.png",
+      "category": "pedal-or-processor",
+      "format": "png",
+      "view": "front",
+      "dimensions": {
+        "width": 864,
+        "height": 1152
+      },
+      "fileBytes": 742493,
+      "sha256": null,
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "visual-identity-reviewed-png-header-audited",
+      "approvalStatus": "approved-illustrative",
+      "sourceGitBlobSha1": "e67d2a8b70766e539dff1cd52dd8ad9c9cee2e21",
+      "runtimePath": "data/assets/pedals/boss/boss-cs3.png",
+      "assetRole": "illustrative-product-reference"
+    },
+    {
+      "id": "real-boss-ds1-illustration",
+      "fileName": "boss-ds1.png",
+      "sourcePath": "dev-assets/inbox/boss ds1_nobg.png",
+      "category": "pedal-or-processor",
+      "format": "png",
+      "view": "front",
+      "dimensions": {
+        "width": 864,
+        "height": 1152
+      },
+      "fileBytes": 713968,
+      "sha256": null,
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "visual-identity-reviewed-png-header-audited",
+      "approvalStatus": "approved-illustrative",
+      "sourceGitBlobSha1": "91bd113e5c69c8fb4fe0feda1323a62978bf6a64",
+      "runtimePath": "data/assets/pedals/boss/boss-ds1.png",
+      "assetRole": "illustrative-product-reference"
+    },
+    {
+      "id": "real-boss-ns2-illustration",
+      "fileName": "boss-ns2.png",
+      "sourcePath": "dev-assets/inbox/boss ns2_nobg.png",
+      "category": "pedal-or-processor",
+      "format": "png",
+      "view": "front",
+      "dimensions": {
+        "width": 864,
+        "height": 1152
+      },
+      "fileBytes": 750817,
+      "sha256": null,
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "visual-identity-reviewed-png-header-audited",
+      "approvalStatus": "approved-illustrative",
+      "sourceGitBlobSha1": "fa594bbb9491acdeccfc34437e55e59e4c313ffa",
+      "runtimePath": "data/assets/pedals/boss/boss-ns2.png",
+      "assetRole": "illustrative-product-reference"
+    },
+    {
+      "id": "real-boss-ph3-illustration",
+      "fileName": "boss-ph3.png",
+      "sourcePath": "dev-assets/inbox/boss ph3_nobg.png",
+      "category": "pedal-or-processor",
+      "format": "png",
+      "view": "front",
+      "dimensions": {
+        "width": 864,
+        "height": 1152
+      },
+      "fileBytes": 749195,
+      "sha256": null,
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "visual-identity-reviewed-png-header-audited",
+      "approvalStatus": "approved-illustrative",
+      "sourceGitBlobSha1": "4e0d7ade6de34749107ddfc3ab6c372bb34d83ed",
+      "runtimePath": "data/assets/pedals/boss/boss-ph3.png",
+      "assetRole": "illustrative-product-reference"
+    },
+    {
+      "id": "real-boss-rv6-illustration",
+      "fileName": "boss-rv6.png",
+      "sourcePath": "dev-assets/inbox/boss rv6_nobg.png",
+      "category": "pedal-or-processor",
+      "format": "png",
+      "view": "front",
+      "dimensions": {
+        "width": 864,
+        "height": 1152
+      },
+      "fileBytes": 960504,
+      "sha256": null,
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "visual-identity-reviewed-png-header-audited",
+      "approvalStatus": "approved-illustrative",
+      "sourceGitBlobSha1": "fbdf36bb210234a6f836e354538c1aa7b1f72146",
+      "runtimePath": "data/assets/pedals/boss/boss-rv6.png",
+      "assetRole": "illustrative-product-reference"
+    },
+    {
+      "id": "real-boss-sl20-illustration",
+      "fileName": "boss-sl20.png",
+      "sourcePath": "dev-assets/inbox/boss sl2_nobg.png",
+      "category": "pedal-or-processor",
+      "format": "png",
+      "view": "front",
+      "dimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "fileBytes": 977455,
+      "sha256": null,
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "visual-identity-reviewed-png-header-audited",
+      "approvalStatus": "approved-illustrative",
+      "sourceGitBlobSha1": "53a64b22d42ddfe4cfaed1017b2002597746ddb2",
+      "runtimePath": "data/assets/pedals/boss/boss-sl20.png",
+      "assetRole": "illustrative-product-reference"
+    },
+    {
+      "id": "real-boss-te2-illustration",
+      "fileName": "boss-te2.png",
+      "sourcePath": "dev-assets/inbox/boss te2_nobg.png",
+      "category": "pedal-or-processor",
+      "format": "png",
+      "view": "front",
+      "dimensions": {
+        "width": 864,
+        "height": 1152
+      },
+      "fileBytes": 885391,
+      "sha256": null,
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "visual-identity-reviewed-png-header-audited",
+      "approvalStatus": "approved-illustrative",
+      "sourceGitBlobSha1": "dab3c455b9e75adf274e564303c4add7ab01c965",
+      "runtimePath": "data/assets/pedals/boss/boss-te2.png",
+      "assetRole": "illustrative-product-reference"
+    },
+    {
+      "id": "real-boss-tr2-illustration",
+      "fileName": "boss-tr2.png",
+      "sourcePath": "dev-assets/inbox/boss tr2_nobg.png",
+      "category": "pedal-or-processor",
+      "format": "png",
+      "view": "front",
+      "dimensions": {
+        "width": 864,
+        "height": 1152
+      },
+      "fileBytes": 810516,
+      "sha256": null,
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "visual-identity-reviewed-png-header-audited",
+      "approvalStatus": "approved-illustrative",
+      "sourceGitBlobSha1": "6fedf0149bf4d67bb293b3efc6c954bc0ee04c67",
+      "runtimePath": "data/assets/pedals/boss/boss-tr2.png",
+      "assetRole": "illustrative-product-reference"
+    },
+    {
+      "id": "real-boss-vb2-illustration",
+      "fileName": "boss-vb2.png",
+      "sourcePath": "dev-assets/inbox/boss vb2_nobg.png",
+      "category": "pedal-or-processor",
+      "format": "png",
+      "view": "front",
+      "dimensions": {
+        "width": 864,
+        "height": 1152
+      },
+      "fileBytes": 698747,
+      "sha256": null,
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "visual-identity-reviewed-png-header-audited",
+      "approvalStatus": "approved-illustrative",
+      "sourceGitBlobSha1": "ba3df5bee9da43f174e7eb092861dfa2c17eae8e",
+      "runtimePath": "data/assets/pedals/boss/boss-vb2.png",
+      "assetRole": "illustrative-product-reference"
     }
   ]
 }
