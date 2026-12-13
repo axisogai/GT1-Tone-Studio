@@ -11,7 +11,7 @@ These candidate images were copied by Git tree reference from `dev-assets/inbox/
 - Candidate-only: not approved for application runtime.
 - The WPF project does not package this candidate directory.
 - No GT-1 parameter, knob count, parameter order or circuit-emulation mapping is inferred.
-- Keep the generic pedal illustration as fallback until a candidate is explicitly promoted.
+- Generic pedal illustrations remain the fallback whenever a specific image is absent or cannot be loaded.
 
 ## Candidate inventory
 
@@ -28,6 +28,6 @@ These candidate images were copied by Git tree reference from `dev-assets/inbox/
 | `boss-tr2.png` | TR-2 | TREMOLO | 864 × 1152 | Visible label matches |
 | `boss-vb2.png` | VB-2 | VIBRATO | 864 × 1152 | Visible label matches |
 
-## Promotion gate
+## Remaining asset-quality checks
 
-Before runtime use, inspect actual alpha values and visual bounds, calculate SHA-256 from the complete file bytes, and record a per-asset approval decision. Then copy only approved files to the runtime asset folder and update the WPF packaging rule. Do not package this candidate directory wholesale.
+The catalog uses these images as illustrative references only. Before considering them authoritative equipment photography or replacing the generic visual language elsewhere, verify alpha pixel bounds, edge quality and exact physical-product geometry. Git blob SHA-1 values identify source objects; they are not SHA-256 file digests. The candidate inbox remains the preserved source, and the app packages only the ten explicit copies under `data/assets/pedals/boss/`.
