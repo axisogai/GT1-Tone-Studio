@@ -150,7 +150,7 @@ public sealed class BossGt1EquivalenceItemViewModel
             image.Freeze();
             return image;
         }
-        catch (Exception exception) when (exception is IOException or InvalidOperationException or NotSupportedException)
+        catch (Exception exception) when (exception is IOException or InvalidOperationException or NotSupportedException or FormatException or ArgumentException)
         {
             return null;
         }
