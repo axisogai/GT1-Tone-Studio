@@ -18,6 +18,7 @@ public sealed class PresetLibraryViewModel : ObservableObject
     {
         VisualAudit = new VisualAssetAuditViewModel();
         EffectCatalog = new EffectCatalogViewModel();
+        BossGt1Equivalences = new BossGt1EquivalenceViewModel();
         PresetImport = new PresetImportViewModel();
         PresetCompare = new PresetCompareViewModel();
         RefreshCommand = new AsyncRelayCommand(RefreshAsync, () => !IsBusy);
@@ -27,6 +28,7 @@ public sealed class PresetLibraryViewModel : ObservableObject
 
     public VisualAssetAuditViewModel VisualAudit { get; }
     public EffectCatalogViewModel EffectCatalog { get; }
+    public BossGt1EquivalenceViewModel BossGt1Equivalences { get; }
     public PresetImportViewModel PresetImport { get; }
     public PresetCompareViewModel PresetCompare { get; }
 
