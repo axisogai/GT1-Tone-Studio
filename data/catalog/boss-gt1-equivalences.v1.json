@@ -1,0 +1,406 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "GT1-Tone-Studio",
+  "title": "BOSS compact pedals and BOSS GT-1 effect-name reference",
+  "status": "reference-only",
+  "source": {
+    "kind": "user-provided-reference",
+    "documents": [
+      "https://static.roland.com/assets/media/pdf/GT-1_parameter_eng02_W.pdf",
+      "https://static.roland.com/assets/media/pdf/GT-001_r_e01W.pdf",
+      "https://www.boss.info/pt-pt/products/gt-1/"
+    ],
+    "note": "Preserve the user's supplied pedal-to-GT-1 associations as a practical lookup reference. Do not silently promote them to manufacturer-confirmed circuit/model emulations."
+  },
+  "confidenceLegend": {
+    "userReference": "Association supplied by the project owner; usable as the requested lookup mapping.",
+    "functional": "Category or sonic-family association; not proof of a specific circuit/model emulation.",
+    "exactName": "The GT-1 effect label explicitly names the same effect family/product."
+  },
+  "entries": [
+    {
+      "pedal": "OD-1",
+      "gt1EffectName": "OD-1",
+      "gt1Block": "OD/DS",
+      "category": "overdrive",
+      "description": "Classic smooth overdrive focused on mids",
+      "associationType": "exactName",
+      "visualAssetId": "real-boss-od1",
+      "visualAssetStatus": "existing-real-equipment-asset-unreviewed"
+    },
+    {
+      "pedal": "OD-2 Turbo OverDrive",
+      "gt1EffectName": "TURBO OD",
+      "gt1Block": "OD/DS",
+      "category": "overdrive",
+      "description": "Higher-gain overdrive with increased compression",
+      "associationType": "exactName",
+      "visualAssetId": "real-boss-od2",
+      "visualAssetStatus": "existing-real-equipment-asset-unreviewed"
+    },
+    {
+      "pedal": "BD-2 Blues Driver",
+      "gt1EffectName": "BLUES OD",
+      "gt1Block": "OD/DS",
+      "category": "overdrive",
+      "description": "Dynamic crunch responsive to picking strength",
+      "associationType": "userReference",
+      "visualAssetId": "real-boss-bd2",
+      "visualAssetStatus": "existing-real-equipment-asset-unreviewed"
+    },
+    {
+      "pedal": "DS-1 Distortion",
+      "gt1EffectName": "DISTORTION",
+      "gt1Block": "OD/DS",
+      "category": "distortion",
+      "description": "Classic cutting distortion",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "OS-2 OverDrive/Distortion",
+      "gt1EffectName": "OD/DS",
+      "gt1Block": "OD/DS",
+      "category": "overdrive-distortion",
+      "description": "Combined overdrive/distortion category",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "MT-2 Metal Zone",
+      "gt1EffectName": "METAL ZONE",
+      "gt1Block": "OD/DS",
+      "category": "distortion",
+      "description": "High-gain metal distortion",
+      "associationType": "exactName",
+      "visualAssetId": "real-boss-mt2",
+      "visualAssetStatus": "existing-real-equipment-asset-unreviewed"
+    },
+    {
+      "pedal": "ML-2 Metal Core",
+      "gt1EffectName": "METAL CORE",
+      "gt1Block": "OD/DS",
+      "category": "distortion",
+      "description": "Extreme high-gain distortion for modern metal and lower tunings",
+      "associationType": "userReference",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "DA-2 Adaptive Distortion",
+      "gt1EffectName": "A-DIST",
+      "gt1Block": "OD/DS",
+      "category": "adaptive-distortion",
+      "description": "Adaptive distortion using MDP technology",
+      "associationType": "exactName",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "FZ-2 / FZ-3 Fuzz",
+      "gt1EffectName": "60S FUZZ / OCT FUZZ",
+      "gt1Block": "OD/DS",
+      "category": "fuzz",
+      "description": "Classic and octave fuzz families",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "CS-3 Compression Sustainer",
+      "gt1EffectName": "BOSS COMP",
+      "gt1Block": "FX1 / FX2",
+      "category": "compressor",
+      "description": "Compressor type associated with the BOSS compact compressor family",
+      "associationType": "userReference",
+      "visualAssetId": "real-boss-cs3",
+      "visualAssetStatus": "existing-real-equipment-asset-unreviewed"
+    },
+    {
+      "pedal": "LM-2 Limiter",
+      "gt1EffectName": "LIMITER",
+      "gt1Block": "FX1 / FX2",
+      "category": "limiter",
+      "description": "Dynamic range limiting",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "AW-3 Dynamic Wah",
+      "gt1EffectName": "AUTO WAH / T. WAH",
+      "gt1Block": "FX1 / FX2",
+      "category": "filter-wah",
+      "description": "Automatic and touch-sensitive wah behavior",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "GE-7 Equalizer",
+      "gt1EffectName": "GRAPHIC EQ",
+      "gt1Block": "FX1 / FX2",
+      "category": "equalizer",
+      "description": "Graphic equalization",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "SG-1 Slow Gear",
+      "gt1EffectName": "SLOW GEAR",
+      "gt1Block": "FX1 / FX2",
+      "category": "volume-swell",
+      "description": "Automatic volume swell / violin-like attack",
+      "associationType": "exactName",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "AC-2 / AC-3 Acoustic Simulator",
+      "gt1EffectName": "AC. GUITAR SIM",
+      "gt1Block": "FX1 / FX2",
+      "category": "acoustic-simulator",
+      "description": "Acoustic guitar simulation",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "OC-2 / OC-3 Octave",
+      "gt1EffectName": "OCTAVE",
+      "gt1Block": "FX1 / FX2",
+      "category": "octave",
+      "description": "Octave generation",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "PS-5 / PS-6 Super Shifter / Harmonist",
+      "gt1EffectName": "PITCH SHIFTER / HARMONIST",
+      "gt1Block": "FX1 / FX2",
+      "category": "pitch-harmony",
+      "description": "Pitch shifting and intelligent harmonies",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "MO-2 Multi Overtone",
+      "gt1EffectName": "OVERTONE",
+      "gt1Block": "FX1 / FX2",
+      "category": "overtone",
+      "description": "Overtone generation using MDP technology",
+      "associationType": "exactName",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "FB-2 Feedbacker/Booster",
+      "gt1EffectName": "FEEDBACKER",
+      "gt1Block": "FX1 / FX2",
+      "category": "feedbacker",
+      "description": "Controlled feedback generation",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "NS-2 Noise Suppressor",
+      "gt1EffectName": "NS",
+      "gt1Block": "NS",
+      "category": "noise-suppression",
+      "description": "Noise reduction",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "CE-1 / CE-2 / CH-1",
+      "gt1EffectName": "CHORUS / 2X2 CHORUS",
+      "gt1Block": "CHORUS / FX1 / FX2",
+      "category": "chorus",
+      "description": "Chorus modulation family",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "DC-2 Dimension C",
+      "gt1EffectName": "CHORUS",
+      "gt1Block": "CHORUS / FX1 / FX2",
+      "category": "dimension-chorus",
+      "description": "Dimension-style spatial chorus association",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "PH-1 / PH-2 / PH-3",
+      "gt1EffectName": "PHASER",
+      "gt1Block": "FX1 / FX2",
+      "category": "phaser",
+      "description": "Phase modulation family",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "BF-2 / BF-3",
+      "gt1EffectName": "FLANGER",
+      "gt1Block": "FX1 / FX2",
+      "category": "flanger",
+      "description": "Flanging modulation family",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "TR-2",
+      "gt1EffectName": "TREMOLO",
+      "gt1Block": "FX1 / FX2",
+      "category": "tremolo",
+      "description": "Tremolo amplitude modulation",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "VB-2",
+      "gt1EffectName": "VIBRATO",
+      "gt1Block": "FX1 / FX2",
+      "category": "vibrato",
+      "description": "Pitch modulation",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "SL-20",
+      "gt1EffectName": "SLICER",
+      "gt1Block": "FX1 / FX2",
+      "category": "slicer",
+      "description": "Rhythmic slicing effect",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "DD-3 / DD-7",
+      "gt1EffectName": "DELAY / SUB DELAY",
+      "gt1Block": "DELAY / FX1 / FX2",
+      "category": "digital-delay",
+      "description": "Digital delay family",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "DM-2",
+      "gt1EffectName": "DELAY (ANALOG)",
+      "gt1Block": "DELAY",
+      "category": "analog-delay",
+      "description": "Analog-style delay",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "Roland RE-201 Space Echo",
+      "gt1EffectName": "DELAY (TAPE)",
+      "gt1Block": "DELAY",
+      "category": "tape-echo",
+      "description": "Tape echo association",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "TE-2 Tera Echo",
+      "gt1EffectName": "TERA ECHO",
+      "gt1Block": "FX1 / FX2",
+      "category": "tera-echo",
+      "description": "Tera Echo effect",
+      "associationType": "exactName",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    },
+    {
+      "pedal": "RV-5 / RV-6",
+      "gt1EffectName": "REVERB",
+      "gt1Block": "REVERB",
+      "category": "reverb",
+      "description": "Room, hall, plate, spring and other reverb algorithms",
+      "associationType": "functional",
+      "visualAssetId": null,
+      "visualAssetStatus": "no-approved-specific-asset"
+    }
+  ],
+  "inboxCandidates": [
+    {
+      "file": "boss ds1_nobg.png",
+      "pedal": "DS-1",
+      "gt1EffectName": "DISTORTION",
+      "status": "inbox-only; visual review pending"
+    },
+    {
+      "file": "boss bf3_nobg.png",
+      "pedal": "BF-3",
+      "gt1EffectName": "FLANGER",
+      "status": "inbox-only; visual review pending"
+    },
+    {
+      "file": "boss ns2_nobg.png",
+      "pedal": "NS-2",
+      "gt1EffectName": "NS",
+      "status": "inbox-only; visual review pending"
+    },
+    {
+      "file": "boss ph3_nobg.png",
+      "pedal": "PH-3",
+      "gt1EffectName": "PHASER",
+      "status": "inbox-only; visual review pending"
+    },
+    {
+      "file": "boss rv6_nobg.png",
+      "pedal": "RV-6",
+      "gt1EffectName": "REVERB",
+      "status": "inbox-only; visual review pending"
+    },
+    {
+      "file": "boss sl2_nobg.png",
+      "pedal": "SL-2",
+      "gt1EffectName": "SLICER",
+      "status": "inbox-only; visual review pending"
+    },
+    {
+      "file": "boss te2_nobg.png",
+      "pedal": "TE-2",
+      "gt1EffectName": "TERA ECHO",
+      "status": "inbox-only; visual review pending"
+    },
+    {
+      "file": "boss tr2_nobg.png",
+      "pedal": "TR-2",
+      "gt1EffectName": "TREMOLO",
+      "status": "inbox-only; visual review pending"
+    },
+    {
+      "file": "boss vb2_nobg.png",
+      "pedal": "VB-2",
+      "gt1EffectName": "VIBRATO",
+      "status": "inbox-only; visual review pending"
+    }
+  ],
+  "integrationRules": [
+    "This file is a lookup cross-reference, not a parameter decoder or preset-editing map.",
+    "Keep GT-1 effect labels and TSL internal IDs/keys as separate fields.",
+    "Do not infer parameter count, control positions, numeric IDs, or circuit-level emulation from the pedal model name.",
+    "Only bind a real equipment image after its file has passed visual and metadata review and approval.",
+    "Until approval, keep the existing generic visual fallback; inbox images remain non-runtime assets.",
+    "Do not change the TSL parser, preset bytes, hardware memory, or main branch as part of this reference addition."
+  ]
+}
