@@ -8,11 +8,11 @@
     "originalsMustRemainUnmodified": true
   },
   "summary": {
-    "totalAssets": 39,
+    "totalAssets": 40,
     "uniqueAssets": 39,
     "duplicateFilesExcluded": 1,
     "amplifiers": 15,
-    "pedalsAndProcessors": 23,
+    "pedalsAndProcessors": 24,
     "rackProcessors": 1
   },
   "assetPolicy": {
@@ -796,6 +796,26 @@
       "sourceGitBlobSha1": "ba3df5bee9da43f174e7eb092861dfa2c17eae8e",
       "runtimePath": "data/assets/pedals/boss/boss-vb2.png",
       "assetRole": "illustrative-product-reference"
+    },
+    {
+      "id": "real-boss-gt100-sub-delay-illustration",
+      "fileName": "boss-gt100.png",
+      "sourcePath": "dev-assets/inbox/boss gt100.png",
+      "category": "pedal-or-processor",
+      "format": "png",
+      "view": "front",
+      "dimensions": null,
+      "fileBytes": 444805,
+      "sha256": null,
+      "hasAlpha": null,
+      "alphaPartial": null,
+      "gt1EffectMapping": null,
+      "auditStatus": "source-file-present-header-not-verified",
+      "approvalStatus": "approved-illustrative",
+      "sourceGitBlobSha1": "dad3dd2220209c6a2a89f48cc5e6b38aa2ba40b0",
+      "runtimePath": "data/assets/pedals/processors/boss-gt100.png",
+      "assetRole": "illustrative-multifx-processor",
+      "approvalNote": "User-selected illustration for the GT-1 SUB DELAY visual only; not evidence of an equivalent GT-1 device or effect."
     }
   ],
   "packagedAssetIds": [
@@ -808,6 +828,7 @@
     "real-boss-sl20-illustration",
     "real-boss-te2-illustration",
     "real-boss-tr2-illustration",
-    "real-boss-vb2-illustration"
+    "real-boss-vb2-illustration",
+    "real-boss-gt100-sub-delay-illustration"
   ]
 }
