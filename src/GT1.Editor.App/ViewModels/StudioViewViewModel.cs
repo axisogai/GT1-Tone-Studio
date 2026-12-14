@@ -187,7 +187,7 @@ public sealed class StudioViewViewModel : ObservableObject
             "STEREO" or
             "TONEMODIFY" or
             "GUITARSIM" or
-            "AGUITARSIM" or "ACGTRSIM" or "ACOUSTICGUITARSIM";
+            "AGUITARSIM" or "ACGTRSIM" or "ACOUSTICSIM" or "ACOUSTICGUITARSIM";
     }
 
     private static string NormalizeId(string value) =>
