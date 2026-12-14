@@ -429,6 +429,9 @@
                                 <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.VisualAssetId}" />
                                 <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.VisualAssetStatus}"
                                            Foreground="#64748B" TextWrapping="Wrap" />
+                                <TextBlock Text="Candidato no inbox" FontWeight="SemiBold" Margin="0,8,0,2" />
+                                <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.InboxCandidateFileName}"
+                                           Foreground="#64748B" TextWrapping="Wrap" />
                             </StackPanel>
                         </Border>
                     </Grid>
