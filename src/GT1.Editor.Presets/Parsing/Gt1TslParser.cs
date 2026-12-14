@@ -56,7 +56,8 @@ public sealed class Gt1TslParser : IPresetParser
                         ? parameterObject.EnumerateObject().Count()
                         : 0,
                     positionCount,
-                    ReadActiveEffects(parameters)));
+                    ReadActiveEffects(parameters),
+                    ReadRawParameters(parameters)));
                 index++;
             }
 
@@ -110,6 +111,19 @@ public sealed class Gt1TslParser : IPresetParser
             isComplete: false,
             diagnostics);
         return new PresetParseResult(document, Version, warnings);
+    }
+
+    private static IReadOnlyList<Gt1TslRawParameter> ReadRawParameters(JsonElement? parameters)
+    {
+        if (parameters is not JsonElement p || p.ValueKind != JsonValueKind.Object)
+            return Array.Empty<Gt1TslRawParameter>();
+
+        return p.EnumerateObject()
+            .Select(property => new Gt1TslRawParameter(
+                property.Name,
+                property.Value.ValueKind,
+                property.Value.GetRawText()))
+            .ToArray();
     }
 
     private static IReadOnlyList<Gt1TslEffectSummary> ReadActiveEffects(JsonElement? parameters)
@@ -245,7 +259,13 @@ public sealed record Gt1TslPatchSummary(
     string? Subcategory,
     int ParameterFieldCount,
     int ChainPositionCount,
-    IReadOnlyList<Gt1TslEffectSummary> ActiveEffects);
+    IReadOnlyList<Gt1TslEffectSummary> ActiveEffects,
+    IReadOnlyList<Gt1TslRawParameter> Parameters);
+
+public sealed record Gt1TslRawParameter(
+    string Name,
+    JsonValueKind ValueKind,
+    string RawJson);
 
 public sealed record Gt1TslEffectSummary(
     string Module,
