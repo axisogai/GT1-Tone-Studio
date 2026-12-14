@@ -9,7 +9,8 @@ public sealed record BossGt1Equivalence(
     string AssociationType,
     string? VisualAssetId,
     string VisualAssetStatus,
-    string? VisualAssetFileName = null);
+    string? VisualAssetFileName = null,
+    string? InboxCandidateFileName = null);
 
 public sealed record BossGt1EquivalenceCatalog(
     string SchemaVersion,
