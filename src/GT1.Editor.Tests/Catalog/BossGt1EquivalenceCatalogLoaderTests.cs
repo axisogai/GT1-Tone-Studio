@@ -23,7 +23,8 @@ public sealed class BossGt1EquivalenceCatalogLoaderTests
             "associationType":"exactName",
             "visualAssetId":"real-boss-od1",
             "visualAssetStatus":"existing-real-equipment-asset-unreviewed",
-            "visualAssetFileName":"boss-od1.png"
+            "visualAssetFileName":"boss-od1.png",
+            "inboxCandidateFileName":"Boss OD-1 candidate.png"
           }],
           "integrationRules":["Reference only."]
         }
@@ -37,6 +38,7 @@ public sealed class BossGt1EquivalenceCatalogLoaderTests
         Assert.Equal("OD-1", entry.Gt1EffectName);
         Assert.Equal("real-boss-od1", entry.VisualAssetId);
         Assert.Equal("boss-od1.png", entry.VisualAssetFileName);
+        Assert.Equal("Boss OD-1 candidate.png", entry.InboxCandidateFileName);
         Assert.Contains("Reference only.", result.Warnings);
     }
 
@@ -49,6 +51,21 @@ public sealed class BossGt1EquivalenceCatalogLoaderTests
           "category":"overdrive","description":"Classic overdrive",
           "associationType":"exactName","visualAssetId":"x","visualAssetStatus":"pending",
           "visualAssetFileName":"../outside.png"
+        }]}
+        """;
+
+        Assert.Throws<InvalidDataException>(() => _loader.Load(json));
+    }
+
+    [Fact]
+    public void RejectsInboxCandidatePathTraversal()
+    {
+        const string json = """
+        {"schemaVersion":"1.0.0","title":"BOSS","entries":[{
+          "pedal":"OD-1","gt1EffectName":"OD-1","gt1Block":"OD/DS",
+          "category":"overdrive","description":"Classic overdrive",
+          "associationType":"exactName","visualAssetId":null,"visualAssetStatus":"pending",
+          "inboxCandidateFileName":"../outside.png"
         }]}
         """;
 
