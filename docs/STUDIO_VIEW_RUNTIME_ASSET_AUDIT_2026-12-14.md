@@ -84,3 +84,40 @@ O SHA-1 aqui é o identificador do objeto blob Git, não um SHA-256 calculado se
 3. Restaurar os oito fallbacks antigos apenas quando houver cópias aprovadas, com hash e metadados verificados; caso contrário, manter a miniatura ausente em vez de apontar para arquivos inexistentes.
 4. Adicionar testes de regressão para seleção de imagem e layout quando a arquitetura de testes WPF estiver definida.
 5. Manter `main` intacta e o PR #1 em Draft, sem merge.
+
+
+## Aditivo — verificação dos ZIPs genéricos da Biblioteca (2026-12-14)
+
+Esta seção complementa e atualiza o escopo de auditoria descrito acima. O HEAD desta verificação é `0aaa8415841d4442004ce155a98a6230e23e0011`; a seção original registra o HEAD anterior e permanece como histórico.
+
+### Recuperação e integridade das fontes
+
+Os dois arquivos ZIP preservados na Biblioteca foram materializados em cópias de trabalho temporárias, sem modificar os originais:
+
+| Arquivo | Tamanho | SHA-256 | Resultado |
+|---|---:|---|---|
+| `boss color.zip` | 5.166.831 bytes | `c7b3cb9ae7916cd66016e05faa85cdd1eb29dbfa23c9367258bd65443bf82a79` | Conferido |
+| `boss generico` | 5.748.340 bytes | `12ddcf415b0cb8ba527312ab8b519437225ae70d3776276632c7e4611270ba4d` | Conferido |
+
+Os hashes calculados sobre os bytes recuperados coincidem com os valores do inventário `generic-pedal-assets.v1.json`. Os arquivos ZIP abriram sem erro e os conteúdos listados coincidem com os 7 PNGs coloridos e 6 PNGs neutros documentados.
+
+### Decisão de qualidade e uso
+
+- Seis variantes coloridas (preto, azul, laranja, rosa, roxo e amarelo) permanecem aprovadas para uso ilustrativo conforme o inventário.
+- A variante verde permanece excluída do runtime até correção derivada e auditoria independente; o original não deve ser alterado.
+- As seis variantes neutras foram confirmadas no ZIP. Seus estilos de 2, 3 e 4 knobs são exclusivamente visuais.
+- A variante neutra branca de três knobs continua sendo a opção ilustrativa provisória para Booster, sem associação a modelo real.
+- Nenhuma quantidade de knobs ilustrados deve ser interpretada como quantidade de parâmetros da GT-1.
+- Os arquivos runtime ainda não foram adicionados. Os oito caminhos genéricos antigos em `StudioViewViewModel.LoadPedalImage` continuam sem arquivos correspondentes; a ausência de miniatura permanece até a promoção controlada das cópias aprovadas.
+
+### Empacotamento
+
+O `GT1.Editor.App.csproj` inclui `../../data/assets/pedals/**/*.png` como conteúdo com cópia para a saída. Assim, os diretórios `colored/` e `neutral/` serão incluídos automaticamente quando as cópias auditadas forem adicionadas sob `data/assets/pedals/`; não é necessário ampliar o glob do projeto.
+
+### Estado de CI e referências
+
+- Branch auditada: `feature/pedal-color-coding`.
+- HEAD: `0aaa8415841d4442004ce155a98a6230e23e0011`.
+- CI associado à atualização da branch/PR: run `49350718028`, job `build-and-test`; Restore, Build e Test concluídos com sucesso.
+- `main` permanece em `37f95d4f8e8ee3f18e5b00595f17ebfbe6cdd54a`.
+- Nenhum arquivo runtime foi adicionado nesta etapa; nenhum preset ou hardware foi acessado.
