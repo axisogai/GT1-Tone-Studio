@@ -35,6 +35,14 @@ public sealed class BossGt1EquivalenceCatalogLoader
                  !string.Equals(Path.GetFileName(imageFileName), imageFileName, StringComparison.Ordinal) ||
                  !Path.GetExtension(imageFileName).Equals(".png", StringComparison.OrdinalIgnoreCase)))
                 throw new InvalidDataException($"Invalid visual asset filename '{imageFileName}'.");
+            var inboxCandidateFileName = OptionalString(item, "inboxCandidateFileName");
+            if (inboxCandidateFileName is not null &&
+                (inboxCandidateFileName is "." or ".." ||
+                 inboxCandidateFileName.Contains('/') ||
+                 inboxCandidateFileName.IndexOf((char)92) >= 0 ||
+                 !string.Equals(Path.GetFileName(inboxCandidateFileName), inboxCandidateFileName, StringComparison.Ordinal) ||
+                 !Path.GetExtension(inboxCandidateFileName).Equals(".png", StringComparison.OrdinalIgnoreCase)))
+                throw new InvalidDataException($"Invalid inbox candidate filename '{inboxCandidateFileName}'.");
             entries.Add(new BossGt1Equivalence(
                 RequiredString(item, "pedal"),
                 RequiredString(item, "gt1EffectName"),
@@ -44,7 +52,8 @@ public sealed class BossGt1EquivalenceCatalogLoader
                 association,
                 OptionalString(item, "visualAssetId"),
                 RequiredString(item, "visualAssetStatus"),
-                imageFileName));
+                imageFileName,
+                inboxCandidateFileName));
         }
 
         if (entries.Count == 0)
