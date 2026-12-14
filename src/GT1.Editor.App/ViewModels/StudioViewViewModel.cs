@@ -218,5 +218,10 @@ public sealed class StudioBlockItemViewModel
     public string CategoryKey { get; }
     public bool IsFallback { get; }
     public bool IsAmplifier { get; }
+    /// <summary>True only for the Tape algorithm in the DELAY block; its knobs are illustrative.</summary>
+    public bool IsTapeDelay =>
+        string.Equals(Module, "Delay", StringComparison.OrdinalIgnoreCase)
+        && (EffectName.Contains("TAPE", StringComparison.OrdinalIgnoreCase)
+            || EffectName.Contains("TAPE DELAY", StringComparison.OrdinalIgnoreCase));
     public string DisplayTitle => $"{Module} · {EffectName}";
 }
