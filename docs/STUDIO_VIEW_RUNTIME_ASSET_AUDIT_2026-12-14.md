@@ -122,3 +122,41 @@ O `GT1.Editor.App.csproj` inclui `../../data/assets/pedals/**/*.png` como conte�
 - O commit documental que registra este aditivo não altera código; não foi usado como evidência adicional de build.
 - `main` permanece em `37f95d4f8e8ee3f18e5b00595f17ebfbe6cdd54a`.
 - Nenhum arquivo runtime foi adicionado nesta etapa; nenhum preset ou hardware foi acessado.
+
+
+## Aditivo — inspeção visual do lote genérico (2026-12-14)
+
+As 13 imagens dos dois ZIPs foram abertas em uma folha de contato e conferidas individualmente quanto à cor do corpo e à quantidade visual de knobs. A contagem abaixo descreve somente a ilustração.
+
+### Variantes coloridas
+
+| Arquivo | Cor | Knobs visíveis | Decisão |
+|---|---|---:|---|
+| `boss black.png` | Preto | 3 | Auditado |
+| `boss blue.png` | Azul | 3 | Auditado |
+| `boss green.png` | Verde | 3 | Quarentena por alpha |
+| `boss orange.png` | Laranja | 3 | Auditado |
+| `boss pink.png` | Rosa | 3 | Auditado |
+| `boss purple.png` | Roxo | 3 | Auditado |
+| `boss yellow.png` | Amarelo | 3 | Auditado |
+
+### Variantes neutras
+
+| Arquivo | Corpo | Knobs visíveis | Uso no mapeamento atual |
+|---|---|---:|---|
+| `BackgroundEraser_20261207_073405464.png` | Cinza | 2 | Reservado |
+| `BackgroundEraser_20261207_073512031.png` | Branco | 3 | Booster ilustrativo |
+| `BackgroundEraser_20261207_073602422.png` | Cinza | 4 | Reservado |
+| `BackgroundEraser_20261207_073628233.png` | Branco | 4 | Reservado |
+| `BackgroundEraser_20261207_073647693.png` | Branco | 2 | Reservado |
+| `BackgroundEraser_20261207_073945313.png` | Cinza | 3 | Phaser ilustrativo |
+
+### Correspondência com o código
+
+A seleção atual em `StudioViewViewModel.LoadPedalImage` solicita seis arquivos coloridos (preto, azul, amarelo, laranja, rosa e roxo) e duas variantes neutras (branca de três knobs para Booster e cinza de três knobs para Phaser). A variante verde não é solicitada. Os outros três PNGs neutros permanecem apenas inventariados, sem atribuição automática.
+
+A inspeção visual confirma que a variante branca de três knobs é `BackgroundEraser_20261207_073512031.png` e que a cinza de três knobs é `BackgroundEraser_20261207_073945313.png`. Essa identificação não cria associação a pedais físicos nem altera a interpretação dos parâmetros da GT-1.
+
+### Pendências preservadas
+
+Os oito arquivos selecionados ainda não existem sob `data/assets/pedals/` no repositório. Nenhum fallback substituto foi inventado e nenhuma imagem foi promovida nesta etapa. A correção segura exige adicionar as cópias binárias originais auditadas e então validar o empacotamento no CI.
