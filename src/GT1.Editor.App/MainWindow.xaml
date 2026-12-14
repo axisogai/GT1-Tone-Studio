@@ -299,38 +299,99 @@
                     </StackPanel>
                     <Border DockPanel.Dock="Bottom" Background="#EEF2F6" CornerRadius="6" Padding="9" Margin="0,8,0,0">
                         <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="76" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Image Grid.Column="0"
-                                   Source="{Binding PresetImport.StudioView.SelectedBlock.PedalImage}"
-                                   Width="66" Height="78" Stretch="Uniform"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   Margin="0,0,10,0">
-                                <Image.Style>
-                                    <Style TargetType="Image">
-                                        <Setter Property="Visibility" Value="Visible" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock}" Value="{x:Null}">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                            <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.IsAmplifier}" Value="True">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Image.Style>
-                            </Image>
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.DisplayTitle, TargetNullValue='Nenhum módulo selecionado'}"
-                                           FontWeight="SemiBold" />
-                                <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}"
-                                           Margin="0,2,0,0" />
-                                <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ColorName, StringFormat='Classificação visual: {0}'}"
-                                           Foreground="#475569" />
-                                <TextBlock Text="Prévia baseada nos metadados do TSL. Parâmetros semânticos ainda não são exibidos nem editados nesta etapa."
-                                           TextWrapping="Wrap" Foreground="#475569" Margin="0,4,0,0" />
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="76" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Image Grid.Column="0"
+                                       Source="{Binding PresetImport.StudioView.SelectedBlock.PedalImage}"
+                                       Width="66" Height="78" Stretch="Uniform"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Margin="0,0,10,0">
+                                    <Image.Style>
+                                        <Style TargetType="Image">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.IsAmplifier}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Image.Style>
+                                </Image>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.DisplayTitle, TargetNullValue='Nenhum módulo selecionado'}"
+                                               FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}"
+                                               Margin="0,2,0,0" />
+                                    <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ColorName, StringFormat='Classificação visual: {0}'}"
+                                               Foreground="#475569" />
+                                    <TextBlock Text="Prévia baseada nos metadados do TSL. Parâmetros semânticos ainda não são exibidos nem editados nesta etapa."
+                                               TextWrapping="Wrap" Foreground="#475569" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Grid.Row="1" Margin="4,10,4,0"
+                                        Visibility="{Binding PresetImport.StudioView.SelectedBlock.IsTapeDelay, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+                                <TextBlock Text="TAPE DELAY · CONTROLES ILUSTRATIVOS"
+                                           FontSize="10" FontWeight="SemiBold" Foreground="#64748B"
+                                           HorizontalAlignment="Center" Margin="0,0,0,6" />
+                                <UniformGrid Columns="4" HorizontalAlignment="Center">
+                                    <StackPanel HorizontalAlignment="Center" ToolTip="TIME — representação visual; não altera o preset">
+                                        <Grid Width="42" Height="42">
+                                            <Ellipse Width="36" Height="36" Fill="#263342" Stroke="#64748B" StrokeThickness="2" />
+                                            <Rectangle Width="3" Height="12" RadiusX="1" RadiusY="1"
+                                                       Fill="#F8FAFC" VerticalAlignment="Top" Margin="0,5,0,0"
+                                                       RenderTransformOrigin="0.5,1">
+                                                <Rectangle.RenderTransform><RotateTransform Angle="-42" /></Rectangle.RenderTransform>
+                                            </Rectangle>
+                                        </Grid>
+                                        <TextBlock Text="TIME" FontSize="10" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                    <StackPanel HorizontalAlignment="Center" ToolTip="FEEDBACK — representação visual; não altera o preset">
+                                        <Grid Width="42" Height="42">
+                                            <Ellipse Width="36" Height="36" Fill="#263342" Stroke="#64748B" StrokeThickness="2" />
+                                            <Rectangle Width="3" Height="12" RadiusX="1" RadiusY="1"
+                                                       Fill="#F8FAFC" VerticalAlignment="Top" Margin="0,5,0,0"
+                                                       RenderTransformOrigin="0.5,1">
+                                                <Rectangle.RenderTransform><RotateTransform Angle="-12" /></Rectangle.RenderTransform>
+                                            </Rectangle>
+                                        </Grid>
+                                        <TextBlock Text="FEEDBACK" FontSize="10" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                    <StackPanel HorizontalAlignment="Center" ToolTip="HIGH CUT — representação visual; não altera o preset">
+                                        <Grid Width="42" Height="42">
+                                            <Ellipse Width="36" Height="36" Fill="#263342" Stroke="#64748B" StrokeThickness="2" />
+                                            <Rectangle Width="3" Height="12" RadiusX="1" RadiusY="1"
+                                                       Fill="#F8FAFC" VerticalAlignment="Top" Margin="0,5,0,0"
+                                                       RenderTransformOrigin="0.5,1">
+                                                <Rectangle.RenderTransform><RotateTransform Angle="18" /></Rectangle.RenderTransform>
+                                            </Rectangle>
+                                        </Grid>
+                                        <TextBlock Text="HIGH CUT" FontSize="10" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                    <StackPanel HorizontalAlignment="Center" ToolTip="E.LEVEL — representação visual; não altera o preset">
+                                        <Grid Width="42" Height="42">
+                                            <Ellipse Width="36" Height="36" Fill="#263342" Stroke="#64748B" StrokeThickness="2" />
+                                            <Rectangle Width="3" Height="12" RadiusX="1" RadiusY="1"
+                                                       Fill="#F8FAFC" VerticalAlignment="Top" Margin="0,5,0,0"
+                                                       RenderTransformOrigin="0.5,1">
+                                                <Rectangle.RenderTransform><RotateTransform Angle="48" /></Rectangle.RenderTransform>
+                                            </Rectangle>
+                                        </Grid>
+                                        <TextBlock Text="E.LEVEL" FontSize="10" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </UniformGrid>
+                                <TextBlock Text="Apenas representação visual. Os knobs não leem nem modificam valores do preset."
+                                           FontSize="10" Foreground="#64748B" TextWrapping="Wrap"
+                                           HorizontalAlignment="Center" Margin="0,5,0,0" />
                             </StackPanel>
                         </Grid>
                     </Border>
