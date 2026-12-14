@@ -312,11 +312,23 @@
                                        Source="{Binding PresetImport.StudioView.SelectedBlock.PedalImage}"
                                        Width="66" Height="78" Stretch="Uniform"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       Margin="0,0,10,0">
+                                       Margin="0,0,10,0" RenderTransformOrigin="0.5,0.9">
                                     <Image.Style>
                                         <Style TargetType="Image">
                                             <Setter Property="Visibility" Value="Visible" />
+                                            <Setter Property="RenderTransform"><Setter.Value><RotateTransform Angle="0" /></Setter.Value></Setter>
                                             <Style.Triggers>
+                                                <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.IsExpressionPedal}" Value="True">
+                                                    <DataTrigger.EnterActions>
+                                                        <BeginStoryboard x:Name="SelectedExpressionPedalMotion">
+                                                            <Storyboard AutoReverse="True" RepeatBehavior="Forever">
+                                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                                                 From="-7" To="7" Duration="0:0:0.7" />
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </DataTrigger.EnterActions>
+                                                    <DataTrigger.ExitActions><StopStoryboard BeginStoryboardName="SelectedExpressionPedalMotion" /></DataTrigger.ExitActions>
+                                                </DataTrigger>
                                                 <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock}" Value="{x:Null}">
                                                     <Setter Property="Visibility" Value="Collapsed" />
                                                 </DataTrigger>
@@ -427,11 +439,24 @@
                                         BorderBrush="#475569" BorderThickness="1" CornerRadius="9" Padding="10">
                                     <StackPanel>
                                         <Image Source="{Binding PedalImage}" Width="76" Height="92"
-                                               Stretch="Uniform" HorizontalAlignment="Center" Margin="0,0,0,5">
+                                               Stretch="Uniform" HorizontalAlignment="Center" Margin="0,0,0,5"
+                                               RenderTransformOrigin="0.5,0.9">
                                             <Image.Style>
                                                 <Style TargetType="Image">
                                                     <Setter Property="Visibility" Value="Visible" />
+                                                    <Setter Property="RenderTransform"><Setter.Value><RotateTransform Angle="0" /></Setter.Value></Setter>
                                                     <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsExpressionPedal}" Value="True">
+                                                            <DataTrigger.EnterActions>
+                                                                <BeginStoryboard x:Name="CardExpressionPedalMotion">
+                                                                    <Storyboard AutoReverse="True" RepeatBehavior="Forever">
+                                                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                                                         From="-7" To="7" Duration="0:0:0.7" />
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </DataTrigger.EnterActions>
+                                                            <DataTrigger.ExitActions><StopStoryboard BeginStoryboardName="CardExpressionPedalMotion" /></DataTrigger.ExitActions>
+                                                        </DataTrigger>
                                                         <DataTrigger Binding="{Binding IsAmplifier}" Value="True">
                                                             <Setter Property="Visibility" Value="Collapsed" />
                                                         </DataTrigger>
