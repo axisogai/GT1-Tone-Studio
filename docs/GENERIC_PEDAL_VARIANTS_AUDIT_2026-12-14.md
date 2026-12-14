@@ -63,3 +63,16 @@ A seleção por categoria continua sendo apenas uma decisão visual da Studio Vi
 3. Definir uma variante canônica para pink versus hot pink.
 4. Só então copiar os arquivos escolhidos para `data/assets/pedals/`, preservando os originais em `dev-assets/inbox/`, e atualizar manifest e caminhos do código na mesma alteração.
 5. Não derivar o número de controles TSL do número de knobs ilustrados.
+
+## Arquivos-fonte recuperados e alpha medido
+
+Os dois ZIPs preservados em `/GT1 Pedalboard` foram materializados para auditoria local, sem modificar os originais:
+
+- `boss color.zip`: 5.166.831 bytes; SHA-256 `c7b3cb9ae7916cd66016e05faa85cdd1eb29dbfa23c9367258bd65443bf82a79`. Contém sete PNGs de três knobs.
+- `boss generico`: 5.748.340 bytes; SHA-256 `12ddcf415b0cb8ba527312ab8b519437225ae70d3776276632c7e4611270ba4d`. Contém seis PNGs neutros de dois, três e quatro knobs.
+
+Os sete hashes SHA-256 das imagens coloridas conferem exatamente com o inventário anterior. A medição dos pixels RGBA confirma que seis cores têm entre 0,70% e 0,87% de pixels alpha parcial. O verde tem 46,18% de pixels alpha parcial e permanece excluído do runtime.
+
+Os seis neutros têm entre 1,74% e 2,38% de pixels alpha parcial, compatível com bordas/sombras antialiasadas nesta inspeção; não apresentam o padrão extremo da arte verde. Os percentuais exatos de alpha transparente, opaco e parcial foram acrescentados ao manifesto.
+
+**Integração:** os arquivos fonte foram recuperados e verificados, mas as cópias runtime ainda não foram adicionadas ao Git. Não alterar os caminhos de `LoadPedalImage` até que as cópias binárias exatas sejam incorporadas e verificadas no repositório. A lista de arquivos ausentes permanece documentada na auditoria de runtime.
