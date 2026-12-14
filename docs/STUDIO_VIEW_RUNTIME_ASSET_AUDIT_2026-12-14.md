@@ -117,7 +117,8 @@ O `GT1.Editor.App.csproj` inclui `../../data/assets/pedals/**/*.png` como conte�
 ### Estado de CI e referências
 
 - Branch auditada: `feature/pedal-color-coding`.
-- HEAD: `0aaa8415841d4442004ce155a98a6230e23e0011`.
-- CI associado à atualização da branch/PR: run `49350718028`, job `build-and-test`; Restore, Build e Test concluídos com sucesso.
+- HEAD de código auditado: `0aaa8415841d4442004ce155a98a6230e23e0011`.
+- CI associado a esse HEAD: run `49375286284`, job `build-and-test`; Restore, Build e Test concluídos com sucesso.
+- O commit documental que registra este aditivo não altera código; não foi usado como evidência adicional de build.
 - `main` permanece em `37f95d4f8e8ee3f18e5b00595f17ebfbe6cdd54a`.
 - Nenhum arquivo runtime foi adicionado nesta etapa; nenhum preset ou hardware foi acessado.
