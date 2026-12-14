@@ -145,6 +145,7 @@ public sealed class StudioViewViewModel : ObservableObject
         var relativePath = string.Equals(effectName, "ROTARY", StringComparison.OrdinalIgnoreCase)
             ? Path.Combine("rotary", "leslie-145.png")
             : string.Equals(effectName, "SUB DELAY", StringComparison.OrdinalIgnoreCase)
+                || UsesGenericBossGt100Fallback(effectName)
                 ? Path.Combine("processors", "boss-gt100.png")
             : color.CategoryKey switch
         {
@@ -169,6 +170,24 @@ public sealed class StudioViewViewModel : ObservableObject
         image.EndInit();
         image.Freeze();
         return image;
+    }
+
+    private static bool UsesGenericBossGt100Fallback(string effectName)
+    {
+        var normalized = new string(effectName
+            .Where(char.IsLetterOrDigit)
+            .Select(char.ToUpperInvariant)
+            .ToArray());
+
+        return normalized is
+            "HIBAND" or "HIGHBAND" or
+            "LIGHT" or
+            "FAT" or
+            "MILD" or "MILDN" or
+            "STEREO" or
+            "TONEMODIFY" or
+            "GUITARSIM" or
+            "AGUITARSIM" or "ACGTRSIM" or "ACOUSTICGUITARSIM";
     }
 
     private static string NormalizeId(string value) =>

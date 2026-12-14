@@ -30,7 +30,33 @@
       "scope": "user-designated-original-boss-effects-without-a-dedicated-real-equipment-reference",
       "effectEligibilitySource": "future-user-maintained-github-list",
       "isEffectEquivalenceClaim": false,
-      "applyOnlyAfterExplicitEffectList": true
+      "applyOnlyAfterExplicitEffectList": true,
+      "approvedEffectSelectors": [
+        {
+          "block": "COMPRESSOR",
+          "effectNames": [
+            "HI-BAND",
+            "HIGH BAND",
+            "LIGHT",
+            "FAT",
+            "MILD",
+            "STEREO"
+          ],
+          "note": "MILDN is accepted as a typo alias for MILD."
+        },
+        {
+          "blocks": [
+            "FX1",
+            "FX2"
+          ],
+          "effectNames": [
+            "TONE MODIFY",
+            "GUITAR SIM",
+            "A.GUITAR SIM",
+            "AC. GTR SIM"
+          ]
+        }
+      ]
     }
   },
   "assets": [
@@ -826,7 +852,7 @@
       "sourceGitBlobSha1": "dad3dd2220209c6a2a89f48cc5e6b38aa2ba40b0",
       "runtimePath": "data/assets/pedals/processors/boss-gt100.png",
       "assetRole": "illustrative-multifx-processor",
-      "approvalNote": "User-selected illustration for the GT-1 SUB DELAY visual only; not evidence of an equivalent GT-1 device or effect."
+      "approvalNote": "User-selected generic BOSS multifx illustration approved for SUB DELAY and the explicitly designated original-BOSS GT-1 effects listed in assetPolicy.genericBossIllustrationFallback.approvedEffectSelectors. It is illustrative only and does not claim device, circuit, or sonic equivalence."
     }
   ],
   "packagedAssetIds": [
