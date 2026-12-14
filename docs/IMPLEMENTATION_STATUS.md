@@ -12,6 +12,8 @@ This section supersedes older status statements below when they conflict. Histor
 - The 2026-12-13 intake audit covers 14 newly uploaded PNGs and the owner-provided XLSX workbook. The workbook contents have not yet been extracted and cross-checked. The new image binaries still require pixel/alpha and visual-quality review before runtime promotion.
 - Ten separate BOSS illustrations (BF-3, CS-3, DS-1, NS-2, PH-3, RV-6, SL-20, TE-2, TR-2 and VB-2) have candidate/runtime copies for illustrative catalog preview. Their documented review is limited to visible identity and PNG header metadata; alpha pixel bounds and edge-quality review remain outstanding.
 - Latest recorded CI success before the two equivalence documentation/catalog commits: workflow run #274 for commit `165ad1767cb500a411c5106614878f60f4905a81`. No CI result is recorded yet for the subsequent catalog/documentation commits `bdc15dfa` and `43b46c15`.
+- The equivalence detail panel now displays each pending inbox image filename separately from the runtime asset filename. The Core record and JSON loader carry `inboxCandidateFileName`; the loader rejects path separators, traversal names and non-PNG extensions. Unit tests cover loading and traversal rejection.
+- Latest code commit: `2a105eee7a3eaf30ffd6952df9a3d815073e088e`. A workflow run is not yet recorded for this commit; the last known CI success remains run #274 on the earlier baseline.
 - No preset bytes, hardware, or device memory are modified. No hardware connection or write operation is part of this work.
 
 ---
