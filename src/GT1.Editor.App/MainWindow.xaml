@@ -346,8 +346,28 @@
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.DisplayTitle, TargetNullValue='Nenhum módulo selecionado'}"
                                                FontWeight="SemiBold" />
-                                    <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}"
-                                               Margin="0,2,0,0" />
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,2,0,0">
+                                        <Ellipse Width="11" Height="11" Stroke="#334155" StrokeThickness="1"
+                                                 Margin="0,0,6,0">
+                                            <Ellipse.Style>
+                                                <Style TargetType="Ellipse">
+                                                    <Setter Property="Fill" Value="#94A3B8" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}" Value="Ligado">
+                                                            <Setter Property="Fill" Value="#22C55E" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}" Value="Desligado">
+                                                            <Setter Property="Fill" Value="#64748B" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}" Value="Não identificado">
+                                                            <Setter Property="Fill" Value="#F59E0B" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Ellipse.Style>
+                                        </Ellipse>
+                                        <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}" />
+                                    </StackPanel>
                                     <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ColorName, StringFormat='Classificação visual: {0}'}"
                                                Foreground="#475569" />
                                     <TextBlock Text="Prévia baseada nos metadados do TSL. Parâmetros semânticos ainda não são exibidos nem editados nesta etapa."
