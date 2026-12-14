@@ -844,15 +844,15 @@
       },
       "fileBytes": 512819,
       "sha256": null,
-      "hasAlpha": false,
-      "alphaPartial": false,
+      "hasAlpha": true,
+      "alphaPartial": null,
       "gt1EffectMapping": null,
       "auditStatus": "png-header-audited-updated-source",
       "approvalStatus": "approved-illustrative",
       "sourceGitBlobSha1": "dc5c76e2a6ee27335b9b39e038d08cf3e55bbfe3",
       "runtimePath": "data/assets/pedals/processors/boss-gt100.png",
       "assetRole": "illustrative-multifx-processor",
-      "approvalNote": "User supplied an updated GT-100 image; replace the prior runtime illustration everywhere the approved GT-100 fallback is selected. Illustrative only; no device, circuit, or sonic equivalence claim."
+      "approvalNote": "User supplied an updated GT-100 image. PNG IHDR confirms RGBA (alpha channel present); partial-alpha/transparency coverage remains unmeasured. This replacement applies to every approved GT-100 fallback use. Illustrative only; no device, circuit, or sonic equivalence claim."
     },
     {
       "id": "real-treble-boost-rangemaster",
