@@ -144,6 +144,8 @@ public sealed class StudioViewViewModel : ObservableObject
 
         var relativePath = string.Equals(effectName, "ROTARY", StringComparison.OrdinalIgnoreCase)
             ? Path.Combine("rotary", "leslie-145.png")
+            : string.Equals(effectName, "SUB DELAY", StringComparison.OrdinalIgnoreCase)
+                ? Path.Combine("processors", "boss-gt100.png")
             : color.CategoryKey switch
         {
             "modulation" => Path.Combine("colored", "boss blue.png"),
