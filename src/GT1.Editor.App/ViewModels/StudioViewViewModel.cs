@@ -134,19 +134,23 @@ public sealed class StudioViewViewModel : ObservableObject
                 : PedalColorResolver.Resolve(definition);
         }
 
-        return new StudioBlockItemViewModel(effect, color, isAmplifier, LoadPedalImage(color, isAmplifier, effect.EffectName));
+        return new StudioBlockItemViewModel(effect, color, isAmplifier, LoadPedalImage(color, isAmplifier, effect.Module, effect.EffectName));
     }
 
-    private static ImageSource? LoadPedalImage(PedalColorPresentation color, bool isAmplifier, string effectName)
+    private static ImageSource? LoadPedalImage(PedalColorPresentation color, bool isAmplifier, string module, string effectName)
     {
         if (isAmplifier)
             return null;
 
-        var relativePath = string.Equals(effectName, "ROTARY", StringComparison.OrdinalIgnoreCase)
-            ? Path.Combine("rotary", "leslie-145.png")
-            : string.Equals(effectName, "SUB DELAY", StringComparison.OrdinalIgnoreCase)
-                || UsesGenericBossGt100Fallback(effectName)
-                ? Path.Combine("processors", "boss-gt100.png")
+        var relativePath =
+            string.Equals(module, "OD/DS", StringComparison.OrdinalIgnoreCase)
+                && string.Equals(effectName, "Treble Boost", StringComparison.OrdinalIgnoreCase)
+                ? Path.Combine("boosters", "rangemaster.png")
+            : string.Equals(effectName, "ROTARY", StringComparison.OrdinalIgnoreCase)
+                ? Path.Combine("rotary", "leslie-145.png")
+                : string.Equals(effectName, "SUB DELAY", StringComparison.OrdinalIgnoreCase)
+                    || UsesGenericBossGt100Fallback(effectName)
+                    ? Path.Combine("processors", "boss-gt100.png")
             : color.CategoryKey switch
         {
             "modulation" => Path.Combine("colored", "boss blue.png"),

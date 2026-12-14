@@ -8,11 +8,11 @@
     "originalsMustRemainUnmodified": true
   },
   "summary": {
-    "totalAssets": 40,
+    "totalAssets": 41,
     "uniqueAssets": 40,
     "duplicateFilesExcluded": 1,
     "amplifiers": 15,
-    "pedalsAndProcessors": 24,
+    "pedalsAndProcessors": 25,
     "rackProcessors": 1
   },
   "assetPolicy": {
@@ -853,6 +853,29 @@
       "runtimePath": "data/assets/pedals/processors/boss-gt100.png",
       "assetRole": "illustrative-multifx-processor",
       "approvalNote": "User-selected generic BOSS multifx illustration approved for SUB DELAY and the explicitly designated original-BOSS GT-1 effects listed in assetPolicy.genericBossIllustrationFallback.approvedEffectSelectors. It is illustrative only and does not claim device, circuit, or sonic equivalence."
+    },
+    {
+      "id": "real-treble-boost-rangemaster",
+      "fileName": "rangemaster.png",
+      "sourcePath": "dev-assets/inbox/rangemaster.png",
+      "category": "pedal-or-processor",
+      "format": "png",
+      "view": "front",
+      "dimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "fileBytes": null,
+      "sha256": null,
+      "hasAlpha": null,
+      "alphaPartial": null,
+      "gt1EffectMapping": "OD/DS · Treble Boost",
+      "auditStatus": "png-header-audited",
+      "approvalStatus": "user-approved-illustrative",
+      "sourceGitBlobSha1": "3b08deeccf0c28ffa8b705eabbf3f1660403cca9",
+      "runtimePath": "data/assets/pedals/boosters/rangemaster.png",
+      "assetRole": "illustrative-effect-reference",
+      "approvalNote": "User explicitly selected this Rangemaster image for the GT-1 OD/DS Treble Boost effect. Visual reference only; not a claim of exact circuit or sonic equivalence."
     }
   ],
   "packagedAssetIds": [
@@ -866,6 +889,7 @@
     "real-boss-te2-illustration",
     "real-boss-tr2-illustration",
     "real-boss-vb2-illustration",
-    "real-boss-gt100-sub-delay-illustration"
+    "real-boss-gt100-sub-delay-illustration",
+    "real-treble-boost-rangemaster"
   ]
 }
