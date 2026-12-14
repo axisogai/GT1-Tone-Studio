@@ -338,8 +338,17 @@
                                                TextWrapping="Wrap" Foreground="#475569" Margin="0,4,0,0" />
                                 </StackPanel>
                             </Grid>
-                            <StackPanel Grid.Row="1" Margin="4,10,4,0"
-                                        Visibility="{Binding PresetImport.StudioView.SelectedBlock.IsTapeDelay, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+                            <StackPanel Grid.Row="1" Margin="4,10,4,0">
+                                <StackPanel.Style>
+                                    <Style TargetType="StackPanel">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.IsTapeDelay}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
                                 <TextBlock Text="TAPE DELAY · CONTROLES ILUSTRATIVOS"
                                            FontSize="10" FontWeight="SemiBold" Foreground="#64748B"
                                            HorizontalAlignment="Center" Margin="0,0,0,6" />
