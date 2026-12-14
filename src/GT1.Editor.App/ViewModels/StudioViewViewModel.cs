@@ -234,5 +234,8 @@ public sealed class StudioBlockItemViewModel
         string.Equals(Module, "Delay", StringComparison.OrdinalIgnoreCase)
         && (EffectName.Contains("TAPE", StringComparison.OrdinalIgnoreCase)
             || EffectName.Contains("TAPE DELAY", StringComparison.OrdinalIgnoreCase));
+    /// <summary>True for the dedicated SUB DELAY visual, rendered as a wide floor processor.</summary>
+    public bool IsSubDelay =>
+        string.Equals(EffectName, "SUB DELAY", StringComparison.OrdinalIgnoreCase);
     public string DisplayTitle => $"{Module} · {EffectName}";
 }
