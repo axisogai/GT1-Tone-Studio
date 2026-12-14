@@ -23,7 +23,15 @@
     "unknownMetadataMustRemainNull": true,
     "notPackagedInApplication": false,
     "realEquipmentIllustrationsRequireVisualReview": true,
-    "unreviewedAssetsMustNotBeUsed": true
+    "unreviewedAssetsMustNotBeUsed": true,
+    "genericBossIllustrationFallback": {
+      "assetId": "real-boss-gt100-sub-delay-illustration",
+      "runtimePath": "data/assets/pedals/processors/boss-gt100.png",
+      "scope": "user-designated-original-boss-effects-without-a-dedicated-real-equipment-reference",
+      "effectEligibilitySource": "future-user-maintained-github-list",
+      "isEffectEquivalenceClaim": false,
+      "applyOnlyAfterExplicitEffectList": true
+    }
   },
   "assets": [
     {
