@@ -1,0 +1,86 @@
+# Auditoria estática da Studio View e dos assets de runtime — 2026-12-14
+
+## Escopo
+
+- Repositório: `axisogai/GT1-Tone-Studio`.
+- Branch: `feature/pedal-color-coding`.
+- HEAD auditado: `73e934e43dcfee05e05cc9b17d0850d9e1f463bd`.
+- Auditoria somente de leitura sobre a árvore Git, manifestos, `StudioViewViewModel.cs`, `MainWindow.xaml` e `GT1.Editor.App.csproj`.
+- Não houve execução WPF, build local, alteração de preset ou comunicação com hardware.
+- Os arquivos `GRAPH_REPORT.md` e `graph.json` não foram encontrados na árvore recursiva desta branch.
+
+## Consistência do manifesto de equipamentos
+
+- `real-equipment-manifest.v1.json`: 42 registros de asset.
+- `packagedAssetIds`: 13 IDs.
+- Os 13 IDs apontam para registros existentes e os 13 `runtimePath` correspondentes existem na árvore Git.
+- Os arquivos runtime específicos confirmados incluem:
+  - `data/assets/pedals/boosters/rangemaster.png`
+  - `data/assets/pedals/boss/boss-ch1.png`
+  - `data/assets/pedals/rotary/leslie-145.png`
+  - `data/assets/pedals/processors/boss-gt100.png`
+  - os assets BOSS BF-3, CS-3, DS-1, NS-2, PH-3, RV-6, SL-20, TE-2, TR-2 e VB-2.
+- O projeto WPF inclui `../../data/assets/pedals/**/*.png` como conteúdo de runtime; portanto, os quatro arquivos específicos acima estão abrangidos pelo padrão de empacotamento.
+
+## Problema encontrado: fallbacks genéricos sem arquivos runtime
+
+`LoadPedalImage` ainda contém oito caminhos de fallback por cor. Nenhum dos oito arquivos existe atualmente na árvore `data/assets/pedals/` desta branch:
+
+- `colored/boss blue.png`
+- `colored/boss yellow.png`
+- `colored/boss orange.png`
+- `colored/boss pink.png`
+- `colored/boss purple.png`
+- `colored/boss black.png`
+- `neutral/BackgroundEraser_20261207_073945313.png`
+- `neutral/BackgroundEraser_20261207_073512031.png`
+
+O método verifica `File.Exists` antes de carregar a imagem e, nesses casos, retorna `null`. Assim, a projeção de cor/categoria continua disponível, mas o cartão fica sem miniatura genérica. Não há exceção esperada por esse caminho ausente.
+
+Esses nomes correspondem ao conjunto genérico antigo descrito em `generic-pedal-assets.v1.json`, mas os arquivos correspondentes não estão presentes no pacote desta branch. Os novos PNGs em `dev-assets/inbox/` não foram ligados ao runtime: ainda são material de entrada e precisam de auditoria própria. Não usar arquivos de inbox diretamente em runtime.
+
+## Layout da ilustração GT-100
+
+- A propriedade `IsGt100Illustration` é usada por um DataTrigger no cartão selecionado e por um DataTrigger nos cartões da lista.
+- Cartão selecionado: imagem de 146×82 dentro de uma coluna de 156 unidades.
+- Cartões da lista: imagem de 150×84 dentro de uma área interna de aproximadamente 170 unidades (cartão de 190 com padding 10).
+- As dimensões declaradas cabem nos respectivos contêineres, sem evidência estática de estouro horizontal.
+- Isso é uma verificação de medidas no XAML, não substitui renderização visual em WPF.
+
+## Mapeamentos específicos conferidos no código
+
+- OD/DS · Treble Boost → `boosters/rangemaster.png`.
+- FX1/FX2 · Chorus → `boss/boss-ch1.png`; a condição não atribui o CH-1 ao módulo dedicado `Chorus`.
+- ROTARY → `rotary/leslie-145.png`.
+- SUB DELAY e somente a lista aprovada pelo proprietário → `processors/boss-gt100.png`.
+- O helper do fallback GT-100 continua limitado aos nomes aprovados e aos módulos declarados. A associação de Compressor dedicado permanece sem IDs numéricos verificados.
+
+## Inventário do inbox e duplicatas exatas
+
+A árvore Git contém 134 PNGs em `dev-assets/inbox/`, totalizando 105.764.271 bytes. Esse número inclui material de várias etapas de upload; não deve ser interpretado como 134 imagens novas nem como 134 assets aprovados.
+
+Foram encontrados 130 Git blob SHA-1 distintos e quatro grupos de nomes com conteúdo binário idêntico:
+
+| Arquivos | SHA-1 do blob Git |
+|---|---|
+| `Marshall 1959 · entrada I vetorial.png` / `Marshall 1959 · entradas I+II vetorial.png` | `39618c4b0327dd9a7dcbbc3174ceff76bc208c16` |
+| `VOX AC-30TB · drive vetorial.png` / `VOX AC-30TB · lead vetorial.png` | `d014ae4ee5276478cb7441f5c9c10a2c9970f749` |
+| `Vox - Modded V847 vectorial.png` / `Vox V846.png` | `02b219871f08c5431685cfc637f30bc78b56e7f2` |
+| `boss eq7.png` / `boss ge7.png` | `b37fa17877cec4faea60dd4bb6177e109f043eec` |
+
+O SHA-1 aqui é o identificador do objeto blob Git, não um SHA-256 calculado separadamente. Nomes diferentes não devem ser tratados como artes distintas quando apontam para o mesmo blob.
+
+## CI e limites
+
+- O último CI confirmado como bem-sucedido continua sendo o run associado ao commit `bb510661000867f19b2ad8614047fea07907bdb9`.
+- Não foi localizado CI confirmado para os commits posteriores, incluindo `73e934e43dcfee05e05cc9b17d0850d9e1f463bd`.
+- Nenhum teste de renderização WPF foi executado nesta auditoria.
+- A integridade estrutural, os pixels, a distribuição do alpha, o recorte visual, as licenças e a procedência dos 134 PNGs do inbox não foram auditados em conjunto nesta etapa.
+
+## Próximas ações seguras
+
+1. Auditar o lote de PNGs de entrada antes de promover qualquer variante genérica.
+2. Selecionar as variantes genéricas por cor e quantidade visual de knobs sem associar modelos reais nem inferir quantidade de parâmetros GT-1.
+3. Restaurar os oito fallbacks antigos apenas quando houver cópias aprovadas, com hash e metadados verificados; caso contrário, manter a miniatura ausente em vez de apontar para arquivos inexistentes.
+4. Adicionar testes de regressão para seleção de imagem e layout quando a arquitetura de testes WPF estiver definida.
+5. Manter `main` intacta e o PR #1 em Draft, sem merge.
