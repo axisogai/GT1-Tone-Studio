@@ -298,16 +298,41 @@
                         </WrapPanel>
                     </StackPanel>
                     <Border DockPanel.Dock="Bottom" Background="#EEF2F6" CornerRadius="6" Padding="9" Margin="0,8,0,0">
-                        <StackPanel>
-                            <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.DisplayTitle, TargetNullValue='Nenhum módulo selecionado'}"
-                                       FontWeight="SemiBold" />
-                            <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}"
-                                       Margin="0,2,0,0" />
-                            <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ColorName, StringFormat='Classificação visual: {0}'}"
-                                       Foreground="#475569" />
-                            <TextBlock Text="Prévia baseada nos metadados do TSL. Parâmetros semânticos ainda não são exibidos nem editados nesta etapa."
-                                       TextWrapping="Wrap" Foreground="#475569" Margin="0,4,0,0" />
-                        </StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="76" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image Grid.Column="0"
+                                   Source="{Binding PresetImport.StudioView.SelectedBlock.PedalImage}"
+                                   Width="66" Height="78" Stretch="Uniform"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Margin="0,0,10,0">
+                                <Image.Style>
+                                    <Style TargetType="Image">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.IsAmplifier}" Value="True">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Image.Style>
+                            </Image>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.DisplayTitle, TargetNullValue='Nenhum módulo selecionado'}"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}"
+                                           Margin="0,2,0,0" />
+                                <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ColorName, StringFormat='Classificação visual: {0}'}"
+                                           Foreground="#475569" />
+                                <TextBlock Text="Prévia baseada nos metadados do TSL. Parâmetros semânticos ainda não são exibidos nem editados nesta etapa."
+                                           TextWrapping="Wrap" Foreground="#475569" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Grid>
                     </Border>
                     <ListBox ItemsSource="{Binding PresetImport.StudioView.Blocks}"
                              SelectedItem="{Binding PresetImport.StudioView.SelectedBlock, Mode=TwoWay}"
