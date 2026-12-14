@@ -114,6 +114,7 @@ public sealed class BossGt1EquivalenceItemViewModel
         };
         VisualAssetImage = LoadVisualAssetImage(item.VisualAssetFileName);
         VisualAssetFileName = item.VisualAssetFileName ?? "—";
+        InboxCandidateFileName = item.InboxCandidateFileName ?? "—";
     }
 
     public string Pedal { get; }
@@ -125,6 +126,7 @@ public sealed class BossGt1EquivalenceItemViewModel
     public string VisualAssetId { get; }
     public string VisualAssetStatus { get; }
     public string VisualAssetFileName { get; }
+    public string InboxCandidateFileName { get; }
     public ImageSource? VisualAssetImage { get; }
 
     private static ImageSource? LoadVisualAssetImage(string? fileName)
