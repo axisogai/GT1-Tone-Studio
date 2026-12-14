@@ -179,7 +179,7 @@ public sealed class StudioViewViewModel : ObservableObject
         return image;
     }
 
-    private static bool UsesGenericBossGt100Fallback(string module, string effectName)
+    internal static bool UsesGenericBossGt100Fallback(string module, string effectName)
     {
         var normalizedModule = new string(module
             .Where(char.IsLetterOrDigit)
@@ -279,5 +279,8 @@ public sealed class StudioBlockItemViewModel
     /// <summary>True for the dedicated SUB DELAY visual, rendered as a wide floor processor.</summary>
     public bool IsSubDelay =>
         string.Equals(EffectName, "SUB DELAY", StringComparison.OrdinalIgnoreCase);
+    /// <summary>True whenever this block displays the shared wide GT-100 processor illustration.</summary>
+    public bool IsGt100Illustration =>
+        IsSubDelay || StudioViewViewModel.UsesGenericBossGt100Fallback(Module, EffectName);
     public string DisplayTitle => $"{Module} · {EffectName}";
 }

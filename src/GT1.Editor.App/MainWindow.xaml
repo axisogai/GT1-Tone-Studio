@@ -318,7 +318,7 @@
                                             <Setter Property="Visibility" Value="Visible" />
                                             <Setter Property="RenderTransform"><Setter.Value><RotateTransform Angle="0" /></Setter.Value></Setter>
                                             <Style.Triggers>
-                                                <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.IsSubDelay}" Value="True">
+                                                <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.IsGt100Illustration}" Value="True">
                                                     <Setter Property="Width" Value="146" />
                                                     <Setter Property="Height" Value="82" />
                                                 </DataTrigger>
@@ -470,7 +470,7 @@
                                                     <Setter Property="Visibility" Value="Visible" />
                                                     <Setter Property="RenderTransform"><Setter.Value><RotateTransform Angle="0" /></Setter.Value></Setter>
                                                     <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsSubDelay}" Value="True">
+                                                        <DataTrigger Binding="{Binding IsGt100Illustration}" Value="True">
                                                         <Setter Property="Width" Value="150" />
                                                         <Setter Property="Height" Value="84" />
                                                     </DataTrigger>
