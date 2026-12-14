@@ -220,6 +220,13 @@ public sealed class StudioBlockItemViewModel
     public string CategoryKey { get; }
     public bool IsFallback { get; }
     public bool IsAmplifier { get; }
+    /// <summary>True for wah and GT-1 functions operated by an expression pedal.</summary>
+    public bool IsExpressionPedal =>
+        !IsAmplifier
+        && (Module.Contains("PEDAL FX", StringComparison.OrdinalIgnoreCase)
+            || Module.Contains("FOOT VOL", StringComparison.OrdinalIgnoreCase)
+            || EffectName.Contains("WAH", StringComparison.OrdinalIgnoreCase)
+            || EffectName.Contains("PEDAL BND", StringComparison.OrdinalIgnoreCase));
     /// <summary>True only for the Tape algorithm in the DELAY block; its knobs are illustrative.</summary>
     public bool IsTapeDelay =>
         string.Equals(Module, "Delay", StringComparison.OrdinalIgnoreCase)
