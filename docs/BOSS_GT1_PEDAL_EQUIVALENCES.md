@@ -24,6 +24,7 @@ Ela registra:
 - tipo de associação;
 - identificador de asset real, quando existe;
 - estado da imagem e candidatos que permanecem no inbox.
+- nome do arquivo candidato no inbox, exibido separadamente do asset de runtime e validado como nome simples de PNG.
 
 ## Distinções confirmadas pelo proprietário — 2026-12-13
 
