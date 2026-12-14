@@ -72,8 +72,8 @@ O SHA-1 aqui é o identificador do objeto blob Git, não um SHA-256 calculado se
 
 ## CI e limites
 
-- O último CI confirmado como bem-sucedido continua sendo o run associado ao commit `bb510661000867f19b2ad8614047fea07907bdb9`.
-- Não foi localizado CI confirmado para os commits posteriores, incluindo `73e934e43dcfee05e05cc9b17d0850d9e1f463bd`.
+- O commit `73e934e43dcfee05e05cc9b17d0850d9e1f463bd` tem CI confirmado como bem-sucedido: run `49358840937`, job `build-and-test`, etapas `Restore`, `Build` e `Test` concluídas com sucesso.
+- O commit documental desta auditoria não tem run associado; não houve alteração de código neste commit.
 - Nenhum teste de renderização WPF foi executado nesta auditoria.
 - A integridade estrutural, os pixels, a distribuição do alpha, o recorte visual, as licenças e a procedência dos 134 PNGs do inbox não foram auditados em conjunto nesta etapa.
 
