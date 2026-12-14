@@ -146,8 +146,8 @@ public sealed class StudioViewViewModel : ObservableObject
             string.Equals(module, "OD/DS", StringComparison.OrdinalIgnoreCase)
                 && string.Equals(effectName, "Treble Boost", StringComparison.OrdinalIgnoreCase)
                 ? Path.Combine("boosters", "rangemaster.png")
-            : string.Equals(module, "Chorus", StringComparison.OrdinalIgnoreCase)
-                && string.Equals(effectName, "CHORUS", StringComparison.OrdinalIgnoreCase)
+            : module is "FX1" or "FX2"
+                && string.Equals(effectName, "Chorus", StringComparison.OrdinalIgnoreCase)
                 ? Path.Combine("boss", "boss-ch1.png")
             : string.Equals(effectName, "ROTARY", StringComparison.OrdinalIgnoreCase)
                 ? Path.Combine("rotary", "leslie-145.png")

@@ -246,13 +246,14 @@
     {
       "pedal": "CH-1 Super Chorus",
       "gt1EffectName": "CHORUS",
-      "gt1Block": "CHORUS / FX1 / FX2",
+      "gt1Block": "FX1 / FX2",
       "category": "chorus",
-      "description": "Owner-selected BOSS CH-1 reference for the GT-1 CHORUS effect; the uploaded CH-1 image remains pending asset review.",
+      "description": "Owner-selected BOSS CH-1 reference for the Chorus algorithm in the GT-1 FX1/FX2 blocks; visual reference only, not a claim of circuit or sonic equivalence.",
       "associationType": "userReference",
-      "visualAssetId": null,
-      "visualAssetStatus": "inbox-only; visual review pending",
-      "inboxCandidateFileName": "Boss ch1.png"
+      "visualAssetId": "real-boss-ch1-chorus-illustration",
+      "visualAssetStatus": "user-approved-illustrative",
+      "inboxCandidateFileName": "Boss ch1.png",
+      "visualAssetFileName": "boss-ch1.png"
     },
     {
       "pedal": "DC-2 Dimension C",
