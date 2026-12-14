@@ -149,7 +149,7 @@ public sealed class StudioViewViewModel : ObservableObject
             : string.Equals(effectName, "ROTARY", StringComparison.OrdinalIgnoreCase)
                 ? Path.Combine("rotary", "leslie-145.png")
                 : string.Equals(effectName, "SUB DELAY", StringComparison.OrdinalIgnoreCase)
-                    || UsesGenericBossGt100Fallback(effectName)
+                    || UsesGenericBossGt100Fallback(module, effectName)
                     ? Path.Combine("processors", "boss-gt100.png")
             : color.CategoryKey switch
         {
@@ -176,22 +176,38 @@ public sealed class StudioViewViewModel : ObservableObject
         return image;
     }
 
-    private static bool UsesGenericBossGt100Fallback(string effectName)
+    private static bool UsesGenericBossGt100Fallback(string module, string effectName)
     {
-        var normalized = new string(effectName
+        var normalizedModule = new string(module
+            .Where(char.IsLetterOrDigit)
+            .Select(char.ToUpperInvariant)
+            .ToArray());
+        var normalizedEffect = new string(effectName
             .Where(char.IsLetterOrDigit)
             .Select(char.ToUpperInvariant)
             .ToArray());
 
-        return normalized is
-            "HIBAND" or "HIGHBAND" or
-            "LIGHT" or
-            "FAT" or
-            "MILD" or "MILDN" or
-            "STEREO" or
-            "TONEMODIFY" or
-            "GUITARSIM" or
-            "AGUITARSIM" or "ACGTRSIM" or "ACOUSTICSIM" or "ACOUSTICGUITARSIM";
+        // Keep the approved illustration list constrained to its declared GT-1 blocks.
+        // The dedicated Compressor block still needs verified type IDs before its
+        // numeric TSL values can be translated into these display names.
+        if (normalizedModule == "COMPRESSOR")
+        {
+            return normalizedEffect is
+                "HIBAND" or "HIGHBAND" or
+                "LIGHT" or "FAT" or
+                "MILD" or "MILDN" or "STEREO";
+        }
+
+        if (normalizedModule is "FX1" or "FX2")
+        {
+            return normalizedEffect is
+                "TONEMODIFY" or
+                "GUITARSIM" or
+                "AGUITARSIM" or "ACGTRSIM" or
+                "ACOUSTICSIM" or "ACOUSTICGUITARSIM";
+        }
+
+        return false;
     }
 
     private static string NormalizeId(string value) =>
