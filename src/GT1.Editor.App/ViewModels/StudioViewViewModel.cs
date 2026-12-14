@@ -134,15 +134,17 @@ public sealed class StudioViewViewModel : ObservableObject
                 : PedalColorResolver.Resolve(definition);
         }
 
-        return new StudioBlockItemViewModel(effect, color, isAmplifier, LoadPedalImage(color, isAmplifier));
+        return new StudioBlockItemViewModel(effect, color, isAmplifier, LoadPedalImage(color, isAmplifier, effect.EffectName));
     }
 
-    private static ImageSource? LoadPedalImage(PedalColorPresentation color, bool isAmplifier)
+    private static ImageSource? LoadPedalImage(PedalColorPresentation color, bool isAmplifier, string effectName)
     {
         if (isAmplifier)
             return null;
 
-        var relativePath = color.CategoryKey switch
+        var relativePath = string.Equals(effectName, "ROTARY", StringComparison.OrdinalIgnoreCase)
+            ? Path.Combine("rotary", "leslie-145.png")
+            : color.CategoryKey switch
         {
             "modulation" => Path.Combine("colored", "boss blue.png"),
             "overdrive" => Path.Combine("colored", "boss yellow.png"),
