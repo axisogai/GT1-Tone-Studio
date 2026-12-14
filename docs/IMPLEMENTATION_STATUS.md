@@ -235,3 +235,12 @@ This section supersedes older status statements below when they conflict. The hi
 - A aba BOSS ↔ GT-1 agora carrega a imagem selecionada com `BitmapImage`, valida o nome de arquivo, usa carregamento `OnLoad` e mantém mensagem de fallback quando a imagem está ausente ou não pode ser decodificada.
 - Os dez PNGs foram aprovados apenas como ilustrações de catálogo. Os WebP preexistentes permanecem `unreviewed`; nenhum asset genérico foi removido e a Studio View continua usando seus próprios visuais genéricos.
 - CI para os commits de assets/documentação está sendo executado; o CI da alteração de código e XAML ainda precisa concluir. Nenhum teste manual do aplicativo foi realizado nesta sessão.
+
+
+## Studio View — selected equipment thumbnail and Tape Delay controls (2026-12-14)
+
+- The selected-block details panel now shows the selected module's generic equipment thumbnail alongside its name and visual classification. Amplifier blocks intentionally omit pedal artwork.
+- The DELAY block's TAPE algorithm now exposes a dedicated illustrative control row: TIME, FEEDBACK, HIGH CUT, and E.LEVEL. The knobs are separate visual elements, shown only for Tape Delay.
+- These controls are explicitly presentation-only: they do not read, alter, or write preset parameter values. The TSL semantic parameter decoding/editing work remains separate and pending.
+- Implementation commits: 2e706735 (selected thumbnail), 28dbcaa2 (Tape Delay control classification and visuals), and 7c6ea5b4 (visibility trigger correction).
+- CI has not yet reported a run for the latest branch head; Restore, Build, Test, and in-app visual review remain unverified for these changes.
