@@ -917,7 +917,8 @@
       "alphaPartial": null,
       "gt1EffectMapping": "OD/DS · OCT FUZZ",
       "auditStatus": "png-header-audited",
-      "approvalStatus": "approved"
+      "approvalStatus": "approved",
+      "runtimePath": "data/assets/pedals/fuzz/tycobrahe-octavia.png"
     }
   ],
   "packagedAssetIds": [
