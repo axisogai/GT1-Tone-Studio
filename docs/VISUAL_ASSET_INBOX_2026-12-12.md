@@ -55,12 +55,13 @@ A separate image was added to the inbox after the 2026-12-12 generic-pedal batch
 
 | File | Size | PNG dimensions | PNG format | Visual identification | Status |
 | --- | ---: | ---: | --- | --- | --- |
-| `boss stack 4x2.png` | 1,800,283 bytes | 938 × 1336 | RGBA, 8-bit | Front-facing BOSS amplifier head above a large speaker cabinet | Inbox-only; technical audit pending |
+| `boss stack 4x2.png` | 1,800,283 bytes | 938 × 1336 | RGBA, 8-bit | Front-facing BOSS amplifier head above a large speaker cabinet | Runtime package; approved for two PREAMP models |
 
 - Repository path: `dev-assets/inbox/boss stack 4x2.png`
 - Git blob: `67359fa46c322fff75e21e02b92234bcf1a76274`
 - The image was visually inspected. It depicts an amplifier stack, not a stompbox or pedalboard.
 - The filename's “4x2” wording is retained as source naming only; the speaker configuration is not inferred from the grille.
-- The PNG IHDR metadata was read for dimensions, bit depth and color type. Full chunk/CRC validation, alpha pixel histogram, visible-bound review, SHA-256, duplicate detection and provenance review have not been completed.
-- Do not add it to the real-equipment runtime manifest or bind it to an amplifier model/effect until the technical audit and owner approval are complete.
-- Preserve the original bytes and filename. No conversion, crop, recolor or runtime packaging was performed.
+- PNG structure was checked: signature and IHDR are valid; all IHDR/pHYs/cHRM/IDAT/IEND chunk CRCs pass. Dimensions are 938 × 1336, RGBA 8-bit, non-interlaced; SHA-256 is `8026de418841219924947c7479c02bfe3e99e5d4798cadb52f07a815110f23ef`.
+- Pixel-level alpha histogram, visible-bound review and provenance review remain pending; the source remains unchanged.
+- The owner approved this image as an illustrative reference only for PREAMP models `Stack Crunch` and `HiGain Stack`. A runtime copy is registered as `real-boss-stack-4x2-amplifier` at `data/assets/amplifiers/boss-stack-4x2.png`.
+- No other amplifier model is mapped to this image. The image is not evidence of circuit/model emulation.

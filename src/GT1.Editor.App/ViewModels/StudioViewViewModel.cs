@@ -221,7 +221,7 @@ public sealed class StudioViewViewModel : ObservableObject
     private static ImageSource? LoadPedalImage(PedalColorPresentation color, bool isAmplifier, string module, string effectName)
     {
         if (isAmplifier)
-            return null;
+            return LoadAmplifierImage(effectName);
 
         var relativePath =
             string.Equals(module, "OD/DS", StringComparison.OrdinalIgnoreCase)
@@ -251,6 +251,21 @@ public sealed class StudioViewViewModel : ObservableObject
         };
 
         var path = Path.Combine(AppContext.BaseDirectory, "data", "assets", "pedals", relativePath);
+        return LoadImage(path);
+    }
+
+    private static ImageSource? LoadAmplifierImage(string effectName)
+    {
+        var fileName = AmplifierIllustrationResolver.ResolveFileName(effectName);
+        if (fileName is null)
+            return null;
+
+        var path = Path.Combine(AppContext.BaseDirectory, "data", "assets", "amplifiers", fileName);
+        return LoadImage(path);
+    }
+
+    private static ImageSource? LoadImage(string path)
+    {
         if (!File.Exists(path))
             return null;
 

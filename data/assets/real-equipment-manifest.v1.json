@@ -8,10 +8,10 @@
     "originalsMustRemainUnmodified": true
   },
   "summary": {
-    "totalAssets": 43,
-    "uniqueAssets": 42,
+    "totalAssets": 44,
+    "uniqueAssets": 43,
     "duplicateFilesExcluded": 1,
-    "amplifiers": 15,
+    "amplifiers": 16,
     "pedalsAndProcessors": 27,
     "rackProcessors": 1
   },
@@ -919,6 +919,26 @@
       "auditStatus": "png-header-audited",
       "approvalStatus": "approved",
       "runtimePath": "data/assets/pedals/fuzz/tycobrahe-octavia.png"
+    },
+    {
+      "id": "real-boss-stack-4x2-amplifier",
+      "fileName": "boss stack 4x2.png",
+      "sourcePath": "dev-assets/inbox/boss stack 4x2.png",
+      "category": "amplifier",
+      "format": "png",
+      "view": "front",
+      "dimensions": [
+        938,
+        1336
+      ],
+      "fileBytes": 1800283,
+      "sha256": "8026de418841219924947c7479c02bfe3e99e5d4798cadb52f07a815110f23ef",
+      "hasAlpha": true,
+      "alphaPartial": null,
+      "gt1EffectMapping": "PREAMP · Stack Crunch / HiGain Stack",
+      "auditStatus": "png-chunk-crc-and-sha256-audited; alpha-pixel-review-pending",
+      "approvalStatus": "approved",
+      "runtimePath": "data/assets/amplifiers/boss-stack-4x2.png"
     }
   ],
   "packagedAssetIds": [
@@ -935,6 +955,7 @@
     "real-boss-gt100-sub-delay-illustration",
     "real-treble-boost-rangemaster",
     "real-boss-ch1-chorus-illustration",
-    "real-tycobrahe-octavia"
+    "real-tycobrahe-octavia",
+    "real-boss-stack-4x2-amplifier"
   ]
 }

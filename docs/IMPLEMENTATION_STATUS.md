@@ -1,20 +1,14 @@
-# Current verified snapshot — 2026-12-13
+# Current verified snapshot — 2026-12-15
 
-This section supersedes older status statements below when they conflict. Historical implementation notes are retained as a development record.
+This section supersedes older status statements below when they conflict.
 
 ## Latest repository state
 - Working branch: `feature/pedal-color-coding`; PR #1 remains open and Draft, targeting `main`. No merge or change to `main` has been performed.
-- The PR branch now includes the BOSS-to-GT-1 equivalence lookup catalog and its WPF read-only view. The structured catalog contains 34 entries.
-- Owner-confirmed distinctions are explicit: BOSS PS-5 → `PITCH SHIFTER`; BOSS PS-6 → `HARMONIST`; BOSS CH-1 → `CHORUS`.
-- For the Roland RE-201 Space Echo reference, the owner selected the uploaded Roland RE-101 Space Echo illustration as the visual stand-in. This is a visual-reference choice, not a claim that RE-101 and RE-201 are the same model.
-- BOSS CS-3 remains the illustrative reference for `BOSS COMP`; its approved illustrative PNG is already in the branch runtime asset set.
-- The new PS-5, PS-6, CH-1 and RE-101 image candidates remain in `dev-assets/inbox/`. They are recorded as inbox-only and are not loaded by the application.
-- The 2026-12-13 intake audit covers 14 newly uploaded PNGs and the owner-provided XLSX workbook. The workbook contents have not yet been extracted and cross-checked. The new image binaries still require pixel/alpha and visual-quality review before runtime promotion.
-- Ten separate BOSS illustrations (BF-3, CS-3, DS-1, NS-2, PH-3, RV-6, SL-20, TE-2, TR-2 and VB-2) have candidate/runtime copies for illustrative catalog preview. Their documented review is limited to visible identity and PNG header metadata; alpha pixel bounds and edge-quality review remain outstanding.
-- Latest recorded CI success before the two equivalence documentation/catalog commits: workflow run #274 for commit `165ad1767cb500a411c5106614878f60f4905a81`. No CI result is recorded yet for the subsequent catalog/documentation commits `bdc15dfa` and `43b46c15`.
-- The equivalence detail panel now displays each pending inbox image filename separately from the runtime asset filename. The Core record and JSON loader carry `inboxCandidateFileName`; the loader rejects path separators, traversal names and non-PNG extensions. Unit tests cover loading and traversal rejection.
-- Latest code commit: `2a105eee7a3eaf30ffd6952df9a3d815073e088e`. A workflow run is not yet recorded for this commit; the last known CI success remains run #274 on the earlier baseline.
-- No preset bytes, hardware, or device memory are modified. No hardware connection or write operation is part of this work.
+- The BOSS stack illustration `boss stack 4x2.png` is packaged at `data/assets/amplifiers/boss-stack-4x2.png` and registered as `real-boss-stack-4x2-amplifier`.
+- Owner-approved illustrative mapping is restricted to PREAMP models `Stack Crunch` and `HiGain Stack`. Other amplifier models retain no image unless separately approved.
+- Studio View uses the same stack image in the selected-module preview and the module cards. The image is presentation-only; it does not assert a hardware/model emulation or change preset data.
+- PNG signature, IHDR, all chunk CRCs and SHA-256 were verified. Dimensions: 938 × 1336; RGBA, 8-bit; file size: 1,800,283 bytes; SHA-256: `8026de418841219924947c7479c02bfe3e99e5d4798cadb52f07a815110f23ef`. Pixel-level alpha histogram, visible-bound review and provenance review remain pending.
+- CI validation for this implementation commit is pending. No preset bytes, hardware, or device memory are modified; no hardware connection or write operation is part of this work.
 
 ---
 
