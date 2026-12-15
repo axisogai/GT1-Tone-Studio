@@ -1,0 +1,60 @@
+name: Windows Preview Package
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish-preview:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore GT1-Tone-Studio.sln
+
+      - name: Build
+        run: dotnet build GT1-Tone-Studio.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test GT1-Tone-Studio.sln --configuration Release --no-build --logger "console;verbosity=normal"
+
+      - name: Publish self-contained Windows x64 app
+        run: dotnet publish .\src\GT1.Editor.App\GT1.Editor.App.csproj --configuration Release --runtime win-x64 --self-contained true --output .\publish\GT1-Tone-Studio
+
+      - name: Add package instructions
+        shell: pwsh
+        run: |
+          @'
+          GT1 Tone Studio - Windows Preview
+
+          1. Extract this ZIP to a folder.
+          2. Run GT1-Tone-Studio.exe.
+
+          This is a development preview. Some editing, protocol and hardware features
+          are not yet implemented or validated. The package does not write to the GT-1.
+          '@ | Set-Content .\publish\LEIA-ME.txt -Encoding UTF8
+
+      - name: Create ZIP
+        shell: pwsh
+        run: Compress-Archive -Path .\publish\GT1-Tone-Studio, .\publish\LEIA-ME.txt -DestinationPath .\GT1-Tone-Studio-Windows-x64-preview.zip -Force
+
+      - name: Upload downloadable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: GT1-Tone-Studio-Windows-x64-preview
+          path: GT1-Tone-Studio-Windows-x64-preview.zip
+          if-no-files-found: error
+          retention-days: 30
