@@ -907,13 +907,16 @@
       "category": "pedal-or-processor",
       "format": "png",
       "view": "unverified",
-      "dimensions": null,
+      "dimensions": [
+        896,
+        1200
+      ],
       "fileBytes": 986083,
       "sha256": null,
-      "hasAlpha": null,
+      "hasAlpha": true,
       "alphaPartial": null,
       "gt1EffectMapping": "OD/DS · OCT FUZZ",
-      "auditStatus": "metadata-pending",
+      "auditStatus": "png-header-audited",
       "approvalStatus": "approved"
     }
   ],

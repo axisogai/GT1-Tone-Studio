@@ -244,3 +244,11 @@ This section supersedes older status statements below when they conflict. The hi
 - These controls are explicitly presentation-only: they do not read, alter, or write preset parameter values. The TSL semantic parameter decoding/editing work remains separate and pending.
 - Implementation commits: 2e706735 (selected thumbnail), 28dbcaa2 (Tape Delay control classification and visuals), and 7c6ea5b4 (visibility trigger correction).
 - CI has not yet reported a run for the latest branch head; Restore, Build, Test, and in-app visual review remain unverified for these changes.
+
+## Tycobrahe Octavia — integração visual no Studio View — 2026-12-15
+
+- A imagem original `dev-assets/inbox/Tycobrahe - Octavia vectorial.png` foi preservada e uma cópia de runtime foi instalada em `data/assets/pedals/fuzz/tycobrahe-octavia.png`.
+- O Studio View seleciona essa imagem especificamente para `OD/DS → OCT FUZZ`; a regra não altera parâmetros, som, algoritmo nem dados do preset.
+- O manifesto registra dimensões verificadas de 896 × 1200 px, PNG RGBA de 8 bits e presença de canal alfa. A auditoria limita-se ao cabeçalho PNG; percentual de transparência/alpha parcial e SHA-256 permanecem pendentes.
+- O ID `real-tycobrahe-octavia` consta no conjunto de assets empacotados. CI do commit `4ac7b5e` concluiu Setup .NET 10, Restore, Build e Test com sucesso.
+- A associação é visual/ilustrativa e aprovada pelo usuário. Nenhum equipamento foi conectado e nenhum preset foi lido ou escrito nesta etapa.
