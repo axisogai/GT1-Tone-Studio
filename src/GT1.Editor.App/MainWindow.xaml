@@ -4,6 +4,24 @@
         Title="GT-1 Tone Studio" Height="760" Width="1180"
         MinHeight="620" MinWidth="900"
         WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <FontFamily x:Key="PedalLabelFont">pack://application:,,,/Assets/Fonts/#Outfit</FontFamily>
+        <Style x:Key="GenericPedalNameStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontFamily" Value="{StaticResource PedalLabelFont}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style x:Key="GenericPedalModelCodeStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontFamily" Value="{StaticResource PedalLabelFont}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+    </Window.Resources>
     <DockPanel Margin="16">
         <Border DockPanel.Dock="Top" Padding="12" Margin="0,0,0,12"
                 Background="#202936" CornerRadius="8">
@@ -228,6 +246,310 @@
                         </ItemsControl>
                     </StackPanel>
                 </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Studio View">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <TextBlock Text="Visão visual do LiveSet" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="Selecione um patch para visualizar os módulos reconhecidos. As cores vêm exclusivamente das categorias explícitas do catálogo; itens sem classificação permanecem pretos." TextWrapping="Wrap" Margin="0,4,0,8" />
+                        <ComboBox ItemsSource="{Binding PresetImport.StudioView.Patches}"
+                                  SelectedItem="{Binding PresetImport.StudioView.SelectedPatch, Mode=TwoWay}"
+                                  DisplayMemberPath="DisplayLabel" MinWidth="260"
+                                  HorizontalAlignment="Left" />
+                        <TextBlock Text="{Binding PresetImport.StudioView.StatusMessage}"
+                                   TextWrapping="Wrap" Foreground="#475569" Margin="0,6,0,4" />
+                        <WrapPanel Margin="0,4,0,0">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#2878D0" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Modulações" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#F2C230" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Overdrive" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#E87524" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Distorção" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#36A852" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Phaser" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#E879B9" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Delay" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#8054C7" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Flanger" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#F5F5F5" BorderBrush="#64748B" BorderThickness="1" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Booster" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#202124" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Outros / não classificados" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,4">
+                                <Border Width="13" Height="13" Background="#3A4654" CornerRadius="3" Margin="0,0,5,0" />
+                                <TextBlock Text="Amplificador (área separada)" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </WrapPanel>
+                    </StackPanel>
+                    <Border DockPanel.Dock="Bottom" Background="#EEF2F6" CornerRadius="6" Padding="9" Margin="0,8,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="156" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Image Grid.Column="0"
+                                       Source="{Binding PresetImport.StudioView.SelectedBlock.PedalImage}"
+                                       Width="66" Height="78" Stretch="Uniform"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Margin="0,0,10,0" RenderTransformOrigin="0.5,0.9">
+                                    <Image.Style>
+                                        <Style TargetType="Image">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                            <Setter Property="RenderTransform"><Setter.Value><RotateTransform Angle="0" /></Setter.Value></Setter>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.IsGt100Illustration}" Value="True">
+                                                    <Setter Property="Width" Value="146" />
+                                                    <Setter Property="Height" Value="82" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.IsExpressionPedal}" Value="True">
+                                                    <DataTrigger.EnterActions>
+                                                        <BeginStoryboard x:Name="SelectedExpressionPedalMotion">
+                                                            <Storyboard AutoReverse="True" RepeatBehavior="Forever">
+                                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                                                 From="-7" To="7" Duration="0:0:0.7" />
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </DataTrigger.EnterActions>
+                                                    <DataTrigger.ExitActions><StopStoryboard BeginStoryboardName="SelectedExpressionPedalMotion" /></DataTrigger.ExitActions>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.IsAmplifier}" Value="True">
+                                                    <Setter Property="Width" Value="88" />
+                                                    <Setter Property="Height" Value="126" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.PedalImage}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Image.Style>
+                                </Image>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.DisplayTitle, TargetNullValue='Nenhum módulo selecionado'}"
+                                               FontWeight="SemiBold" />
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,2,0,0">
+                                        <Ellipse Width="11" Height="11" Stroke="#334155" StrokeThickness="1"
+                                                 Margin="0,0,6,0">
+                                            <Ellipse.Style>
+                                                <Style TargetType="Ellipse">
+                                                    <Setter Property="Fill" Value="#94A3B8" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}" Value="Ligado">
+                                                            <Setter Property="Fill" Value="#22C55E" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}" Value="Desligado">
+                                                            <Setter Property="Fill" Value="#64748B" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}" Value="Não identificado">
+                                                            <Setter Property="Fill" Value="#F59E0B" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Ellipse.Style>
+                                        </Ellipse>
+                                        <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ActivationState}" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ColorName, StringFormat='Classificação visual: {0}'}"
+                                               Foreground="#475569" />
+                                    <TextBlock Text="Prévia baseada nos metadados do TSL. Parâmetros semânticos ainda não são exibidos nem editados nesta etapa."
+                                               TextWrapping="Wrap" Foreground="#475569" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Grid.Row="1" Margin="4,10,4,0">
+                                <TextBlock Text="CAMPOS TSL DO MÓDULO · LEITURA BRUTA"
+                                           FontSize="10" FontWeight="SemiBold" Foreground="#64748B"
+                                           Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ParameterStatus}"
+                                           FontSize="10" Foreground="#64748B" TextWrapping="Wrap"
+                                           Margin="0,0,0,6" />
+                                <DataGrid ItemsSource="{Binding PresetImport.StudioView.SelectedBlock.Parameters}"
+                                          IsReadOnly="True" AutoGenerateColumns="False"
+                                          CanUserAddRows="False" CanUserDeleteRows="False"
+                                          HeadersVisibility="Column" MinHeight="80" MaxHeight="190"
+                                          ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Chave TSL" Binding="{Binding Key}" Width="2*" />
+                                        <DataGridTextColumn Header="Tipo JSON" Binding="{Binding ValueKind}" Width="Auto" />
+                                        <DataGridTextColumn Header="Valor bruto" Binding="{Binding RawValue}" Width="*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <TextBlock Text="Em FX1/FX2, são exibidas apenas as chaves catalogadas para o algoritmo selecionado, mais o seletor do bloco. Nos módulos dedicados, a lista ainda é um inventário por prefixo. Valores brutos; unidades, enums e posições dos knobs não são inferidos."
+                                           FontSize="10" Foreground="#64748B" TextWrapping="Wrap"
+                                           Margin="0,5,0,0" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <ListBox ItemsSource="{Binding PresetImport.StudioView.Blocks}"
+                             SelectedItem="{Binding PresetImport.StudioView.SelectedBlock, Mode=TwoWay}"
+                             BorderThickness="0" Background="Transparent"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="4" />
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="190" MinHeight="176" Background="#202936"
+                                        BorderBrush="#475569" BorderThickness="1" CornerRadius="9" Padding="10">
+                                    <StackPanel>
+                                        <Image Source="{Binding PedalImage}" Width="76" Height="92"
+                                               Stretch="Uniform" HorizontalAlignment="Center" Margin="0,0,0,5"
+                                               RenderTransformOrigin="0.5,0.9">
+                                            <Image.Style>
+                                                <Style TargetType="Image">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                    <Setter Property="RenderTransform"><Setter.Value><RotateTransform Angle="0" /></Setter.Value></Setter>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsGt100Illustration}" Value="True">
+                                                        <Setter Property="Width" Value="150" />
+                                                        <Setter Property="Height" Value="84" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsExpressionPedal}" Value="True">
+                                                            <DataTrigger.EnterActions>
+                                                                <BeginStoryboard x:Name="CardExpressionPedalMotion">
+                                                                    <Storyboard AutoReverse="True" RepeatBehavior="Forever">
+                                                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                                                         From="-7" To="7" Duration="0:0:0.7" />
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </DataTrigger.EnterActions>
+                                                            <DataTrigger.ExitActions><StopStoryboard BeginStoryboardName="CardExpressionPedalMotion" /></DataTrigger.ExitActions>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsAmplifier}" Value="True">
+                                                            <Setter Property="Width" Value="84" />
+                                                            <Setter Property="Height" Value="120" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding PedalImage}" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Image.Style>
+                                        </Image>
+                                        <Border Height="9" Background="{Binding ColorHex}" CornerRadius="4" Margin="0,0,0,8" />
+                                        <TextBlock Text="{Binding Module}" Foreground="#CBD5E1" FontSize="11" />
+                                        <TextBlock Text="{Binding EffectName}" Style="{StaticResource GenericPedalNameStyle}"
+                                                   Margin="0,3,0,6" />
+                                        <TextBlock Text="{Binding ActivationState}" Foreground="#E2E8F0" />
+                                        <TextBlock Text="{Binding ColorName}" Foreground="#94A3B8" FontSize="11" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="Pedais BOSS ↔ GT-1">
+                <DockPanel Margin="10">
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <TextBlock Text="{Binding BossGt1Equivalences.Title}" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="Consulte o pedal de referência, o nome correspondente no visor da GT-1 e o bloco em que o efeito aparece. As associações preservam a referência fornecida e distinguem correspondência funcional de nome coincidente."
+                                   TextWrapping="Wrap" Margin="0,4,0,8" />
+                        <TextBox Text="{Binding BossGt1Equivalences.SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="Pesquisar pedal, efeito, bloco ou categoria" />
+                        <TextBlock Text="{Binding BossGt1Equivalences.StatusMessage}" TextWrapping="Wrap"
+                                   Foreground="#475569" Margin="0,6,0,0" />
+                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="3*" />
+                        </Grid.ColumnDefinitions>
+                        <DataGrid Grid.Column="0" ItemsSource="{Binding BossGt1Equivalences.Entries}"
+                                  SelectedItem="{Binding BossGt1Equivalences.SelectedEntry, Mode=TwoWay}"
+                                  IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False"
+                                  CanUserDeleteRows="False" HeadersVisibility="Column">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Pedal BOSS / referência" Binding="{Binding Pedal}" Width="*" />
+                                <DataGridTextColumn Header="Efeito na GT-1" Binding="{Binding Gt1EffectName}" Width="*" />
+                                <DataGridTextColumn Header="Bloco" Binding="{Binding Gt1Block}" Width="105" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <Border Grid.Column="1" Margin="10,0,0,0" Padding="14"
+                                Background="#F1F5F9" CornerRadius="6">
+                            <StackPanel>
+                                <Image Source="{Binding BossGt1Equivalences.SelectedEntry.VisualAssetImage}"
+                                       Width="190" Height="210" Stretch="Uniform"
+                                       HorizontalAlignment="Center" Margin="0,0,0,10">
+                                    <Image.Style>
+                                        <Style TargetType="Image">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding BossGt1Equivalences.SelectedEntry.VisualAssetImage}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Image.Style>
+                                </Image>
+                                <TextBlock Text="Imagem indisponível; mantenha a representação genérica."
+                                           TextWrapping="Wrap" Foreground="#64748B" Margin="0,0,0,8">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding BossGt1Equivalences.SelectedEntry.VisualAssetImage}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.Pedal, TargetNullValue='Selecione um pedal'}"
+                                           FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock Text="Nome na GT-1" FontWeight="SemiBold" Margin="0,14,0,2" />
+                                <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.Gt1EffectName}"
+                                           FontSize="16" TextWrapping="Wrap" />
+                                <TextBlock Text="Bloco / categoria" FontWeight="SemiBold" Margin="0,10,0,2" />
+                                <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.Gt1Block}" />
+                                <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.Category}" Foreground="#475569" />
+                                <TextBlock Text="Característica" FontWeight="SemiBold" Margin="0,10,0,2" />
+                                <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.Description}" TextWrapping="Wrap" />
+                                <TextBlock Text="Tipo de associação" FontWeight="SemiBold" Margin="0,10,0,2" />
+                                <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.AssociationType}" />
+                                <TextBlock Text="Imagem relacionada" FontWeight="SemiBold" Margin="0,10,0,2" />
+                                <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.VisualAssetId}" />
+                                <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.VisualAssetStatus}"
+                                           Foreground="#64748B" TextWrapping="Wrap" />
+                                <TextBlock Text="Candidato no inbox" FontWeight="SemiBold" Margin="0,8,0,2" />
+                                <TextBlock Text="{Binding BossGt1Equivalences.SelectedEntry.InboxCandidateFileName}"
+                                           Foreground="#64748B" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </DockPanel>
             </TabItem>
             <TabItem Header="Catálogo técnico">
                 <DockPanel Margin="8">

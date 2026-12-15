@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using GT1.Editor.Presets.Parsing;
 using Xunit;
 
@@ -361,6 +362,68 @@ public sealed class Gt1TslParserTests
         Assert.NotNull(result.TslMetadata);
         Assert.Equal(new[] { "One", "Two", "Three" }, result.TslMetadata.Patches.Select(p => p.Name));
         Assert.Equal(new[] { "U01", "U02", "U03" }, result.TslMetadata.Patches.Select(p => p.PatchNumber));
+    }
+
+
+    [Fact]
+    public void Parse_PreservesRawTslParameterNamesKindsAndValues()
+    {
+        const string json = """
+        {
+          "device": "GT-1",
+          "patchList": [
+            { "params": {
+              "delay_on_off": 1,
+              "delay_type": 4,
+              "delay_delay_time_h": 7,
+              "delay_delay_time_l": 208,
+              "delay_f_back": 42,
+              "delay_high_cut": "FLAT",
+              "delay_effect_level": 96,
+              "custom_flag": true,
+              "custom_payload": [1, "two"]
+            } }
+          ]
+        }
+        """;
+        var bytes = Encoding.UTF8.GetBytes(json);
+
+        var result = _parser.Parse(bytes);
+
+        var patch = Assert.Single(result.TslMetadata!.Patches);
+        var parameters = patch.Parameters.ToDictionary(parameter => parameter.Name);
+        Assert.Equal(JsonValueKind.Number, parameters["delay_delay_time_h"].ValueKind);
+        Assert.Equal("7", parameters["delay_delay_time_h"].RawJson);
+        Assert.Equal(JsonValueKind.Number, parameters["delay_delay_time_l"].ValueKind);
+        Assert.Equal("208", parameters["delay_delay_time_l"].RawJson);
+        Assert.Equal("42", parameters["delay_f_back"].RawJson);
+        Assert.Equal(JsonValueKind.String, parameters["delay_high_cut"].ValueKind);
+        Assert.Equal("\"FLAT\"", parameters["delay_high_cut"].RawJson);
+        Assert.Equal("96", parameters["delay_effect_level"].RawJson);
+        Assert.Equal(JsonValueKind.True, parameters["custom_flag"].ValueKind);
+        Assert.Equal("true", parameters["custom_flag"].RawJson);
+        Assert.Equal(JsonValueKind.Array, parameters["custom_payload"].ValueKind);
+        Assert.Equal("[1, \"two\"]", parameters["custom_payload"].RawJson);
+        Assert.Equal(bytes, result.Document.SourceBytes.ToArray());
+        Assert.Equal(bytes, result.Document.UnparsedRecords[0].Bytes.ToArray());
+    }
+
+    [Fact]
+    public void Parse_ReturnsEmptyRawParameterListWhenParamsAreMissingOrNotAnObject()
+    {
+        const string json = """
+        {
+          "device": "GT-1",
+          "patchList": [
+            { "name": "Missing params" },
+            { "name": "Null params", "params": null }
+          ]
+        }
+        """;
+
+        var result = _parser.Parse(Encoding.UTF8.GetBytes(json));
+
+        Assert.All(result.TslMetadata!.Patches, patch => Assert.Empty(patch.Parameters));
     }
 
     [Theory]

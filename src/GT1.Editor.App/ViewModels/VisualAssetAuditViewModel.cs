@@ -35,7 +35,7 @@ public sealed class VisualAssetAuditViewModel : ObservableObject
 {
     private string _assetDirectory = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "GT1");
-    private string _statusMessage = "Selecione a pasta local que contém os 38 PNGs e execute a auditoria.";
+    private string _statusMessage = "Selecione a pasta local que contém os 39 PNGs e execute a auditoria.";
     private bool _isBusy;
     private string _summary = "Auditoria ainda não executada.";
 

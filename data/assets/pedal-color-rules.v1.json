@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "GT1-Tone-Studio",
+  "purpose": "Shared presentation-only color classification for generic pedal visuals",
+  "sourceOfTruth": "selectedGt1Effect.category",
+  "applyTo": [
+    "signal-chain",
+    "studio-view"
+  ],
+  "policy": {
+    "domainStateIsAuthoritative": true,
+    "colorIsPresentationOnly": true,
+    "neverInferGt1EffectFromAssetName": true,
+    "unknownCategoryUsesDefault": true,
+    "originalAssetsAreImmutable": true,
+    "colorIsNotOnlyStateIndicator": true
+  },
+  "precedence": [
+    "phaser",
+    "flanger",
+    "overdrive",
+    "distortion",
+    "delay",
+    "booster",
+    "modulation",
+    "other"
+  ],
+  "categories": {
+    "modulation": {
+      "label": "Modulações",
+      "colorName": "blue",
+      "hex": "#2878D0"
+    },
+    "overdrive": {
+      "label": "Overdrive",
+      "colorName": "yellow",
+      "hex": "#F2C230"
+    },
+    "distortion": {
+      "label": "Distorção",
+      "colorName": "orange",
+      "hex": "#E87524"
+    },
+    "phaser": {
+      "label": "Phaser",
+      "colorName": "green",
+      "hex": "#36A852"
+    },
+    "delay": {
+      "label": "Delay",
+      "colorName": "pink",
+      "hex": "#E879B9"
+    },
+    "flanger": {
+      "label": "Flanger",
+      "colorName": "purple",
+      "hex": "#8054C7"
+    },
+    "booster": {
+      "label": "Booster",
+      "colorName": "white",
+      "hex": "#F5F5F5"
+    },
+    "other": {
+      "label": "Outros / não classificado",
+      "colorName": "black",
+      "hex": "#202124"
+    }
+  },
+  "defaultCategory": "other",
+  "legendRequired": true,
+  "notes": [
+    "Phaser and Flanger are explicit exceptions and must be resolved before the broad Modulation category.",
+    "All other modulation effects use blue.",
+    "The effect category comes from the selected GT-1 effect metadata, not from the illustrative pedal image.",
+    "A visual pedal variant with 2, 3, or 4 controls may be chosen for layout only; it must not alter actual effect parameters.",
+    "Any recolored asset must be a documented derivative. Never overwrite supplied source images.",
+    "The irregular alpha/transparency found on the green generic pedal remains a separate asset-quality issue."
+  ]
+}

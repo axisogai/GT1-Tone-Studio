@@ -88,7 +88,8 @@ public sealed class EffectCatalogLoader
                 }
             }
             EnsureUnique(parameters.Select(x => x.Id), $"parameter in {name}");
-            effects.Add(new EffectDefinition(id, name, supportedBlocks, parameters, evidence));
+            var categoryKey = OptionalString(item, "category");
+            effects.Add(new EffectDefinition(id, name, supportedBlocks, parameters, evidence, categoryKey));
             if (evidence is "family-listed" or "partially-transcribed")
                 warnings.Add($"{name}: catalog evidence is {evidence}; do not expose as a complete editable definition.");
         }
