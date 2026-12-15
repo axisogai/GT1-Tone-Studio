@@ -375,68 +375,26 @@
                                 </StackPanel>
                             </Grid>
                             <StackPanel Grid.Row="1" Margin="4,10,4,0">
-                                <StackPanel.Style>
-                                    <Style TargetType="StackPanel">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding PresetImport.StudioView.SelectedBlock.IsTapeDelay}" Value="True">
-                                                <Setter Property="Visibility" Value="Visible" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </StackPanel.Style>
-                                <TextBlock Text="TAPE DELAY · CONTROLES ILUSTRATIVOS"
+                                <TextBlock Text="PARÂMETROS TSL · LEITURA BRUTA"
                                            FontSize="10" FontWeight="SemiBold" Foreground="#64748B"
-                                           HorizontalAlignment="Center" Margin="0,0,0,6" />
-                                <UniformGrid Columns="4" HorizontalAlignment="Center">
-                                    <StackPanel HorizontalAlignment="Center" ToolTip="TIME — representação visual; não altera o preset">
-                                        <Grid Width="42" Height="42">
-                                            <Ellipse Width="36" Height="36" Fill="#263342" Stroke="#64748B" StrokeThickness="2" />
-                                            <Rectangle Width="3" Height="12" RadiusX="1" RadiusY="1"
-                                                       Fill="#F8FAFC" VerticalAlignment="Top" Margin="0,5,0,0"
-                                                       RenderTransformOrigin="0.5,1">
-                                                <Rectangle.RenderTransform><RotateTransform Angle="-42" /></Rectangle.RenderTransform>
-                                            </Rectangle>
-                                        </Grid>
-                                        <TextBlock Text="TIME" FontSize="10" FontWeight="SemiBold" />
-                                    </StackPanel>
-                                    <StackPanel HorizontalAlignment="Center" ToolTip="FEEDBACK — representação visual; não altera o preset">
-                                        <Grid Width="42" Height="42">
-                                            <Ellipse Width="36" Height="36" Fill="#263342" Stroke="#64748B" StrokeThickness="2" />
-                                            <Rectangle Width="3" Height="12" RadiusX="1" RadiusY="1"
-                                                       Fill="#F8FAFC" VerticalAlignment="Top" Margin="0,5,0,0"
-                                                       RenderTransformOrigin="0.5,1">
-                                                <Rectangle.RenderTransform><RotateTransform Angle="-12" /></Rectangle.RenderTransform>
-                                            </Rectangle>
-                                        </Grid>
-                                        <TextBlock Text="FEEDBACK" FontSize="10" FontWeight="SemiBold" />
-                                    </StackPanel>
-                                    <StackPanel HorizontalAlignment="Center" ToolTip="HIGH CUT — representação visual; não altera o preset">
-                                        <Grid Width="42" Height="42">
-                                            <Ellipse Width="36" Height="36" Fill="#263342" Stroke="#64748B" StrokeThickness="2" />
-                                            <Rectangle Width="3" Height="12" RadiusX="1" RadiusY="1"
-                                                       Fill="#F8FAFC" VerticalAlignment="Top" Margin="0,5,0,0"
-                                                       RenderTransformOrigin="0.5,1">
-                                                <Rectangle.RenderTransform><RotateTransform Angle="18" /></Rectangle.RenderTransform>
-                                            </Rectangle>
-                                        </Grid>
-                                        <TextBlock Text="HIGH CUT" FontSize="10" FontWeight="SemiBold" />
-                                    </StackPanel>
-                                    <StackPanel HorizontalAlignment="Center" ToolTip="E.LEVEL — representação visual; não altera o preset">
-                                        <Grid Width="42" Height="42">
-                                            <Ellipse Width="36" Height="36" Fill="#263342" Stroke="#64748B" StrokeThickness="2" />
-                                            <Rectangle Width="3" Height="12" RadiusX="1" RadiusY="1"
-                                                       Fill="#F8FAFC" VerticalAlignment="Top" Margin="0,5,0,0"
-                                                       RenderTransformOrigin="0.5,1">
-                                                <Rectangle.RenderTransform><RotateTransform Angle="48" /></Rectangle.RenderTransform>
-                                            </Rectangle>
-                                        </Grid>
-                                        <TextBlock Text="E.LEVEL" FontSize="10" FontWeight="SemiBold" />
-                                    </StackPanel>
-                                </UniformGrid>
-                                <TextBlock Text="Apenas representação visual. Os knobs não leem nem modificam valores do preset."
+                                           Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ParameterStatus}"
                                            FontSize="10" Foreground="#64748B" TextWrapping="Wrap"
-                                           HorizontalAlignment="Center" Margin="0,5,0,0" />
+                                           Margin="0,0,0,6" />
+                                <DataGrid ItemsSource="{Binding PresetImport.StudioView.SelectedBlock.Parameters}"
+                                          IsReadOnly="True" AutoGenerateColumns="False"
+                                          CanUserAddRows="False" CanUserDeleteRows="False"
+                                          HeadersVisibility="Column" MinHeight="80" MaxHeight="190"
+                                          ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Chave TSL" Binding="{Binding Key}" Width="2*" />
+                                        <DataGridTextColumn Header="Tipo JSON" Binding="{Binding ValueKind}" Width="Auto" />
+                                        <DataGridTextColumn Header="Valor bruto" Binding="{Binding RawValue}" Width="*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <TextBlock Text="Os valores são exibidos exatamente como recebidos no TSL. Unidades, enums e posições dos knobs permanecem sem interpretação até validação documental."
+                                           FontSize="10" Foreground="#64748B" TextWrapping="Wrap"
+                                           Margin="0,5,0,0" />
                             </StackPanel>
                         </Grid>
                     </Border>

@@ -97,12 +97,14 @@ public sealed class StudioViewViewModel : ObservableObject
             return;
 
         foreach (var effect in SelectedPatch.Effects)
-            Blocks.Add(CreateBlock(effect));
+            Blocks.Add(CreateBlock(effect, SelectedPatch.Parameters));
 
         SelectedBlock = Blocks.FirstOrDefault();
     }
 
-    private StudioBlockItemViewModel CreateBlock(Gt1TslEffectSummary effect)
+    private StudioBlockItemViewModel CreateBlock(
+        Gt1TslEffectSummary effect,
+        IReadOnlyList<Gt1TslRawParameter> patchParameters)
     {
         PedalColorPresentation color;
         var isAmplifier = effect.Module.StartsWith("Preamp", StringComparison.OrdinalIgnoreCase);
@@ -134,7 +136,50 @@ public sealed class StudioViewViewModel : ObservableObject
                 : PedalColorResolver.Resolve(definition);
         }
 
-        return new StudioBlockItemViewModel(effect, color, isAmplifier, LoadPedalImage(color, isAmplifier, effect.Module, effect.EffectName));
+        return new StudioBlockItemViewModel(
+            effect,
+            color,
+            isAmplifier,
+            LoadPedalImage(color, isAmplifier, effect.Module, effect.EffectName),
+            ProjectModuleParameters(effect.Module, patchParameters));
+    }
+
+    private static IReadOnlyList<StudioParameterItemViewModel> ProjectModuleParameters(
+        string module,
+        IReadOnlyList<Gt1TslRawParameter> patchParameters)
+    {
+        // Prefixes are structural module identifiers from the TSL keys. Values remain raw JSON:
+        // no unit, enum, range, or knob position is inferred here.
+        var prefix = module switch
+        {
+            "Preamp A" => "preamp_a_",
+            "Preamp B" => "preamp_b_",
+            "FX1" => "fx1_",
+            "FX2" => "fx2_",
+            "Chorus" => "chorus_",
+            "Compressor" => "comp_",
+            "Delay" => "delay_",
+            "OD/DS" => "od_ds_",
+            "EQ" => "eq_",
+            "Pedal FX" => "pedal_fx_",
+            "Noise Suppressor 1" => "ns1_",
+            "Noise Suppressor 2" => "ns2_",
+            "Send/Return" => "send_return_",
+            "Reverb" => "reverb_",
+            _ => null
+        };
+
+        if (prefix is null)
+            return Array.Empty<StudioParameterItemViewModel>();
+
+        return patchParameters
+            .Where(parameter => parameter.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            .Where(parameter => !parameter.Name.EndsWith("_on_off", StringComparison.OrdinalIgnoreCase)
+                && !parameter.Name.EndsWith("_type", StringComparison.OrdinalIgnoreCase)
+                && !parameter.Name.EndsWith("_fx_type", StringComparison.OrdinalIgnoreCase))
+            .OrderBy(parameter => parameter.Name, StringComparer.Ordinal)
+            .Select(parameter => new StudioParameterItemViewModel(parameter))
+            .ToArray();
     }
 
     private static ImageSource? LoadPedalImage(PedalColorPresentation color, bool isAmplifier, string module, string effectName)
@@ -225,6 +270,7 @@ public sealed class StudioPatchItemViewModel
         Name = patch.Name;
         PatchNumber = patch.PatchNumber ?? "—";
         Effects = patch.ActiveEffects;
+        Parameters = patch.Parameters;
         DisplayLabel = string.IsNullOrWhiteSpace(patch.PatchNumber)
             ? patch.Name
             : $"{patch.PatchNumber} · {patch.Name}";
@@ -234,6 +280,7 @@ public sealed class StudioPatchItemViewModel
     public string PatchNumber { get; }
     public string DisplayLabel { get; }
     public IReadOnlyList<Gt1TslEffectSummary> Effects { get; }
+    public IReadOnlyList<Gt1TslRawParameter> Parameters { get; }
 }
 
 public sealed class StudioBlockItemViewModel
@@ -242,7 +289,8 @@ public sealed class StudioBlockItemViewModel
         Gt1TslEffectSummary effect,
         PedalColorPresentation color,
         bool isAmplifier,
-        ImageSource? pedalImage)
+        ImageSource? pedalImage,
+        IReadOnlyList<StudioParameterItemViewModel> parameters)
     {
         Module = effect.Module;
         EffectName = effect.EffectName;
@@ -253,9 +301,14 @@ public sealed class StudioBlockItemViewModel
         IsFallback = color.IsFallback;
         IsAmplifier = isAmplifier;
         PedalImage = pedalImage;
+        Parameters = parameters;
     }
 
     public ImageSource? PedalImage { get; }
+    public IReadOnlyList<StudioParameterItemViewModel> Parameters { get; }
+    public string ParameterStatus => Parameters.Count == 0
+        ? "Nenhum parâmetro associado a este prefixo de módulo."
+        : $"{Parameters.Count} campo(s) TSL associados pelo prefixo; valores brutos, sem conversão ou edição.";
     public string Module { get; }
     public string EffectName { get; }
     public string ActivationState { get; }
@@ -283,4 +336,18 @@ public sealed class StudioBlockItemViewModel
     public bool IsGt100Illustration =>
         IsSubDelay || StudioViewViewModel.UsesGenericBossGt100Fallback(Module, EffectName);
     public string DisplayTitle => $"{Module} · {EffectName}";
+}
+
+public sealed class StudioParameterItemViewModel
+{
+    public StudioParameterItemViewModel(Gt1TslRawParameter parameter)
+    {
+        Key = parameter.Name;
+        ValueKind = parameter.ValueKind.ToString();
+        RawValue = parameter.RawJson;
+    }
+
+    public string Key { get; }
+    public string ValueKind { get; }
+    public string RawValue { get; }
 }
