@@ -174,9 +174,9 @@ public sealed class StudioViewViewModel : ObservableObject
 
         return patchParameters
             .Where(parameter => parameter.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
-            .Where(parameter => !parameter.Name.EndsWith("_on_off", StringComparison.OrdinalIgnoreCase)
-                && !parameter.Name.EndsWith("_type", StringComparison.OrdinalIgnoreCase)
-                && !parameter.Name.EndsWith("_fx_type", StringComparison.OrdinalIgnoreCase))
+            // Keep raw selector fields (_type/_fx_type) visible: they are useful audit
+            // evidence. Only the module activation flag is represented elsewhere in the UI.
+            .Where(parameter => !parameter.Name.EndsWith("_on_off", StringComparison.OrdinalIgnoreCase))
             .OrderBy(parameter => parameter.Name, StringComparer.Ordinal)
             .Select(parameter => new StudioParameterItemViewModel(parameter))
             .ToArray();
@@ -307,8 +307,8 @@ public sealed class StudioBlockItemViewModel
     public ImageSource? PedalImage { get; }
     public IReadOnlyList<StudioParameterItemViewModel> Parameters { get; }
     public string ParameterStatus => Parameters.Count == 0
-        ? "Nenhum parâmetro associado a este prefixo de módulo."
-        : $"{Parameters.Count} campo(s) TSL associados pelo prefixo; valores brutos, sem conversão ou edição.";
+        ? "Nenhum campo TSL encontrado para o prefixo deste módulo."
+        : $"{Parameters.Count} campo(s) TSL do módulo; inclui seletores e campos de algoritmos que podem não estar ativos. Valores brutos, sem conversão ou edição.";
     public string Module { get; }
     public string EffectName { get; }
     public string ActivationState { get; }

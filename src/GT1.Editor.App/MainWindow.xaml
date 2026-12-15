@@ -375,7 +375,7 @@
                                 </StackPanel>
                             </Grid>
                             <StackPanel Grid.Row="1" Margin="4,10,4,0">
-                                <TextBlock Text="PARÂMETROS TSL · LEITURA BRUTA"
+                                <TextBlock Text="CAMPOS TSL DO MÓDULO · LEITURA BRUTA"
                                            FontSize="10" FontWeight="SemiBold" Foreground="#64748B"
                                            Margin="0,0,0,4" />
                                 <TextBlock Text="{Binding PresetImport.StudioView.SelectedBlock.ParameterStatus}"
@@ -392,7 +392,7 @@
                                         <DataGridTextColumn Header="Valor bruto" Binding="{Binding RawValue}" Width="*" />
                                     </DataGrid.Columns>
                                 </DataGrid>
-                                <TextBlock Text="Os valores são exibidos exatamente como recebidos no TSL. Unidades, enums e posições dos knobs permanecem sem interpretação até validação documental."
+                                <TextBlock Text="A lista reúne todas as chaves do prefixo do módulo, não apenas as do algoritmo ativo. Valores exibidos exatamente como recebidos; unidades, enums e posições dos knobs não são inferidos."
                                            FontSize="10" Foreground="#64748B" TextWrapping="Wrap"
                                            Margin="0,5,0,0" />
                             </StackPanel>
