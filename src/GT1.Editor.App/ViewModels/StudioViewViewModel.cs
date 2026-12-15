@@ -168,7 +168,8 @@ public sealed class StudioViewViewModel : ObservableObject
             var prefix = effect.Module == "FX1" ? "fx1_" : "fx2_";
             var catalogKeys = definition?.Parameters
                 .SelectMany(parameter => parameter.TslKeys ?? Array.Empty<string>())
-                .Where(key => key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                .Where(key => key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
+                    || (effect.Module == "FX2" && key.StartsWith("prm_fx2_", StringComparison.OrdinalIgnoreCase)))
                 .ToHashSet(StringComparer.OrdinalIgnoreCase)
                 ?? new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
