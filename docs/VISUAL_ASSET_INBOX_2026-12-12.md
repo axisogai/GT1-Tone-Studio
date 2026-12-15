@@ -48,3 +48,19 @@ The filename suffix is treated as a provisional visual variant label. The number
 - Full technical audit: pending.
 - Runtime packaging and WPF rendering: not started for this upload.
 - Effect/model bindings: none created.
+
+## New amplifier-stack intake — 2026-12-15
+
+A separate image was added to the inbox after the 2026-12-12 generic-pedal batch:
+
+| File | Size | PNG dimensions | PNG format | Visual identification | Status |
+| --- | ---: | ---: | --- | --- | --- |
+| `boss stack 4x2.png` | 1,800,283 bytes | 938 × 1336 | RGBA, 8-bit | Front-facing BOSS amplifier head above a large speaker cabinet | Inbox-only; technical audit pending |
+
+- Repository path: `dev-assets/inbox/boss stack 4x2.png`
+- Git blob: `67359fa46c322fff75e21e02b92234bcf1a76274`
+- The image was visually inspected. It depicts an amplifier stack, not a stompbox or pedalboard.
+- The filename's “4x2” wording is retained as source naming only; the speaker configuration is not inferred from the grille.
+- The PNG IHDR metadata was read for dimensions, bit depth and color type. Full chunk/CRC validation, alpha pixel histogram, visible-bound review, SHA-256, duplicate detection and provenance review have not been completed.
+- Do not add it to the real-equipment runtime manifest or bind it to an amplifier model/effect until the technical audit and owner approval are complete.
+- Preserve the original bytes and filename. No conversion, crop, recolor or runtime packaging was performed.
