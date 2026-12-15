@@ -392,7 +392,7 @@
                                         <DataGridTextColumn Header="Valor bruto" Binding="{Binding RawValue}" Width="*" />
                                     </DataGrid.Columns>
                                 </DataGrid>
-                                <TextBlock Text="A lista reúne todas as chaves do prefixo do módulo, não apenas as do algoritmo ativo. Valores exibidos exatamente como recebidos; unidades, enums e posições dos knobs não são inferidos."
+                                <TextBlock Text="Em FX1/FX2, são exibidas apenas as chaves catalogadas para o algoritmo selecionado, mais o seletor do bloco. Nos módulos dedicados, a lista ainda é um inventário por prefixo. Valores brutos; unidades, enums e posições dos knobs não são inferidos."
                                            FontSize="10" Foreground="#64748B" TextWrapping="Wrap"
                                            Margin="0,5,0,0" />
                             </StackPanel>

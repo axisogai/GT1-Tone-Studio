@@ -141,21 +141,53 @@ public sealed class StudioViewViewModel : ObservableObject
             color,
             isAmplifier,
             LoadPedalImage(color, isAmplifier, effect.Module, effect.EffectName),
-            ProjectModuleParameters(effect.Module, patchParameters));
+            ProjectModuleParameters(effect, patchParameters));
     }
 
-    private static IReadOnlyList<StudioParameterItemViewModel> ProjectModuleParameters(
-        string module,
+    private IReadOnlyList<StudioParameterItemViewModel> ProjectModuleParameters(
+        Gt1TslEffectSummary effect,
         IReadOnlyList<Gt1TslRawParameter> patchParameters)
     {
-        // Prefixes are structural module identifiers from the TSL keys. Values remain raw JSON:
-        // no unit, enum, range, or knob position is inferred here.
-        var prefix = module switch
+        // FX1/FX2 are multi-effects: use the selected algorithm's catalog TSL keys,
+        // rather than displaying every parameter family stored under the block prefix.
+        if (effect.Module is "FX1" or "FX2")
+        {
+            var catalogName = effect.EffectName switch
+            {
+                "Compressor" => "COMP",
+                "Graphic EQ" => "GEQ",
+                "Parametric EQ" => "PEQ",
+                "Tone Modify" => "TONE MOD",
+                "Acoustic Sim" => "A.GUITAR SIM",
+                "Pitch Shifter" => "PITCH SHIFT",
+                _ => effect.EffectName
+            };
+            var definition = _catalog.FirstOrDefault(item =>
+                string.Equals(item.DisplayName, catalogName, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(item.Id, NormalizeId(catalogName), StringComparison.OrdinalIgnoreCase));
+            var prefix = effect.Module == "FX1" ? "fx1_" : "fx2_";
+            var catalogKeys = definition?.Parameters
+                .SelectMany(parameter => parameter.TslKeys ?? Array.Empty<string>())
+                .Where(key => key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                .ToHashSet(StringComparer.OrdinalIgnoreCase)
+                ?? new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            // Preserve the block's algorithm selector as audit context. Parameter keys
+            // are included only when explicitly listed in the effect catalog.
+            catalogKeys.Add(prefix + "fx_type");
+            return patchParameters
+                .Where(parameter => catalogKeys.Contains(parameter.Name))
+                .OrderBy(parameter => parameter.Name, StringComparer.Ordinal)
+                .Select(parameter => new StudioParameterItemViewModel(parameter))
+                .ToArray();
+        }
+
+        // Dedicated blocks retain the structural prefix inventory until their own
+        // catalog mappings are complete. No semantic conversion is performed.
+        var modulePrefix = effect.Module switch
         {
             "Preamp A" => "preamp_a_",
             "Preamp B" => "preamp_b_",
-            "FX1" => "fx1_",
-            "FX2" => "fx2_",
             "Chorus" => "chorus_",
             "Compressor" => "comp_",
             "Delay" => "delay_",
@@ -169,13 +201,11 @@ public sealed class StudioViewViewModel : ObservableObject
             _ => null
         };
 
-        if (prefix is null)
+        if (modulePrefix is null)
             return Array.Empty<StudioParameterItemViewModel>();
 
         return patchParameters
-            .Where(parameter => parameter.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
-            // Keep raw selector fields (_type/_fx_type) visible: they are useful audit
-            // evidence. Only the module activation flag is represented elsewhere in the UI.
+            .Where(parameter => parameter.Name.StartsWith(modulePrefix, StringComparison.OrdinalIgnoreCase))
             .Where(parameter => !parameter.Name.EndsWith("_on_off", StringComparison.OrdinalIgnoreCase))
             .OrderBy(parameter => parameter.Name, StringComparer.Ordinal)
             .Select(parameter => new StudioParameterItemViewModel(parameter))
@@ -307,8 +337,8 @@ public sealed class StudioBlockItemViewModel
     public ImageSource? PedalImage { get; }
     public IReadOnlyList<StudioParameterItemViewModel> Parameters { get; }
     public string ParameterStatus => Parameters.Count == 0
-        ? "Nenhum campo TSL encontrado para o prefixo deste módulo."
-        : $"{Parameters.Count} campo(s) TSL do módulo; inclui seletores e campos de algoritmos que podem não estar ativos. Valores brutos, sem conversão ou edição.";
+        ? "Nenhum campo TSL catalogado para este efeito."
+        : $"{Parameters.Count} campo(s) TSL associados; em FX1/FX2, a associação segue as chaves catalogadas para o algoritmo selecionado. Valores brutos, sem conversão ou edição.";
     public string Module { get; }
     public string EffectName { get; }
     public string ActivationState { get; }
