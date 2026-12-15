@@ -2530,7 +2530,10 @@
           "min": 0,
           "max": 100,
           "availability": "TYPE = TERA ECHO",
-          "sourcePage": 15
+          "sourcePage": 15,
+          "tslKeys": [
+            "dly_teraecho_time"
+          ]
         },
         {
           "name": "FEEDBACK (TERA ECHO)",
@@ -2539,7 +2542,10 @@
           "min": 0,
           "max": 100,
           "availability": "TYPE = TERA ECHO",
-          "sourcePage": 15
+          "sourcePage": 15,
+          "tslKeys": [
+            "dly_teraecho_feedback"
+          ]
         },
         {
           "name": "E.LEVEL (TERA ECHO)",
@@ -2548,7 +2554,10 @@
           "min": 0,
           "max": 100,
           "availability": "TYPE = TERA ECHO",
-          "sourcePage": 15
+          "sourcePage": 15,
+          "tslKeys": [
+            "dly_teraecho_effect_level"
+          ]
         },
         {
           "name": "TONE",
@@ -2557,7 +2566,10 @@
           "min": -50,
           "max": 50,
           "availability": "TYPE = TERA ECHO",
-          "sourcePage": 15
+          "sourcePage": 15,
+          "tslKeys": [
+            "dly_teraecho_tone"
+          ]
         },
         {
           "name": "D.LEVEL",
@@ -2580,7 +2592,10 @@
             "ON"
           ],
           "availability": "TYPE = TERA ECHO",
-          "sourcePage": 15
+          "sourcePage": 15,
+          "tslKeys": [
+            "dly_teraecho_hold"
+          ]
         }
       ],
       "category": "delay"

@@ -205,8 +205,13 @@ public sealed class StudioViewViewModel : ObservableObject
         if (modulePrefix is null)
             return Array.Empty<StudioParameterItemViewModel>();
 
+        // Tera Echo's dedicated DELAY parameters use the audited dly_teraecho_ key family.
+        // Keep this raw inventory visible alongside delay_ keys; semantic algorithm gating
+        // remains pending because the TSL enum code for TERA ECHO is not yet established.
         return patchParameters
-            .Where(parameter => parameter.Name.StartsWith(modulePrefix, StringComparison.OrdinalIgnoreCase))
+            .Where(parameter => parameter.Name.StartsWith(modulePrefix, StringComparison.OrdinalIgnoreCase)
+                || (effect.Module == "Delay"
+                    && parameter.Name.StartsWith("dly_teraecho_", StringComparison.OrdinalIgnoreCase)))
             .Where(parameter => !parameter.Name.EndsWith("_on_off", StringComparison.OrdinalIgnoreCase))
             .OrderBy(parameter => parameter.Name, StringComparer.Ordinal)
             .Select(parameter => new StudioParameterItemViewModel(parameter))
