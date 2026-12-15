@@ -220,6 +220,9 @@ public sealed class StudioViewViewModel : ObservableObject
 
         var relativePath =
             string.Equals(module, "OD/DS", StringComparison.OrdinalIgnoreCase)
+                && string.Equals(effectName, "OCT FUZZ", StringComparison.OrdinalIgnoreCase)
+                ? Path.Combine("fuzz", "tycobrahe-octavia.png")
+            : string.Equals(module, "OD/DS", StringComparison.OrdinalIgnoreCase)
                 && string.Equals(effectName, "Treble Boost", StringComparison.OrdinalIgnoreCase)
                 ? Path.Combine("boosters", "rangemaster.png")
             : module is "FX1" or "FX2"

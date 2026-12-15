@@ -16,5 +16,17 @@
     "expression-pedal": "builtin:expression-generic",
     "unknown": "builtin:effect-generic"
   },
-  "bindings": []
+  "bindings": [
+    {
+      "assetId": "real-tycobrahe-octavia",
+      "targetBlockId": "OD_DS",
+      "targetEffectTypeId": "OCT_FUZZ",
+      "relationship": "illustrative",
+      "approvalStatus": "approved",
+      "viewPreference": "any",
+      "sourceEvidence": [
+        "User explicitly designated Tycobrahe - Octavia vectorial.png for the GT-1 OD/DS effect OCT FUZZ."
+      ]
+    }
+  ]
 }
