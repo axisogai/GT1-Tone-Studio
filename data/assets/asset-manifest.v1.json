@@ -8,9 +8,9 @@
     "originalsMustRemainUnmodified": true
   },
   "summary": {
-    "totalAssets": 38,
+    "totalAssets": 39,
     "amplifiers": 18,
-    "pedalsAndProcessors": 18,
+    "pedalsAndProcessors": 19,
     "expressionPedals": 2
   },
   "assetPolicy": {
@@ -437,6 +437,17 @@
       "dimensions": null,
       "hasAlpha": null,
       "gt1EffectMapping": null,
+      "auditStatus": "metadata-pending"
+    },
+    {
+      "id": "real-tycobrahe-octavia",
+      "fileName": "tycobrahe-octavia.png",
+      "sourcePath": "dev-assets/inbox/Tycobrahe - Octavia vectorial.png",
+      "category": "pedal-or-processor",
+      "view": "unverified",
+      "dimensions": null,
+      "hasAlpha": null,
+      "gt1EffectMapping": "OD/DS · OCT FUZZ",
       "auditStatus": "metadata-pending"
     }
   ]
