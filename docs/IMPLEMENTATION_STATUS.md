@@ -8,7 +8,7 @@ This section supersedes older status statements below when they conflict.
 - Owner-approved illustrative mapping is restricted to PREAMP models `Stack Crunch` and `HiGain Stack`. Other amplifier models retain no image unless separately approved.
 - Studio View uses the same stack image in the selected-module preview and the module cards. The image is presentation-only; it does not assert a hardware/model emulation or change preset data.
 - PNG signature, IHDR, all chunk CRCs and SHA-256 were verified. Dimensions: 938 × 1336; RGBA, 8-bit; file size: 1,800,283 bytes; SHA-256: `8026de418841219924947c7479c02bfe3e99e5d4798cadb52f07a815110f23ef`. Pixel-level alpha histogram, visible-bound review and provenance review remain pending.
-- CI validation for this implementation commit is pending. No preset bytes, hardware, or device memory are modified; no hardware connection or write operation is part of this work.
+- CI for the Windows preview package passed on commit `bed410c23f40c238f3c6424e4140e0376da7eb8d` (Restore, Build, Test, self-contained Publish, ZIP and artifact upload). The user confirmed the Windows application opened successfully on 2026-12-15; this validates first launch only, not every screen or TSL import. See `docs/WINDOWS_PREVIEW_ACCEPTANCE_2026-12-15.md`. No preset bytes, hardware, or device memory are modified; no hardware connection or write operation is part of this work.
 
 ---
 
