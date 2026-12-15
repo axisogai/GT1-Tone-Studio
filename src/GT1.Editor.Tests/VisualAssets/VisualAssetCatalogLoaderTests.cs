@@ -10,19 +10,39 @@ public sealed class VisualAssetCatalogLoaderTests
     private static string ReadFixture(string name) =>
         File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name));
 
+    private const string EmptyBindingsJson = """
+    {
+      "schemaVersion":"1.0.0",
+      "policy":{
+        "domainStateIsAuthoritative":true,
+        "assetMappingRequiresApproval":true,
+        "realWorldProductNameIsNotGt1EffectEvidence":true,
+        "unapprovedAssetsAreSelectable":false,
+        "originalAssetsAreImmutable":true
+      },
+      "fallbacks":{"unknown":"builtin:generic"},
+      "bindings":[]
+    }
+    """;
+
     [Fact]
-    public void LoadsAllManifestAssetsWithoutInventingBindings()
+    public void LoadsManifestAssetsAndApprovedOctaviaBinding()
     {
         var catalog = _loader.Load(
             ReadFixture("asset-manifest.v1.json"),
             ReadFixture("visual-bindings.v1.json"));
 
         Assert.Equal("1.0.0", catalog.SchemaVersion);
-        Assert.Equal(38, catalog.Assets.Count);
+        Assert.Equal(39, catalog.Assets.Count);
         Assert.Equal(18, catalog.Assets.Count(x => x.Category == "amplifier"));
-        Assert.Equal(18, catalog.Assets.Count(x => x.Category == "pedal-or-processor"));
+        Assert.Equal(19, catalog.Assets.Count(x => x.Category == "pedal-or-processor"));
         Assert.Equal(2, catalog.Assets.Count(x => x.Category == "expression-pedal"));
-        Assert.Empty(catalog.Bindings);
+        var binding = Assert.Single(catalog.Bindings);
+        Assert.Equal("real-tycobrahe-octavia", binding.AssetId);
+        Assert.Equal("OD_DS", binding.TargetBlockId);
+        Assert.Equal("OCT_FUZZ", binding.TargetEffectTypeId);
+        Assert.Equal("illustrative", binding.Relationship);
+        Assert.True(binding.IsSelectable);
         Assert.All(catalog.Assets, asset => Assert.Equal("unverified", asset.View));
     }
 
@@ -40,7 +60,7 @@ public sealed class VisualAssetCatalogLoaderTests
         }
         """;
 
-        var catalog = _loader.Load(manifest, ReadFixture("visual-bindings.v1.json"));
+        var catalog = _loader.Load(manifest, EmptyBindingsJson);
 
         Assert.Equal(3, catalog.Assets.Count);
         Assert.Equal(new[] { "wah", "rack-processor", "cabinet" },
@@ -62,7 +82,7 @@ public sealed class VisualAssetCatalogLoaderTests
         """;
 
         Assert.Throws<InvalidDataException>(() =>
-            _loader.Load(manifest, ReadFixture("visual-bindings.v1.json")));
+            _loader.Load(manifest, EmptyBindingsJson));
     }
 
     [Fact]
