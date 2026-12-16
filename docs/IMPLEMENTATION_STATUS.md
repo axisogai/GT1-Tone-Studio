@@ -4,9 +4,9 @@ This section supersedes older status statements below when they conflict.
 
 ## Wah and Expression image intake
 - The user uploaded a new batch in commit `1b64752962fb8e6214a167842b7fa09687c107ca` under `dev-assets/inbox/`: seven base/top pairs (Boomerang, BOSS Wah 2, Colorsound, Cry Baby, POD XT, RMC and Vox).
-- PNG IHDR headers were read directly from the Git blobs. All 14 files are 832 × 1248 px, 8-bit RGBA (color type 6). This confirms a shared canvas size, not the visible silhouette bounds or exact mechanical alignment.
+- PNG IHDR headers were read directly from the Git blobs. All 14 files are 832 × 1248 px, 8-bit RGBA (color type 6). All PNG chunk CRCs were verified, each file ends cleanly at IEND, and no trailing bytes were found. This confirms a shared canvas size and structural integrity, not the visible silhouette bounds or exact mechanical alignment.
 - The existing split BOSS expression pair (`boss expressao base_transparent.png` and `boss expressao topo_transparent.png`) also uses 832 × 1248 RGBA. The older single image `boss expressao.png` is 848 × 1264 and must not replace the split pair.
-- File sizes and Git blob IDs are recorded in `docs/WAH_EXPRESSION_ASSET_INTAKE_2026-12-16.md`.
+- File sizes and Git blob IDs are recorded in `docs/WAH_EXPRESSION_ASSET_INTAKE_2026-12-16.md`; the machine-readable pair list is `dev-assets/inbox/layered-pedal-intake.v1.json`. All pairs remain unreviewed and disabled for runtime. Boomerang and POD XT are deliberately unassigned pending evidence.
 - The original uploads remain unchanged in `dev-assets/inbox/`. No inbox image is used by the application at runtime. Pixel-level alpha histogram, visible-pixel bounds, hinge/contact alignment, visual approval, SHA-256 and provenance/licensing review remain pending.
 
 ## Layered pedal presentation groundwork
