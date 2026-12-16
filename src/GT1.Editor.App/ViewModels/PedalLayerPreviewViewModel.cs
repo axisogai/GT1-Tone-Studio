@@ -1,0 +1,121 @@
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using GT1.Editor.Core.Presentation;
+
+namespace GT1.Editor.App.ViewModels;
+
+/// <summary>
+/// Development-only visual acceptance surface for user-supplied layered wah/expression artwork.
+/// It is isolated from preset state and never communicates with the GT-1.
+/// </summary>
+public sealed class PedalLayerPreviewViewModel : ObservableObject
+{
+    private readonly RotateTransform _topRotation = new();
+    private PedalLayerPreviewItem? _selectedPedal;
+    private int _pedalPosition = 50;
+
+    public PedalLayerPreviewViewModel()
+    {
+        AddPedal("Cry Baby", "cry-baby", "wah");
+        AddPedal("RMC Real McCoy", "rmc", "wah");
+        AddPedal("VOX V846", "vox", "wah");
+        AddPedal("Colorsound", "colorsound", "wah");
+        AddPedal("BOSS Wah 2", "boss-wah-2", "wah");
+        AddPedal("Boomerang", "boomerang", "expression");
+        AddPedal("POD XT", "pod-xt", "expression");
+        AddPedal("BOSS Expression", "boss-expression", "expression");
+
+        SelectedPedal = Pedals.FirstOrDefault(item => item.Id == "cry-baby");
+        UpdateRotation();
+    }
+
+    public ObservableCollection<PedalLayerPreviewItem> Pedals { get; } = [];
+
+    public PedalLayerPreviewItem? SelectedPedal
+    {
+        get => _selectedPedal;
+        set
+        {
+            if (!SetProperty(ref _selectedPedal, value))
+                return;
+
+            OnPropertyChanged(nameof(HasSelectedImages));
+            OnPropertyChanged(nameof(SelectedPedalStatus));
+        }
+    }
+
+    public int PedalPosition
+    {
+        get => _pedalPosition;
+        set
+        {
+            var normalized = Math.Clamp(value, 0, 100);
+            if (!SetProperty(ref _pedalPosition, normalized))
+                return;
+
+            UpdateRotation();
+        }
+    }
+
+    public double RotationDegrees => PedalTreadleMotion.ToRotationDegrees(PedalPosition);
+    public string RotationLabel => $"{RotationDegrees:+0.0;-0.0;0.0}°";
+    public RotateTransform TopRotation => _topRotation;
+    public bool HasSelectedImages => SelectedPedal?.BaseImage is not null && SelectedPedal.TopImage is not null;
+
+    public string SelectedPedalStatus => SelectedPedal is null
+        ? "Selecione um conjunto de imagens."
+        : HasSelectedImages
+            ? "Base fixa; topo sobreposto e móvel. Pivô provisório para validação visual."
+            : "Uma ou mais imagens não foram encontradas no pacote da aplicação.";
+
+    private void AddPedal(string displayName, string id, string category)
+    {
+        var folder = Path.Combine(AppContext.BaseDirectory, "data", "assets", "pedals", "layered-preview", id);
+        Pedals.Add(new PedalLayerPreviewItem(
+            id,
+            displayName,
+            category,
+            LoadImage(Path.Combine(folder, "base.png")),
+            LoadImage(Path.Combine(folder, "top.png")),
+            new Point(0.5, 0.1)));
+    }
+
+    private void UpdateRotation()
+    {
+        _topRotation.Angle = RotationDegrees;
+        OnPropertyChanged(nameof(RotationDegrees));
+        OnPropertyChanged(nameof(RotationLabel));
+    }
+
+    private static ImageSource? LoadImage(string path)
+    {
+        if (!File.Exists(path))
+            return null;
+
+        try
+        {
+            var image = new BitmapImage();
+            image.BeginInit();
+            image.UriSource = new Uri(path, UriKind.Absolute);
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.EndInit();
+            image.Freeze();
+            return image;
+        }
+        catch (Exception exception) when (exception is IOException or InvalidOperationException or UriFormatException)
+        {
+            return null;
+        }
+    }
+}
+
+public sealed record PedalLayerPreviewItem(
+    string Id,
+    string DisplayName,
+    string Category,
+    ImageSource? BaseImage,
+    ImageSource? TopImage,
+    Point HingePivot);
