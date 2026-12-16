@@ -18,6 +18,8 @@
     "alphaChannel": true,
     "allChunkCrcsVerified": true,
     "iendAndNoTrailingBytesVerified": true,
+    "visualPreviewReviewed": true,
+    "visualReviewNote": "All seven new base/top pairs and the existing BOSS Expression pair were inspected individually at preview scale. The layers are centered on the shared canvas and show no obvious gross alignment defect; exact hinge/contact geometry and pixel bounds still require measured compositing review.",
     "visiblePixelBoundsAudited": false,
     "alphaHistogramAudited": false
   },
@@ -66,19 +68,19 @@
     {
       "id": "layered-pedal-boomerang",
       "displayName": "Boomerang",
-      "category": "unassigned",
+      "category": "expression-pedal",
       "baseImage": "boomerang base.png",
       "topImage": "boomerang topo.png",
       "baseGitBlobSha": "af9c00dd6fea6092b4fc248b6b7dec56db8a66ee",
       "topGitBlobSha": "af76ddf37f39ac7be6e756b3bdcb173f548036d2",
       "approvalStatus": "unreviewed",
       "runtimeEnabled": false,
-      "note": "Two-layer artwork is present; exact role in the GT-1 Studio visual catalog is not inferred."
+      "note": "Classified as an expression/treadle-pedal illustration for intake; exact model and GT-1 effect relationship are not inferred."
     },
     {
       "id": "layered-pedal-pod-xt",
       "displayName": "POD XT",
-      "category": "unassigned",
+      "category": "expression-pedal",
       "baseImage": "pod xt base.png",
       "topImage": "pod xt topo.png",
       "baseGitBlobSha": "89c74bf967d4cce121b61eb982565831c043c942",
