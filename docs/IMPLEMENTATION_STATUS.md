@@ -21,7 +21,7 @@ This section supersedes older status statements below when they conflict.
 ## Repository and safety
 - Working branch: `feature/pedal-color-coding`; PR #1 remains open and Draft, targeting `main`. No merge or change to `main` has been performed.
 - Latest code commits for this work: `89cc617` (layered model), `d447fb6` (tests), and `46f41aa` (cross-platform path validation). The asset intake report is in `3064dda`.
-- CI for the latest WPF preview code commit `1067053ca0a36c463884c34b0def5c5a44765212` completed successfully in Windows Preview Package run `49713366029`: Restore, Build, Test, self-contained Windows x64 Publish, ZIP creation and artifact upload all passed. Artifact `GT1-Tone-Studio-Windows-x64-preview` (ID `16961370253`) is available from the run page; size 95,910,044 bytes. PR #1 is still open and Draft; no merge.
+- CI for the latest WPF preview code commit `1067053ca0a36c463884c34b0def5c5a44765212` completed successfully in Windows Preview Package run `49713366029`: Restore, Build, Test, self-contained Windows x64 Publish, ZIP creation and artifact upload all passed. Artifact `GT1-Tone-Studio-Windows-x64-preview` (ID `16961370253`) is available from the run page. The downloaded inner ZIP was verified: 96,107,956 bytes, 453 entries, `ZipFile.testzip()` clean, 16 layered PNGs present; SHA-256 `83a55a4f7ce45e2751fd4e32c6d60cda0dd8d5d8803e4d62a4f8d9d04c2917e4`. PR #1 is still open and Draft; no merge.
 - No preset bytes, hardware, or device memory are modified. No hardware connection, preset load, or write operation is part of this work.
 
 ---
