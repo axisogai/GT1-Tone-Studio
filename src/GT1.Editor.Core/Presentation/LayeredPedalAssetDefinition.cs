@@ -61,7 +61,14 @@ public static class LayeredPedalAssetDefinitionValidator
         }
 
         var normalized = path.Replace('\\', '/');
-        if (Path.IsPathRooted(path) || normalized.Split('/').Any(segment => segment == ".."))
+        var isWindowsRooted = normalized.Length >= 3
+            && char.IsLetter(normalized[0])
+            && normalized[1] == ':'
+            && normalized[2] == '/';
+        var isUncRooted = normalized.StartsWith("//", StringComparison.Ordinal);
+
+        if (Path.IsPathRooted(path) || isWindowsRooted || isUncRooted
+            || normalized.Split('/').Any(segment => segment == ".."))
             errors.Add($"{label} path must be relative and cannot traverse parent directories.");
     }
 }
