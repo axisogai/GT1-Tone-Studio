@@ -50,6 +50,14 @@ As sete montagens novas (Boomerang, BOSS Wah 2, Colorsound, Cry Baby, POD XT, RM
 
 Esta revisão não substitui composição real em camadas. Ainda é necessário medir a área não transparente, verificar o eixo de articulação e a zona de contato, testar a sobreposição no WPF e obter validação visual do usuário antes de promover as imagens.
 
+## Contrato de movimento já definido para o Studio View
+
+- A base permanece fixa; a camada superior/treadle é móvel e deve ser renderizada acima da base.
+- O parâmetro `PEDAL POS` controla a posição de 0 a 100.
+- Curso visual definido: -15° na posição 0, 0° na posição 50 e +15° na posição 100. A interpolação é linear e a entrada é limitada ao intervalo 0–100.
+- O pivô deve ficar no eixo real da dobradiça e será calibrado individualmente por modelo; a zona de contato do topo com o switch da base também precisa de calibração.
+- A implementação Core de `PedalTreadleMotion` e seus testes automatizados já representam o mapeamento de posição/ângulo. A composição visual WPF e a calibração por imagem ainda não foram ligadas.
+
 ## Regras para a próxima etapa
 
 1. Tratar cada par base/topo como uma montagem de duas camadas, não como duas imagens completas sobrepostas.
@@ -66,5 +74,5 @@ Esta revisão não substitui composição real em camadas. Ainda é necessário 
 - Dimensões, formato/canal alpha do cabeçalho e estrutura/CRC de todos os chunks: verificados.
 - Área útil, margens transparentes e geometria real da montagem: pendentes.
 - Prévia visual individual: concluída; sem defeito grosseiro de alinhamento observado.
-- Medição da geometria, teste de composição WPF e aprovação final: pendentes.
+- Medição da geometria, calibração do pivô/switch, teste de composição WPF e aprovação final: pendentes.
 - Promoção para assets de runtime e integração WPF: pendentes.
