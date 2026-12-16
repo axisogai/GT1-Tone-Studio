@@ -648,6 +648,75 @@
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
+            <TabItem Header="Pedais Wah / Expression">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                            <TextBlock Text="Prévia de camadas · Wah e Expression" FontSize="18" FontWeight="SemiBold" />
+                            <TextBlock Text="Escolha um conjunto base/topo e mova o controle PEDAL POS. A base permanece fixa; somente o topo gira sobre ela. Esta tela é uma bancada de validação visual, independente dos presets e sem comunicação com a pedaleira."
+                                       TextWrapping="Wrap" Margin="0,4,0,0" />
+                        </StackPanel>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Background="#202936" BorderBrush="#475569"
+                                    BorderThickness="1" CornerRadius="10" Padding="18" MinHeight="560">
+                                <Grid ClipToBounds="False">
+                                    <Image Source="{Binding PedalLayerPreview.SelectedPedal.BaseImage}"
+                                           Width="280" Height="420" Stretch="Uniform"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Image Source="{Binding PedalLayerPreview.SelectedPedal.TopImage}"
+                                           Width="280" Height="420" Stretch="Uniform"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           RenderTransform="{Binding PedalLayerPreview.TopRotation}"
+                                           RenderTransformOrigin="{Binding PedalLayerPreview.SelectedPedal.HingePivot}" />
+                                </Grid>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="18,8,4,8" VerticalAlignment="Top">
+                                <TextBlock Text="MODELO ILUSTRATIVO" FontSize="10" FontWeight="SemiBold"
+                                           Foreground="#64748B" Margin="0,0,0,5" />
+                                <ComboBox ItemsSource="{Binding PedalLayerPreview.Pedals}"
+                                          SelectedItem="{Binding PedalLayerPreview.SelectedPedal, Mode=TwoWay}"
+                                          DisplayMemberPath="DisplayName" MinWidth="220" />
+                                <TextBlock Text="PEDAL POS · 0–100" FontSize="10" FontWeight="SemiBold"
+                                           Foreground="#64748B" Margin="0,18,0,5" />
+                                <Slider Minimum="0" Maximum="100" TickFrequency="10"
+                                        IsSnapToTickEnabled="False" IsMoveToPointEnabled="True"
+                                        Value="{Binding PedalLayerPreview.PedalPosition, Mode=TwoWay}" />
+                                <Grid Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="0" HorizontalAlignment="Left" />
+                                    <TextBlock Text="50" Grid.Column="1" HorizontalAlignment="Center" />
+                                    <TextBlock Text="100" Grid.Column="2" HorizontalAlignment="Right" />
+                                </Grid>
+                                <TextBlock Text="{Binding PedalLayerPreview.PedalPosition, StringFormat='Posição: {0}'}"
+                                           FontWeight="SemiBold" Margin="0,12,0,2" />
+                                <TextBlock Text="{Binding PedalLayerPreview.RotationLabel, StringFormat='Inclinação do topo: {0}'}"
+                                           Foreground="#475569" />
+                                <TextBlock Text="{Binding PedalLayerPreview.SelectedPedalStatus}"
+                                           TextWrapping="Wrap" Margin="0,14,0,0" />
+                                <TextBlock Text="Pivô inicial provisório: centro horizontal / 10% da altura. A posição exata da dobradiça e o contato com o switch precisam ser calibrados individualmente por modelo."
+                                           TextWrapping="Wrap" Foreground="#64748B" FontSize="11" Margin="0,12,0,0" />
+                            </StackPanel>
+                        </Grid>
+                        <Border Grid.Row="2" Background="#EEF2F6" CornerRadius="6" Padding="9" Margin="0,10,0,0">
+                            <TextBlock Text="Curso visual provisório: -15° na posição 0, 0° na posição 50 e +15° na posição 100. Confirme a proporção, a ordem das camadas e o eixo de movimento antes da promoção definitiva dos assets."
+                                       TextWrapping="Wrap" Foreground="#334155" />
+                        </Border>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
         </TabControl>
     </DockPanel>
 </Window>
