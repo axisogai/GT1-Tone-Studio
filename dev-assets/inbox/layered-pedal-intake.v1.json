@@ -29,7 +29,20 @@
     "preserveSharedCanvas": true,
     "independentLayerStretchingAllowed": false,
     "runtimeEnabledByDefault": false,
-    "approvalRequired": true
+    "approvalRequired": true,
+    "baseIsFixed": true,
+    "topIsMovable": true,
+    "topRendersAboveBase": true,
+    "pedalPositionRange": [
+      0,
+      100
+    ],
+    "topRotationDegreesAtPosition0": -15,
+    "topRotationDegreesAtPosition50": 0,
+    "topRotationDegreesAtPosition100": 15,
+    "rotationMapping": "linear; clamp position to 0..100",
+    "hingePivotRequiresPerAssetCalibration": true,
+    "footswitchContactAlignmentRequiresPerAssetCalibration": true
   },
   "assets": [
     {
