@@ -44,6 +44,12 @@ As duas imagens `boss expressao ..._transparent` usam o mesmo canvas 832 × 1248
 
 O inventário de máquina correspondente foi criado em `dev-assets/inbox/layered-pedal-intake.v1.json`. Ele registra os pares, categorias provisórias, dimensões comuns, formato RGBA, validação CRC e IDs imutáveis dos blobs Git. Todos os pares permanecem `unreviewed` e `runtimeEnabled: false`; Boomerang e POD XT permanecem sem categoria atribuída para evitar inferência de função.
 
+## Revisão visual preliminar
+
+As sete montagens novas (Boomerang, BOSS Wah 2, Colorsound, Cry Baby, POD XT, RMC e Vox) e o par BOSS Expression já existente foram abertas individualmente em prévia. As camadas estão centralizadas no canvas compartilhado; não foi observado, nessa escala, um desalinhamento grosseiro ou uma inversão de identidade entre base e topo. A leitura visual confirma a separação funcional pretendida: a base contém o corpo/mecanismo e o topo contém a superfície de apoio/treadle. Boomerang e POD XT foram classificados provisoriamente como pedais treadle/expressão para fins de intake, sem atribuir um efeito GT-1 ou afirmar um modelo específico além do rótulo dos arquivos.
+
+Esta revisão não substitui composição real em camadas. Ainda é necessário medir a área não transparente, verificar o eixo de articulação e a zona de contato, testar a sobreposição no WPF e obter validação visual do usuário antes de promover as imagens.
+
 ## Regras para a próxima etapa
 
 1. Tratar cada par base/topo como uma montagem de duas camadas, não como duas imagens completas sobrepostas.
@@ -59,5 +65,6 @@ O inventário de máquina correspondente foi criado em `dev-assets/inbox/layered
 - Intake do lote: concluído.
 - Dimensões, formato/canal alpha do cabeçalho e estrutura/CRC de todos os chunks: verificados.
 - Área útil, margens transparentes e geometria real da montagem: pendentes.
-- Aprovação visual individual: pendente.
+- Prévia visual individual: concluída; sem defeito grosseiro de alinhamento observado.
+- Medição da geometria, teste de composição WPF e aprovação final: pendentes.
 - Promoção para assets de runtime e integração WPF: pendentes.
