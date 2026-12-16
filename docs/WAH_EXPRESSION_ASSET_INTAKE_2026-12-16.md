@@ -1,0 +1,59 @@
+# Intake de imagens Wah e Expression — 2026-12-16
+
+## Origem e revisão
+
+- Repositório: `axisogai/GT1-Tone-Studio`
+- Branch: `feature/pedal-color-coding`
+- Commit de upload: `1b64752962fb8e6214a167842b7fa09687c107ca` (`Add files via upload`)
+- Pasta: `dev-assets/inbox/`
+- O usuário informou que este lote contém imagens atualizadas com proporções corrigidas para pedais Wah e Expression.
+- Os originais permanecem intactos e em área de intake; nenhum deles é referenciado em runtime.
+
+## Auditoria técnica do cabeçalho PNG
+
+As 14 imagens deste lote foram lidas como PNG. Todas têm **832 × 1248 px**, profundidade de 8 bits e tipo de cor PNG 6 (**RGBA**, com canal alpha). A razão do canvas é 2:3 em todos os arquivos. Isso confirma dimensões/canvas consistentes, mas não prova por si só a proporção do objeto visível: margens transparentes e área útil ainda precisam de auditoria por pixels.
+
+| Par | Arquivo | Bytes | Git blob SHA |
+|---|---|---:|---|
+| Boomerang — base | `boomerang base.png` | 1,370,514 | `af9c00dd6fea6092b4fc248b6b7dec56db8a66ee` |
+| Boomerang — topo | `boomerang topo.png` | 898,856 | `af76ddf37f39ac7be6e756b3bdcb173f548036d2` |
+| BOSS Wah 2 — base | `boss wah 2 base.png` | 2,013,713 | `cf3bef38c9300b1dc71260f247b268828abdfd87` |
+| BOSS Wah 2 — topo | `boss wah 2 topo.png` | 1,891,732 | `7db51c50506aa1037e51a00f6cf0e4e0ce1637fa` |
+| Colorsound — base | `colorsound base.png` | 1,069,977 | `1b4f3fb010a7035193c61447a9b75e71ea545c5c` |
+| Colorsound — topo | `colorsound topo.png` | 756,824 | `9d01acc76177ac4e2b03d2c4ecaf24e8a2b30ad2` |
+| Cry Baby — base | `cry baby base.png` | 1,024,797 | `8624be970734e84c416d3bd6cd14ec8bbb69459b` |
+| Cry Baby — topo | `cry baby topo.png` | 420,287 | `b481f76923d16781c5f56407c47070f637b76002` |
+| POD XT — base | `pod xt base.png` | 1,344,803 | `89c74bf967d4cce121b61eb982565831c043c942` |
+| POD XT — topo | `pod xt topo.png` | 2,257,947 | `af2e81cab013e0c7c8d96fec1de8839f292da200` |
+| RMC — base | `rmc base.png` | 1,179,230 | `13210909b2bf386dd3db000370ac4dd9070cec10` |
+| RMC — topo | `rmc topo.png` | 424,550 | `333df1064b5d70816e252b02980449f4c0534514` |
+| Vox — base | `vox base.png` | 1,409,213 | `5e12de0f3bde85c85bc9e2d5c966ae7c5a897124` |
+| Vox — topo | `vox topo.png` | 488,649 | `f1474114202dab2fe7032ba1ed88a0cc61a7dc86` |
+
+## Referências de Expression já existentes no inbox
+
+| Arquivo | Dimensões | Cor PNG | Git blob SHA |
+|---|---:|---|---|
+| `boss expressao base_transparent.png` | 832 × 1248 | RGBA 8-bit | `115494005b6c0e0e1bef0765ca5e68bd662e3e63` |
+| `boss expressao topo_transparent.png` | 832 × 1248 | RGBA 8-bit | `e3d855630d7a87e94cb1e23d14060c1f0f0589e7` |
+| `boss expressao.png` (versão anterior) | 848 × 1264 | RGBA 8-bit | `9c30220f3605e0410ccbddf25215d26c2f5d960d` |
+
+As duas imagens `boss expressao ..._transparent` usam o mesmo canvas 832 × 1248 do novo lote. A imagem única `boss expressao.png` é uma versão anterior e não deve substituir o par separado base/topo.
+
+## Regras para a próxima etapa
+
+1. Tratar cada par base/topo como uma montagem de duas camadas, não como duas imagens completas sobrepostas.
+2. Manter a base atrás e o topo à frente; ambos devem compartilhar o mesmo sistema de coordenadas do canvas.
+3. Não redimensionar base e topo independentemente para “forçar” encaixe. Preservar proporções e usar uma escala comum; ajustar somente posicionamento/transformação documentada.
+4. Verificar limites de pixels não transparentes, centro de contato, eixo/dobradiça e alinhamento antes de aprovar cada montagem.
+5. Não inferir a identidade técnica do efeito GT-1 pelo nome ou aparência do equipamento.
+6. Não promover estes arquivos para recursos de runtime até concluir inspeção visual, margens alpha, hash SHA-256 e revisão da montagem.
+7. Nenhuma comunicação com a pedaleira ou gravação de preset é permitida nesta etapa.
+
+## Estado
+
+- Intake do lote: concluído.
+- Dimensões e formato/canal alpha do cabeçalho: verificados.
+- Área útil, margens transparentes e geometria real da montagem: pendentes.
+- Aprovação visual individual: pendente.
+- Promoção para assets de runtime e integração WPF: pendentes.
