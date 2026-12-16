@@ -21,6 +21,7 @@ public sealed class PresetLibraryViewModel : ObservableObject
         BossGt1Equivalences = new BossGt1EquivalenceViewModel();
         PresetImport = new PresetImportViewModel();
         PresetCompare = new PresetCompareViewModel();
+        PedalLayerPreview = new PedalLayerPreviewViewModel();
         RefreshCommand = new AsyncRelayCommand(RefreshAsync, () => !IsBusy);
         SelectVisibleCommand = new RelayCommand(SelectVisible);
         ClearSelectionCommand = new RelayCommand(ClearSelection);
@@ -31,6 +32,7 @@ public sealed class PresetLibraryViewModel : ObservableObject
     public BossGt1EquivalenceViewModel BossGt1Equivalences { get; }
     public PresetImportViewModel PresetImport { get; }
     public PresetCompareViewModel PresetCompare { get; }
+    public PedalLayerPreviewViewModel PedalLayerPreview { get; }
 
     public ObservableCollection<PresetLibraryItemViewModel> Items { get; } = [];
     public ObservableCollection<PresetLibraryGroupViewModel> Groups { get; } = [];
