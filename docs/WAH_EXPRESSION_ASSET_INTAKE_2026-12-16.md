@@ -66,6 +66,8 @@ A nova aba `Pedais Wah / Expression` permite selecionar cada par e testar `PEDAL
 
 Esta aba é uma bancada de revisão de assets: não seleciona efeitos, não altera presets, não escreve na GT-1 e não significa que os pares já foram aprovados para a Studio View de produção.
 
+A implementação WPF passou Restore, Build e Test e gerou o pacote Windows x64 no GitHub Actions run `49713366029` (commit `1067053ca0a36c463884c34b0def5c5a44765212`). O procedimento de validação manual está em `docs/WINDOWS_PEDAL_LAYER_PREVIEW_TEST_2026-12-16.md`.
+
 ## Regras para a próxima etapa
 
 1. Tratar cada par base/topo como uma montagem de duas camadas, não como duas imagens completas sobrepostas.
