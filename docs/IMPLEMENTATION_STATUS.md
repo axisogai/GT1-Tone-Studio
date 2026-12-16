@@ -18,7 +18,7 @@ This section supersedes older status statements below when they conflict.
 ## Repository and safety
 - Working branch: `feature/pedal-color-coding`; PR #1 remains open and Draft, targeting `main`. No merge or change to `main` has been performed.
 - Latest code commits for this work: `89cc617` (layered model), `d447fb6` (tests), and `46f41aa` (cross-platform path validation). The asset intake report is in `3064dda`.
-- CI is being checked for the latest code commit; no passing result is claimed until the run completes.
+- CI for code commit `46f41aa540370ea8c76c0034cc1a374e2b13b3f4` completed successfully in Windows Preview Package run `49712395859`: Restore, Build, Test, self-contained Windows x64 Publish, ZIP creation and artifact upload all passed. Later commits in this sequence only update documentation/intake metadata. PR #1 is still open and Draft; no merge.
 - No preset bytes, hardware, or device memory are modified. No hardware connection, preset load, or write operation is part of this work.
 
 ---
