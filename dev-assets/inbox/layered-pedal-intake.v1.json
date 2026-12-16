@@ -42,7 +42,10 @@
     "topRotationDegreesAtPosition100": 15,
     "rotationMapping": "linear; clamp position to 0..100",
     "hingePivotRequiresPerAssetCalibration": true,
-    "footswitchContactAlignmentRequiresPerAssetCalibration": true
+    "footswitchContactAlignmentRequiresPerAssetCalibration": true,
+    "previewTab": "Pedais Wah / Expression",
+    "previewOnly": true,
+    "baseAndTopUseIdenticalControlBounds": true
   },
   "assets": [
     {
@@ -54,7 +57,9 @@
       "baseGitBlobSha": "cf3bef38c9300b1dc71260f247b268828abdfd87",
       "topGitBlobSha": "7db51c50506aa1037e51a00f6cf0e4e0ce1637fa",
       "approvalStatus": "unreviewed",
-      "runtimeEnabled": false
+      "runtimeEnabled": false,
+      "previewEnabled": true,
+      "previewPath": "data/assets/pedals/layered-preview/boss-2"
     },
     {
       "id": "layered-wah-colorsound",
@@ -65,7 +70,9 @@
       "baseGitBlobSha": "1b4f3fb010a7035193c61447a9b75e71ea545c5c",
       "topGitBlobSha": "9d01acc76177ac4e2b03d2c4ecaf24e8a2b30ad2",
       "approvalStatus": "unreviewed",
-      "runtimeEnabled": false
+      "runtimeEnabled": false,
+      "previewEnabled": true,
+      "previewPath": "data/assets/pedals/layered-preview/colorsound"
     },
     {
       "id": "layered-wah-cry-baby",
@@ -76,7 +83,9 @@
       "baseGitBlobSha": "8624be970734e84c416d3bd6cd14ec8bbb69459b",
       "topGitBlobSha": "b481f76923d16781c5f56407c47070f637b76002",
       "approvalStatus": "unreviewed",
-      "runtimeEnabled": false
+      "runtimeEnabled": false,
+      "previewEnabled": true,
+      "previewPath": "data/assets/pedals/layered-preview/cry-baby"
     },
     {
       "id": "layered-pedal-boomerang",
@@ -88,7 +97,9 @@
       "topGitBlobSha": "af76ddf37f39ac7be6e756b3bdcb173f548036d2",
       "approvalStatus": "unreviewed",
       "runtimeEnabled": false,
-      "note": "Classified as an expression/treadle-pedal illustration for intake; exact model and GT-1 effect relationship are not inferred."
+      "note": "Classified as an expression/treadle-pedal illustration for intake; exact model and GT-1 effect relationship are not inferred.",
+      "previewEnabled": true,
+      "previewPath": "data/assets/pedals/layered-preview/boomerang"
     },
     {
       "id": "layered-pedal-pod-xt",
@@ -100,7 +111,9 @@
       "topGitBlobSha": "af2e81cab013e0c7c8d96fec1de8839f292da200",
       "approvalStatus": "unreviewed",
       "runtimeEnabled": false,
-      "note": "Classified as an expression/treadle-pedal illustration for intake; exact model and GT-1 effect relationship are not inferred."
+      "note": "Classified as an expression/treadle-pedal illustration for intake; exact model and GT-1 effect relationship are not inferred.",
+      "previewEnabled": true,
+      "previewPath": "data/assets/pedals/layered-preview/pod-xt"
     },
     {
       "id": "layered-wah-rmc",
@@ -111,7 +124,9 @@
       "baseGitBlobSha": "13210909b2bf386dd3db000370ac4dd9070cec10",
       "topGitBlobSha": "333df1064b5d70816e252b02980449f4c0534514",
       "approvalStatus": "unreviewed",
-      "runtimeEnabled": false
+      "runtimeEnabled": false,
+      "previewEnabled": true,
+      "previewPath": "data/assets/pedals/layered-preview/rmc"
     },
     {
       "id": "layered-wah-vox",
@@ -122,7 +137,9 @@
       "baseGitBlobSha": "5e12de0f3bde85c85bc9e2d5c966ae7c5a897124",
       "topGitBlobSha": "f1474114202dab2fe7032ba1ed88a0cc61a7dc86",
       "approvalStatus": "unreviewed",
-      "runtimeEnabled": false
+      "runtimeEnabled": false,
+      "previewEnabled": true,
+      "previewPath": "data/assets/pedals/layered-preview/vox"
     },
     {
       "id": "layered-expression-boss-generic",
@@ -134,7 +151,9 @@
       "topGitBlobSha": "e3d855630d7a87e94cb1e23d14060c1f0f0589e7",
       "approvalStatus": "unreviewed",
       "runtimeEnabled": false,
-      "sourceNote": "Previously uploaded split pair in the same inbox; the older single boss expressao.png is not a replacement for this pair."
+      "sourceNote": "Previously uploaded split pair in the same inbox; the older single boss expressao.png is not a replacement for this pair.",
+      "previewEnabled": true,
+      "previewPath": "data/assets/pedals/layered-preview/boss-generic"
     }
   ],
   "limitations": [
