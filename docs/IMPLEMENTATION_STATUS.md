@@ -14,12 +14,14 @@ This section supersedes older status statements below when they conflict.
 - Added a cross-platform validator for relative asset paths, finite canvas/transform values and normalized pivot coordinates. Windows drive-rooted and UNC paths are rejected even when validation runs on a non-Windows host.
 - Added `PedalTreadleMotion`: PEDAL POS 0–100 maps linearly to -15° / 0° / +15° at positions 0 / 50 / 100; out-of-range values are clamped and non-finite values rejected.
 - Added xUnit coverage for shared-canvas pairs, path traversal/rooted paths, invalid aspect ratio/scale/pivot, non-finite transforms and treadle travel.
-- This is a Core model and validation groundwork only. It is not yet wired into WPF rendering, does not promote the newly uploaded images, and does not claim that their visible outlines align. The renderer must keep the base fixed and draw the movable top above it, preserve the shared source canvas and avoid independent image stretching. The top rotates around a per-model hinge pivot; switch/contact alignment also requires per-model calibration.
+- Added a dedicated WPF `Pedais Wah / Expression` preview tab. Eight base/top pairs (seven new pairs plus the existing BOSS Expression pair) are packaged under `data/assets/pedals/layered-preview/` as preview-only copies that reuse the exact inbox Git blobs; originals remain unchanged.
+- The preview renders base first and top second in identical 280 × 420 bounds. The base remains fixed; only the top rotates with the PEDAL POS slider. The initial pivot (50% width / 10% height) is explicitly provisional and requires per-model calibration. The old Studio View animation that rotated the whole single-image pedal has been removed to avoid implying incorrect mechanics.
+- The preview tab is isolated from preset semantics and hardware. Production Studio View bindings remain pending until the user validates the layered appearance and per-model hinge/switch alignment.
 
 ## Repository and safety
 - Working branch: `feature/pedal-color-coding`; PR #1 remains open and Draft, targeting `main`. No merge or change to `main` has been performed.
 - Latest code commits for this work: `89cc617` (layered model), `d447fb6` (tests), and `46f41aa` (cross-platform path validation). The asset intake report is in `3064dda`.
-- CI for code commit `46f41aa540370ea8c76c0034cc1a374e2b13b3f4` completed successfully in Windows Preview Package run `49712395859`: Restore, Build, Test, self-contained Windows x64 Publish, ZIP creation and artifact upload all passed. Later commits in this sequence only update documentation/intake metadata. PR #1 is still open and Draft; no merge.
+- CI for code commit `46f41aa540370ea8c76c0034cc1a374e2b13b3f4` completed successfully in Windows Preview Package run `49712395859`: Restore, Build, Test, self-contained Windows x64 Publish, ZIP creation and artifact upload all passed. The newer WPF preview tab and packaged image pairs are awaiting their own CI run. PR #1 is still open and Draft; no merge.
 - No preset bytes, hardware, or device memory are modified. No hardware connection, preset load, or write operation is part of this work.
 
 ---
