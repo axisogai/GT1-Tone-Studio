@@ -59,7 +59,7 @@
       "approvalStatus": "unreviewed",
       "runtimeEnabled": false,
       "previewEnabled": true,
-      "previewPath": "data/assets/pedals/layered-preview/boss-2"
+      "previewPath": "data/assets/pedals/layered-preview/boss-wah-2"
     },
     {
       "id": "layered-wah-colorsound",
@@ -153,7 +153,7 @@
       "runtimeEnabled": false,
       "sourceNote": "Previously uploaded split pair in the same inbox; the older single boss expressao.png is not a replacement for this pair.",
       "previewEnabled": true,
-      "previewPath": "data/assets/pedals/layered-preview/boss-generic"
+      "previewPath": "data/assets/pedals/layered-preview/boss-expression"
     }
   ],
   "limitations": [
