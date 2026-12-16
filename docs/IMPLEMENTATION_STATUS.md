@@ -1,3 +1,28 @@
+# Current verified snapshot — 2026-12-16
+
+This section supersedes older status statements below when they conflict.
+
+## Wah and Expression image intake
+- The user uploaded a new batch in commit `1b64752962fb8e6214a167842b7fa09687c107ca` under `dev-assets/inbox/`: seven base/top pairs (Boomerang, BOSS Wah 2, Colorsound, Cry Baby, POD XT, RMC and Vox).
+- PNG IHDR headers were read directly from the Git blobs. All 14 files are 832 × 1248 px, 8-bit RGBA (color type 6). This confirms a shared canvas size, not the visible silhouette bounds or exact mechanical alignment.
+- The existing split BOSS expression pair (`boss expressao base_transparent.png` and `boss expressao topo_transparent.png`) also uses 832 × 1248 RGBA. The older single image `boss expressao.png` is 848 × 1264 and must not replace the split pair.
+- File sizes and Git blob IDs are recorded in `docs/WAH_EXPRESSION_ASSET_INTAKE_2026-12-16.md`.
+- The original uploads remain unchanged in `dev-assets/inbox/`. No inbox image is used by the application at runtime. Pixel-level alpha histogram, visible-pixel bounds, hinge/contact alignment, visual approval, SHA-256 and provenance/licensing review remain pending.
+
+## Layered pedal presentation groundwork
+- Added `LayeredPedalAssetDefinition` in Core to model a base image behind a top image, using one shared canvas/aspect ratio and one top-layer transform (offset, scale, rotation and pivot).
+- Added a cross-platform validator for relative asset paths, finite canvas/transform values and normalized pivot coordinates. Windows drive-rooted and UNC paths are rejected even when validation runs on a non-Windows host.
+- Added xUnit coverage for valid shared-canvas pairs, path traversal/rooted paths, invalid aspect ratio/scale/pivot and non-finite transforms.
+- This is a Core model and validation groundwork only. It is not yet wired into WPF rendering, does not promote the newly uploaded images, and does not claim that their visible outlines align. The renderer must draw base first and top second, preserving the shared source canvas and avoiding independent image stretching.
+
+## Repository and safety
+- Working branch: `feature/pedal-color-coding`; PR #1 remains open and Draft, targeting `main`. No merge or change to `main` has been performed.
+- Latest code commits for this work: `89cc617` (layered model), `d447fb6` (tests), and `46f41aa` (cross-platform path validation). The asset intake report is in `3064dda`.
+- CI is being checked for the latest code commit; no passing result is claimed until the run completes.
+- No preset bytes, hardware, or device memory are modified. No hardware connection, preset load, or write operation is part of this work.
+
+---
+
 # Current verified snapshot — 2026-12-15
 
 This section supersedes older status statements below when they conflict.
