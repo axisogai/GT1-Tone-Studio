@@ -58,6 +58,14 @@ Esta revisão não substitui composição real em camadas. Ainda é necessário 
 - O pivô deve ficar no eixo real da dobradiça e será calibrado individualmente por modelo; a zona de contato do topo com o switch da base também precisa de calibração.
 - A implementação Core de `PedalTreadleMotion` e seus testes automatizados já representam o mapeamento de posição/ângulo. A composição visual WPF e a calibração por imagem ainda não foram ligadas.
 
+## Prévia WPF isolada
+
+Os oito pares (sete do lote novo e o par BOSS Expression existente) foram disponibilizados como cópias binárias em `data/assets/pedals/layered-preview/<modelo>/`; os blobs Git são os mesmos dos originais do inbox. O projeto já copia esses PNGs para a saída por meio do glob de assets de pedais.
+
+A nova aba `Pedais Wah / Expression` permite selecionar cada par e testar `PEDAL POS` de 0 a 100. A base é desenhada primeiro e permanece fixa; o topo é desenhado por cima, com os mesmos limites 280 × 420 e rotação vinculada ao valor de posição. O pivô inicial é provisório (50% da largura, 10% da altura) e a aba declara essa limitação. A antiga animação decorativa que girava o pedal inteiro na Studio View foi removida para não representar movimento mecânico incorreto.
+
+Esta aba é uma bancada de revisão de assets: não seleciona efeitos, não altera presets, não escreve na GT-1 e não significa que os pares já foram aprovados para a Studio View de produção.
+
 ## Regras para a próxima etapa
 
 1. Tratar cada par base/topo como uma montagem de duas camadas, não como duas imagens completas sobrepostas.
@@ -75,4 +83,5 @@ Esta revisão não substitui composição real em camadas. Ainda é necessário 
 - Área útil, margens transparentes e geometria real da montagem: pendentes.
 - Prévia visual individual: concluída; sem defeito grosseiro de alinhamento observado.
 - Medição da geometria, calibração do pivô/switch, teste de composição WPF e aprovação final: pendentes.
-- Promoção para assets de runtime e integração WPF: pendentes.
+- Cópias de prévia WPF: adicionadas sob `data/assets/pedals/layered-preview/`; originais do inbox preservados.
+- Integração na Studio View de produção e calibração individual: pendentes.
