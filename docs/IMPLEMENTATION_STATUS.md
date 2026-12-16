@@ -16,7 +16,7 @@ This section supersedes older status statements below when they conflict.
 - Added xUnit coverage for shared-canvas pairs, path traversal/rooted paths, invalid aspect ratio/scale/pivot, non-finite transforms and treadle travel.
 - Added a dedicated WPF `Pedais Wah / Expression` preview tab. Eight base/top pairs (seven new pairs plus the existing BOSS Expression pair) are packaged under `data/assets/pedals/layered-preview/` as preview-only copies that reuse the exact inbox Git blobs; originals remain unchanged.
 - The preview renders base first and top second in identical 280 × 420 bounds. The base remains fixed; only the top rotates with the PEDAL POS slider. The initial pivot (50% width / 10% height) is explicitly provisional and requires per-model calibration. The old Studio View animation that rotated the whole single-image pedal has been removed to avoid implying incorrect mechanics.
-- The preview tab is isolated from preset semantics and hardware. Production Studio View bindings remain pending until the user validates the layered appearance and per-model hinge/switch alignment.
+- The preview tab is isolated from preset semantics and hardware. Production Studio View bindings remain pending until the user validates the layered appearance and per-model hinge/switch alignment. The manual acceptance procedure is in `docs/WINDOWS_PEDAL_LAYER_PREVIEW_TEST_2026-12-16.md`.
 
 ## Repository and safety
 - Working branch: `feature/pedal-color-coding`; PR #1 remains open and Draft, targeting `main`. No merge or change to `main` has been performed.
