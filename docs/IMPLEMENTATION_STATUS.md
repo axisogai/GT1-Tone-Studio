@@ -12,8 +12,9 @@ This section supersedes older status statements below when they conflict.
 ## Layered pedal presentation groundwork
 - Added `LayeredPedalAssetDefinition` in Core to model a base image behind a top image, using one shared canvas/aspect ratio and one top-layer transform (offset, scale, rotation and pivot).
 - Added a cross-platform validator for relative asset paths, finite canvas/transform values and normalized pivot coordinates. Windows drive-rooted and UNC paths are rejected even when validation runs on a non-Windows host.
-- Added xUnit coverage for valid shared-canvas pairs, path traversal/rooted paths, invalid aspect ratio/scale/pivot and non-finite transforms.
-- This is a Core model and validation groundwork only. It is not yet wired into WPF rendering, does not promote the newly uploaded images, and does not claim that their visible outlines align. The renderer must draw base first and top second, preserving the shared source canvas and avoiding independent image stretching.
+- Added `PedalTreadleMotion`: PEDAL POS 0–100 maps linearly to -15° / 0° / +15° at positions 0 / 50 / 100; out-of-range values are clamped and non-finite values rejected.
+- Added xUnit coverage for shared-canvas pairs, path traversal/rooted paths, invalid aspect ratio/scale/pivot, non-finite transforms and treadle travel.
+- This is a Core model and validation groundwork only. It is not yet wired into WPF rendering, does not promote the newly uploaded images, and does not claim that their visible outlines align. The renderer must keep the base fixed and draw the movable top above it, preserve the shared source canvas and avoid independent image stretching. The top rotates around a per-model hinge pivot; switch/contact alignment also requires per-model calibration.
 
 ## Repository and safety
 - Working branch: `feature/pedal-color-coding`; PR #1 remains open and Draft, targeting `main`. No merge or change to `main` has been performed.
