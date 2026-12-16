@@ -40,6 +40,10 @@ As 14 imagens deste lote foram lidas como PNG. Todas têm **832 × 1248 px**, pr
 
 As duas imagens `boss expressao ..._transparent` usam o mesmo canvas 832 × 1248 do novo lote. A imagem única `boss expressao.png` é uma versão anterior e não deve substituir o par separado base/topo.
 
+## Manifesto de intake
+
+O inventário de máquina correspondente foi criado em `dev-assets/inbox/layered-pedal-intake.v1.json`. Ele registra os pares, categorias provisórias, dimensões comuns, formato RGBA, validação CRC e IDs imutáveis dos blobs Git. Todos os pares permanecem `unreviewed` e `runtimeEnabled: false`; Boomerang e POD XT permanecem sem categoria atribuída para evitar inferência de função.
+
 ## Regras para a próxima etapa
 
 1. Tratar cada par base/topo como uma montagem de duas camadas, não como duas imagens completas sobrepostas.
