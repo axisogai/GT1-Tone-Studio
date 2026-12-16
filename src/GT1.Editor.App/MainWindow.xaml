@@ -425,17 +425,6 @@
                                                         <Setter Property="Width" Value="150" />
                                                         <Setter Property="Height" Value="84" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding IsExpressionPedal}" Value="True">
-                                                            <DataTrigger.EnterActions>
-                                                                <BeginStoryboard x:Name="CardExpressionPedalMotion">
-                                                                    <Storyboard AutoReverse="True" RepeatBehavior="Forever">
-                                                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
-                                                                                         From="-7" To="7" Duration="0:0:0.7" />
-                                                                    </Storyboard>
-                                                                </BeginStoryboard>
-                                                            </DataTrigger.EnterActions>
-                                                            <DataTrigger.ExitActions><StopStoryboard BeginStoryboardName="CardExpressionPedalMotion" /></DataTrigger.ExitActions>
-                                                        </DataTrigger>
                                                         <DataTrigger Binding="{Binding IsAmplifier}" Value="True">
                                                             <Setter Property="Width" Value="84" />
                                                             <Setter Property="Height" Value="120" />
