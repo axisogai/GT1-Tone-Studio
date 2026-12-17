@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Media.Media3D;
 using GT1.Editor.Core.Presentation;
 
 namespace GT1.Editor.App.ViewModels;
@@ -13,7 +14,7 @@ namespace GT1.Editor.App.ViewModels;
 /// </summary>
 public sealed class PedalLayerPreviewViewModel : ObservableObject
 {
-    private readonly RotateTransform _topRotation = new();
+    private readonly AxisAngleRotation3D _topRotation = new(new Vector3D(1, 0, 0), 0);
     private PedalLayerPreviewItem? _selectedPedal;
     private int _pedalPosition = 50;
 
@@ -62,7 +63,7 @@ public sealed class PedalLayerPreviewViewModel : ObservableObject
 
     public double RotationDegrees => PedalTreadleMotion.ToRotationDegrees(PedalPosition);
     public string RotationLabel => $"{RotationDegrees:+0.0;-0.0;0.0}°";
-    public RotateTransform TopRotation => _topRotation;
+    public AxisAngleRotation3D TopRotation => _topRotation;
     public bool HasSelectedImages => SelectedPedal?.BaseImage is not null && SelectedPedal.TopImage is not null;
 
     public string SelectedPedalStatus => SelectedPedal is null
@@ -118,4 +119,7 @@ public sealed record PedalLayerPreviewItem(
     string Category,
     ImageSource? BaseImage,
     ImageSource? TopImage,
-    Point HingePivot);
+    Point HingePivot)
+{
+    public double HingeCenterY => PedalTreadleProjection.ToWorldY(HingePivot.Y);
+}

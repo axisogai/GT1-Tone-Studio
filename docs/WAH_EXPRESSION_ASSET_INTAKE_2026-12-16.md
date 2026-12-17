@@ -52,17 +52,19 @@ Esta revisão não substitui composição real em camadas. Ainda é necessário 
 
 ## Contrato de movimento já definido para o Studio View
 
-- A base permanece fixa; a camada superior/treadle é móvel e deve ser renderizada acima da base.
+- A base permanece fixa; somente a camada superior/treadle se move, renderizada acima da base.
 - O parâmetro `PEDAL POS` controla a posição de 0 a 100.
-- Curso visual definido: -15° na posição 0, 0° na posição 50 e +15° na posição 100. A interpolação é linear e a entrada é limitada ao intervalo 0–100.
-- O pivô deve ficar no eixo real da dobradiça e será calibrado individualmente por modelo; a zona de contato do topo com o switch da base também precisa de calibração.
+- O movimento é uma inclinação em profundidade sobre um eixo horizontal transversal à largura do pedal. Não se deve girar a imagem no próprio plano (eixo Z), pois isso produz rotação horizontal/diagonal incorreta.
+- A prévia WPF usa um plano texturizado em `Viewport3D`, câmera em perspectiva e rotação 3D no eixo X; a textura preserva o canvas comum e a transparência do PNG.
+- Curso visual provisório: -15° na posição 0, 0° na posição 50 e +15° na posição 100. A interpolação é linear e a entrada é limitada ao intervalo 0–100.
+- O pivô atual (centro horizontal / 10% da altura) é inicial e não representa calibração mecânica final. Deve ser ajustado individualmente para o eixo real da dobradiça e para a zona de contato do topo com o switch da base.
 - A implementação Core de `PedalTreadleMotion` e seus testes automatizados já representam o mapeamento de posição/ângulo. A composição visual WPF e a calibração por imagem ainda não foram ligadas.
 
 ## Prévia WPF isolada
 
 Os oito pares (sete do lote novo e o par BOSS Expression existente) foram disponibilizados como cópias binárias em `data/assets/pedals/layered-preview/<modelo>/`; os blobs Git são os mesmos dos originais do inbox. O projeto já copia esses PNGs para a saída por meio do glob de assets de pedais.
 
-A nova aba `Pedais Wah / Expression` permite selecionar cada par e testar `PEDAL POS` de 0 a 100. A base é desenhada primeiro e permanece fixa; o topo é desenhado por cima, com os mesmos limites 280 × 420 e rotação vinculada ao valor de posição. O pivô inicial é provisório (50% da largura, 10% da altura) e a aba declara essa limitação. A antiga animação decorativa que girava o pedal inteiro na Studio View foi removida para não representar movimento mecânico incorreto.
+A nova aba `Pedais Wah / Expression` permite selecionar cada par e testar `PEDAL POS` de 0 a 100. A base é desenhada primeiro e permanece fixa; o topo é desenhado por cima como plano texturizado em 3D, com canvas de 280 × 420 e inclinação em profundidade ao redor de um eixo horizontal (X). A rotação em perspectiva substitui a rotação plana da imagem. O pivô inicial permanece provisório (50% da largura, 10% da altura) e a aba declara essa limitação. A antiga animação decorativa que girava o pedal inteiro na Studio View foi removida para não representar movimento mecânico incorreto.
 
 Esta aba é uma bancada de revisão de assets: não seleciona efeitos, não altera presets, não escreve na GT-1 e não significa que os pares já foram aprovados para a Studio View de produção.
 

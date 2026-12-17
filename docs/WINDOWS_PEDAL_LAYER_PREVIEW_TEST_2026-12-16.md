@@ -13,12 +13,14 @@
 4. Confirme que:
    - a base permanece imóvel;
    - o topo aparece por cima da base;
-   - somente o topo gira;
+   - somente o topo se inclina em profundidade, em torno do eixo horizontal da dobradiça;
+   - o topo não gira no próprio plano (sem rotação horizontal/diagonal da imagem);
    - a proporção das duas camadas não muda;
    - a imagem não fica cortada nas extremidades durante o curso;
-   - o pivô acompanha a dobradiça real;
+   - o pivô permanece no eixo da dobradiça; sua posição ainda é provisória e deve ser calibrada por modelo;
    - o topo não encobre incorretamente o switch nem deixa de tocar a região de acionamento;
-   - logos e inscrições da base permanecem visíveis quando deveriam.
+   - logos e inscrições da base permanecem visíveis quando deveriam;
+   - a perspectiva não desloca o topo lateralmente nem altera sua largura por escala independente.
 
 ## Valores esperados
 | PEDAL POS | Inclinação exibida |
