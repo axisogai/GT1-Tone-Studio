@@ -69,7 +69,7 @@ public sealed class PedalLayerPreviewViewModel : ObservableObject
     public string SelectedPedalStatus => SelectedPedal is null
         ? "Selecione um conjunto de imagens."
         : HasSelectedImages
-            ? "Base fixa; topo sobreposto e móvel. Pivô provisório para validação visual."
+            ? "Base fixa; somente o topo inclina em profundidade no eixo horizontal da dobradiça. Pivô provisório para validação visual."
             : "Uma ou mais imagens não foram encontradas no pacote da aplicação.";
 
     private void AddPedal(string displayName, string id, string category)

@@ -58,7 +58,7 @@ Esta revisão não substitui composição real em camadas. Ainda é necessário 
 - A prévia WPF usa um plano texturizado em `Viewport3D`, câmera em perspectiva e rotação 3D no eixo X; a textura preserva o canvas comum e a transparência do PNG.
 - Curso visual provisório: -15° na posição 0, 0° na posição 50 e +15° na posição 100. A interpolação é linear e a entrada é limitada ao intervalo 0–100.
 - O pivô atual (centro horizontal / 10% da altura) é inicial e não representa calibração mecânica final. Deve ser ajustado individualmente para o eixo real da dobradiça e para a zona de contato do topo com o switch da base.
-- A implementação Core de `PedalTreadleMotion` e seus testes automatizados já representam o mapeamento de posição/ângulo. A composição visual WPF e a calibração por imagem ainda não foram ligadas.
+- A implementação Core de `PedalTreadleMotion` e `PedalTreadleProjection`, com testes automatizados, representa o mapeamento de posição/ângulo e o pivô no plano de perspectiva. A composição 3D WPF está ligada à bancada isolada de prévia; a calibração individual por imagem e a integração na Studio View de produção continuam pendentes.
 
 ## Prévia WPF isolada
 
