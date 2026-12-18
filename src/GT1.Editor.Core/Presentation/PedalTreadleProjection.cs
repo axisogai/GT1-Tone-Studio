@@ -11,6 +11,7 @@ public static class PedalTreadleProjection
     public const double HorizontalFieldOfViewDegrees = 45.0;
     public const double ViewportWidth = 320.0;
     public const double ViewportHeight = 480.0;
+    public const double SourceCanvasHeight = 1248.0;
     public const double ViewportAspectRatio = ViewportWidth / ViewportHeight;
     public const double CanvasScale = 0.875;
 
@@ -29,7 +30,7 @@ public static class PedalTreadleProjection
             throw new ArgumentOutOfRangeException(nameof(offsetPixels), "Pixel offset must be finite.");
 
         // Source-image Y grows downward, while world-space Y grows upward.
-        return -offsetPixels / (ViewportHeight * 2.6) * 2 * CanvasHalfHeight;
+        return -offsetPixels / SourceCanvasHeight * 2 * CanvasHalfHeight;
     }
 
     /// <summary>Converts a normalized top-to-bottom canvas Y coordinate (0..1) to world Y.</summary>
