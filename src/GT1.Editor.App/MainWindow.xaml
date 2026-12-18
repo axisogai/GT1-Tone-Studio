@@ -733,7 +733,7 @@
                                            Foreground="#475569" />
                                 <TextBlock Text="{Binding PedalLayerPreview.SelectedPedalStatus}"
                                            TextWrapping="Wrap" Margin="0,14,0,0" />
-                                <TextBlock Text="Eixo da dobradiça calibrado pela arte: entre o primeiro e o segundo terços da plataforma. O topo recebe um pequeno ajuste vertical para alinhar a montagem; confirme a posição final por modelo."
+                                <TextBlock Text="Eixo da dobradiça: aproximadamente a um terço da borda inferior da imagem do topo (medido de baixo para cima). O topo recebe um pequeno ajuste vertical para alinhar a montagem; confirme a posição final por modelo."
                                            TextWrapping="Wrap" Foreground="#64748B" FontSize="11" Margin="0,12,0,0" />
                             </StackPanel>
                         </Grid>
