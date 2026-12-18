@@ -636,7 +636,7 @@
                         </Grid.RowDefinitions>
                         <StackPanel Grid.Row="0" Margin="0,0,0,10">
                             <TextBlock Text="Prévia de camadas · Wah e Expression" FontSize="18" FontWeight="SemiBold" />
-                            <TextBlock Text="Escolha um conjunto base/topo e mova o controle PEDAL POS. A base permanece fixa; somente o topo gira sobre ela. Esta tela é uma bancada de validação visual, independente dos presets e sem comunicação com a pedaleira."
+                            <TextBlock Text="Escolha um conjunto base/topo e mova o controle PEDAL POS. A base permanece fixa; somente o topo inclina em profundidade sobre o eixo horizontal da dobradiça, sem girar no próprio plano. Esta tela é uma bancada de validação visual, independente dos presets e sem comunicação com a pedaleira."
                                        TextWrapping="Wrap" Margin="0,4,0,0" />
                         </StackPanel>
                         <Grid Grid.Row="1">
@@ -729,7 +729,7 @@
                                            Foreground="#475569" />
                                 <TextBlock Text="{Binding PedalLayerPreview.SelectedPedalStatus}"
                                            TextWrapping="Wrap" Margin="0,14,0,0" />
-                                <TextBlock Text="Pivô inicial provisório: centro horizontal / 10% da altura. A posição exata da dobradiça e o contato com o switch precisam ser calibrados individualmente por modelo."
+                                <TextBlock Text="Pivô inicial provisório: centro horizontal / 10% da altura. A inclinação é em profundidade; a posição exata da dobradiça e o contato com o switch ainda precisam ser calibrados individualmente por modelo."
                                            TextWrapping="Wrap" Foreground="#64748B" FontSize="11" Margin="0,12,0,0" />
                             </StackPanel>
                         </Grid>
