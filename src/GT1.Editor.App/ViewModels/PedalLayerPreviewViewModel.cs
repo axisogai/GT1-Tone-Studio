@@ -20,11 +20,11 @@ public sealed class PedalLayerPreviewViewModel : ObservableObject
 
     public PedalLayerPreviewViewModel()
     {
-        AddPedal("Cry Baby", "cry-baby", "wah", 0.437, -20);
-        AddPedal("RMC Real McCoy", "rmc", "wah", 0.428, -20);
-        AddPedal("VOX V846", "vox", "wah", 0.419, -20);
-        AddPedal("Colorsound", "colorsound", "wah", 0.415, -20);
-        AddPedal("BOSS Wah 2", "boss-wah-2", "wah", 0.404, -20);
+        AddPedal("Cry Baby", "cry-baby", "wah", 0.667, -20);
+        AddPedal("RMC Real McCoy", "rmc", "wah", 0.667, -20);
+        AddPedal("VOX V846", "vox", "wah", 0.667, -20);
+        AddPedal("Colorsound", "colorsound", "wah", 0.667, -20);
+        AddPedal("BOSS Wah 2", "boss-wah-2", "wah", 0.667, -20);
         AddPedal("Boomerang", "boomerang", "expression", 0.1, 0);
         AddPedal("POD XT", "pod-xt", "expression", 0.1, 0);
         AddPedal("BOSS Expression", "boss-expression", "expression", 0.1, 0);
@@ -69,7 +69,7 @@ public sealed class PedalLayerPreviewViewModel : ObservableObject
     public string SelectedPedalStatus => SelectedPedal is null
         ? "Selecione um conjunto de imagens."
         : HasSelectedImages
-            ? "Base fixa; somente o topo inclina em profundidade no eixo horizontal da dobradiça. Eixo ajustado para a região entre o primeiro e o segundo terços da plataforma."
+            ? "Base fixa; somente o topo inclina em profundidade no eixo horizontal da dobradiça, situado a um terço da borda inferior da imagem do topo."
             : "Uma ou mais imagens não foram encontradas no pacote da aplicação.";
 
     private void AddPedal(string displayName, string id, string category, double hingeY, double topOffsetPixelsY)
