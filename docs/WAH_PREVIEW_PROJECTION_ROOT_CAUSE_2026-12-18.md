@@ -51,3 +51,19 @@ As diferenças de silhueta entre cada par são próprias dos arquivos enviados; 
 - Testes unitários cobrem frustum, escala do canvas, coordenadas do pivô e entradas inválidas.
 - CI Windows run 50312140242 (commit de código 7b7596941ac71426f52ae9368cb8a3db52976222): auditoria dos PNGs, build, publish e empacotamento concluídos com sucesso; 230/230 testes aprovados (4 avisos preexistentes do analisador xUnit, 0 erros). Artifact ID 17233827872; SHA-256 35f52d555f6b19bdc87fd02f3082dea0dd434ca21056589aa2e176a45dd3cbe3.
 - Ainda é necessário validar visualmente os oito modelos nas posições 0, 50 e 100 no Windows. Não conectar nem gravar na GT-1.
+
+
+## Ajustes após as capturas de 18/12
+
+As capturas nas posições 50 e 100 confirmaram que a base ainda aparecia visualmente através da plataforma. A causa do material foi corrigida: a textura do topo usava EmissiveMaterial, cujo resultado é emissivo/aditivo; a renderização foi trocada para DiffuseMaterial com AmbientLight branco, mantendo o canal alpha original do PNG apenas nas áreas realmente transparentes.
+
+O pivô anterior (10% da altura do canvas) foi substituído por pivôs individuais estimados a partir da caixa opaca de cada plataforma, posicionados em aproximadamente 40% da área visível do topo:
+- Cry Baby: 43,7% do canvas;
+- RMC: 42,8%;
+- VOX: 41,9%;
+- Colorsound: 41,5%;
+- BOSS Wah 2: 40,4%.
+
+O topo dos cinco wahs recebe ainda um deslocamento inicial de 20 pixels para cima no canvas-fonte, sem editar os PNGs. Esse deslocamento é aplicado após a rotação, mantendo a articulação no ponto relativo definido. Pedais de expressão permanecem sem alteração de pivô/offset porque a solicitação atual se refere aos wahs.
+
+Os testes de projeção agora também cobrem conversão do deslocamento vertical e rejeição de valores não finitos. O ajuste ainda requer validação visual Windows nas posições 0, 50 e 100; não promover assets para runtime antes dessa validação.
