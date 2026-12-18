@@ -1,0 +1,53 @@
+# Diagnóstico da escala da prévia Wah / Expression — 2026-12-18
+
+## Causa raiz confirmada
+
+A prévia sobrepunha uma imagem 2D da base (280 × 420 DIPs) a uma malha 3D no viewport (320 × 480 DIPs). A câmera WPF usa PerspectiveCamera.FieldOfView como campo de visão horizontal, não vertical.
+
+A implementação anterior calculava WorldHalfHeight diretamente a partir de 45° como se esse ângulo fosse vertical. Para um viewport retrato com aspecto 320/480, isso fazia a malha 3D ocupar apenas aproximadamente 58,33% da largura e da altura esperadas. A base 2D, por sua vez, permanecia em 280 × 420 DIPs. O resultado visual era o topo cerca de 1/3 menor que a base, aparentando transparência/encaixe incorreto.
+
+Referência oficial: Microsoft Learn, propriedade PerspectiveCamera.FieldOfView, que define o campo de visão horizontal:
+https://learn.microsoft.com/pt-br/dotnet/api/system.windows.media.media3d.perspectivecamera.fieldofview?view=windowsdesktop-10.0
+
+## Correção geométrica
+
+Para distância da câmera 3, FOV horizontal 45° e viewport 320 × 480:
+
+- meia largura do frustum: 3 × tan(22,5°) = 1,2426406871;
+- meia altura do frustum: meia largura / (320/480) = 1,8639610307;
+- escala do canvas: 0,875;
+- meia largura da malha: 1,0873106012;
+- meia altura da malha: 1,6309659018.
+
+A malha foi ajustada para essas dimensões. A projeção Y do pivô agora usa a mesma meia altura corrigida. A base permanece 280 × 420; o topo passa a ocupar a mesma área de canvas projetada (280 × 420), sem ampliação arbitrária do PNG nem distorção independente.
+
+## Auditoria dos PNGs
+
+Foi adicionado tools/AssetAudit/inspect-layered-pedal-alpha.py e a etapa correspondente no workflow Windows Preview Package. O script decodifica PNG RGBA, mede pixels opacos, caixa delimitadora e maior componente conectado.
+
+Resultados relevantes (caixa de pixels com alpha >= 250; canvas 832 × 1248 em todos os pares):
+
+| Modelo | Base (L×A) | Topo (L×A) | Razão topo/base |
+|---|---:|---:|---:|
+| RMC | 462 × 1008 | 387 × 896 | 0,838 × 0,889 |
+| Cry Baby | 461 × 1040 | 401 × 917 | 0,870 × 0,882 |
+| VOX | 462 × 1008 | 388 × 911 | 0,840 × 0,904 |
+| BOSS Expression | 455 × 1123 | 394 × 1097 | 0,866 × 0,977 |
+| Colorsound | 713 × 1117 | 657 × 963 | 0,921 × 0,862 |
+| BOSS Wah 2 | 552 × 1165 | 536 × 1164 | 0,971 × 0,999 |
+| Boomerang | 506 × 1135 | 509 × 1123 | 1,006 × 0,989 |
+| POD XT | 492 × 1180 | 493 × 1185 | 1,002 × 1,004 |
+
+As contagens de pixels parcialmente transparentes (alpha 1–254) são pequenas em relação aos pixels totalmente opacos. No RMC, por exemplo, há 324.172 pixels com alpha 255 no topo e 4.462 pixels com alpha parcial. Portanto, a hipótese de que todo o topo esteja globalmente semitransparente não é sustentada pelos dados dos PNGs. A escala errada da malha 3D é a causa confirmada do topo parecer reduzido na captura.
+
+As diferenças de silhueta entre cada par são próprias dos arquivos enviados; não foram corrigidas por redimensionamento ou edição destrutiva dos originais. A correção atual resolve o erro global da projeção. Ajustes individuais de pivô/encaixe continuam pendentes de inspeção visual no Windows.
+
+## Estado e validação
+
+- PNGs originais e cópias de preview preservados.
+- Nenhum asset promovido para runtime/Studio View.
+- Base continua fixa; somente o topo recebe rotação no eixo X.
+- Geometria da malha e conversão do pivô corrigidas para o FOV horizontal real do WPF.
+- Testes unitários cobrem frustum, escala do canvas, coordenadas do pivô e entradas inválidas.
+- CI Windows deve confirmar build, testes e geração do pacote.
+- Ainda é necessário validar visualmente os oito modelos nas posições 0, 50 e 100 no Windows. Não conectar nem gravar na GT-1.
