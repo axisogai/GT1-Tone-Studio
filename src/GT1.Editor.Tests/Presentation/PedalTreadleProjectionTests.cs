@@ -5,11 +5,20 @@ namespace GT1.Editor.Tests.Presentation;
 
 public sealed class PedalTreadleProjectionTests
 {
+    [Fact]
+    public void UsesHorizontalWpfFieldOfViewAndPortraitViewportAspectRatio()
+    {
+        Assert.Equal(1.2426406871192852, PedalTreadleProjection.WorldHalfWidth, precision: 10);
+        Assert.Equal(1.8639610306789278, PedalTreadleProjection.WorldHalfHeight, precision: 10);
+        Assert.Equal(1.0873106012293746, PedalTreadleProjection.CanvasHalfWidth, precision: 10);
+        Assert.Equal(1.6309659018440619, PedalTreadleProjection.CanvasHalfHeight, precision: 10);
+    }
+
     [Theory]
-    [InlineData(0, 1.0873106012293746)]
+    [InlineData(0, 1.6309659018440619)]
     [InlineData(0.5, 0)]
-    [InlineData(1, -1.0873106012293746)]
-    [InlineData(0.1, 0.8698484809834997)]
+    [InlineData(1, -1.6309659018440619)]
+    [InlineData(0.1, 1.3047727214752496)]
     public void MapsNormalizedCanvasYToPerspectivePlane(double normalizedY, double expected)
     {
         Assert.Equal(expected, PedalTreadleProjection.ToWorldY(normalizedY), precision: 10);
