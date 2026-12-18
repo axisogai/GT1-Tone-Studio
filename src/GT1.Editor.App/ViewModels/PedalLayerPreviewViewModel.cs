@@ -20,14 +20,14 @@ public sealed class PedalLayerPreviewViewModel : ObservableObject
 
     public PedalLayerPreviewViewModel()
     {
-        AddPedal("Cry Baby", "cry-baby", "wah");
-        AddPedal("RMC Real McCoy", "rmc", "wah");
-        AddPedal("VOX V846", "vox", "wah");
-        AddPedal("Colorsound", "colorsound", "wah");
-        AddPedal("BOSS Wah 2", "boss-wah-2", "wah");
-        AddPedal("Boomerang", "boomerang", "expression");
-        AddPedal("POD XT", "pod-xt", "expression");
-        AddPedal("BOSS Expression", "boss-expression", "expression");
+        AddPedal("Cry Baby", "cry-baby", "wah", 0.437, -20);
+        AddPedal("RMC Real McCoy", "rmc", "wah", 0.428, -20);
+        AddPedal("VOX V846", "vox", "wah", 0.419, -20);
+        AddPedal("Colorsound", "colorsound", "wah", 0.415, -20);
+        AddPedal("BOSS Wah 2", "boss-wah-2", "wah", 0.404, -20);
+        AddPedal("Boomerang", "boomerang", "expression", 0.1, 0);
+        AddPedal("POD XT", "pod-xt", "expression", 0.1, 0);
+        AddPedal("BOSS Expression", "boss-expression", "expression", 0.1, 0);
 
         SelectedPedal = Pedals.FirstOrDefault(item => item.Id == "cry-baby");
         UpdateRotation();
@@ -72,7 +72,7 @@ public sealed class PedalLayerPreviewViewModel : ObservableObject
             ? "Base fixa; somente o topo inclina em profundidade no eixo horizontal da dobradiça. Pivô provisório para validação visual."
             : "Uma ou mais imagens não foram encontradas no pacote da aplicação.";
 
-    private void AddPedal(string displayName, string id, string category)
+    private void AddPedal(string displayName, string id, string category, double hingeY, double topOffsetPixelsY)
     {
         var folder = Path.Combine(AppContext.BaseDirectory, "data", "assets", "pedals", "layered-preview", id);
         Pedals.Add(new PedalLayerPreviewItem(
@@ -81,7 +81,7 @@ public sealed class PedalLayerPreviewViewModel : ObservableObject
             category,
             LoadImage(Path.Combine(folder, "base.png")),
             LoadImage(Path.Combine(folder, "top.png")),
-            new Point(0.5, 0.1)));
+            new Point(0.5, hingeY), topOffsetPixelsY));
     }
 
     private void UpdateRotation()
@@ -119,7 +119,9 @@ public sealed record PedalLayerPreviewItem(
     string Category,
     ImageSource? BaseImage,
     ImageSource? TopImage,
-    Point HingePivot)
+    Point HingePivot,
+    double TopOffsetPixelsY)
 {
     public double HingeCenterY => PedalTreadleProjection.ToWorldY(HingePivot.Y);
+    public double TopOffsetY => PedalTreadleProjection.ToWorldOffsetY(TopOffsetPixelsY);
 }
