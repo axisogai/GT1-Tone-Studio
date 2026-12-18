@@ -49,5 +49,5 @@ As diferenças de silhueta entre cada par são próprias dos arquivos enviados; 
 - Base continua fixa; somente o topo recebe rotação no eixo X.
 - Geometria da malha e conversão do pivô corrigidas para o FOV horizontal real do WPF.
 - Testes unitários cobrem frustum, escala do canvas, coordenadas do pivô e entradas inválidas.
-- CI Windows deve confirmar build, testes e geração do pacote.
+- CI Windows run 50312140242 (commit de código 7b7596941ac71426f52ae9368cb8a3db52976222): auditoria dos PNGs, build, publish e empacotamento concluídos com sucesso; 230/230 testes aprovados (4 avisos preexistentes do analisador xUnit, 0 erros). Artifact ID 17233827872; SHA-256 35f52d555f6b19bdc87fd02f3082dea0dd434ca21056589aa2e176a45dd3cbe3.
 - Ainda é necessário validar visualmente os oito modelos nas posições 0, 50 e 100 no Windows. Não conectar nem gravar na GT-1.
