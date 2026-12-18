@@ -672,27 +672,31 @@
                                                                     TriangleIndices="0,1,2 0,2,3" />
                                                             </GeometryModel3D.Geometry>
                                                             <GeometryModel3D.Material>
-                                                                <EmissiveMaterial>
-                                                                    <EmissiveMaterial.Brush>
+                                                                <DiffuseMaterial>
+                                                                    <DiffuseMaterial.Brush>
                                                                         <ImageBrush ImageSource="{Binding PedalLayerPreview.SelectedPedal.TopImage}"
                                                                                     Stretch="Fill" />
-                                                                    </EmissiveMaterial.Brush>
-                                                                </EmissiveMaterial>
+                                                                    </DiffuseMaterial.Brush>
+                                                                </DiffuseMaterial>
                                                             </GeometryModel3D.Material>
                                                             <GeometryModel3D.BackMaterial>
-                                                                <EmissiveMaterial>
-                                                                    <EmissiveMaterial.Brush>
+                                                                <DiffuseMaterial>
+                                                                    <DiffuseMaterial.Brush>
                                                                         <ImageBrush ImageSource="{Binding PedalLayerPreview.SelectedPedal.TopImage}"
                                                                                     Stretch="Fill" />
-                                                                    </EmissiveMaterial.Brush>
-                                                                </EmissiveMaterial>
+                                                                    </DiffuseMaterial.Brush>
+                                                                </DiffuseMaterial>
                                                             </GeometryModel3D.BackMaterial>
                                                             <GeometryModel3D.Transform>
-                                                                <RotateTransform3D
-                                                                    CenterX="0"
-                                                                    CenterY="{Binding PedalLayerPreview.SelectedPedal.HingeCenterY}"
-                                                                    CenterZ="0"
-                                                                    Rotation="{Binding PedalLayerPreview.TopRotation}" />
+                                                                <Transform3DGroup>
+                                                                    <RotateTransform3D
+                                                                        CenterX="0"
+                                                                        CenterY="{Binding PedalLayerPreview.SelectedPedal.HingeCenterY}"
+                                                                        CenterZ="0"
+                                                                        Rotation="{Binding PedalLayerPreview.TopRotation}" />
+                                                                    <TranslateTransform3D
+                                                                        OffsetY="{Binding PedalLayerPreview.SelectedPedal.TopOffsetY}" />
+                                                                </Transform3DGroup>
                                                             </GeometryModel3D.Transform>
                                                         </GeometryModel3D>
                                                     </Model3DGroup>
@@ -729,12 +733,12 @@
                                            Foreground="#475569" />
                                 <TextBlock Text="{Binding PedalLayerPreview.SelectedPedalStatus}"
                                            TextWrapping="Wrap" Margin="0,14,0,0" />
-                                <TextBlock Text="Pivô inicial provisório: centro horizontal / 10% da altura. A inclinação é em profundidade; a posição exata da dobradiça e o contato com o switch ainda precisam ser calibrados individualmente por modelo."
+                                <TextBlock Text="Eixo da dobradiça calibrado pela arte: entre o primeiro e o segundo terços da plataforma. O topo recebe um pequeno ajuste vertical para alinhar a montagem; confirme a posição final por modelo."
                                            TextWrapping="Wrap" Foreground="#64748B" FontSize="11" Margin="0,12,0,0" />
                             </StackPanel>
                         </Grid>
                         <Border Grid.Row="2" Background="#EEF2F6" CornerRadius="6" Padding="9" Margin="0,10,0,0">
-                            <TextBlock Text="Curso visual provisório: -15° na posição 0, 0° na posição 50 e +15° na posição 100. Confirme a proporção, a ordem das camadas e o eixo de movimento antes da promoção definitiva dos assets."
+                            <TextBlock Text="Curso visual de validação: -15° na posição 0, 0° na posição 50 e +15° na posição 100. A base permanece fixa; o topo inclina em profundidade em torno do eixo reposicionado."
                                        TextWrapping="Wrap" Foreground="#334155" />
                         </Border>
                     </Grid>
