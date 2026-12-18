@@ -22,6 +22,16 @@ public static class PedalTreadleProjection
     public static double CanvasHalfWidth => WorldHalfWidth * CanvasScale;
     public static double CanvasHalfHeight => WorldHalfHeight * CanvasScale;
 
+    /// <summary>Converts a vertical pixel offset in the source canvas to world-space Y.</summary>
+    public static double ToWorldOffsetY(double offsetPixels)
+    {
+        if (!double.IsFinite(offsetPixels))
+            throw new ArgumentOutOfRangeException(nameof(offsetPixels), "Pixel offset must be finite.");
+
+        // Source-image Y grows downward, while world-space Y grows upward.
+        return -offsetPixels / (ViewportHeight * 2.6) * 2 * CanvasHalfHeight;
+    }
+
     /// <summary>Converts a normalized top-to-bottom canvas Y coordinate (0..1) to world Y.</summary>
     public static double ToWorldY(double normalizedY)
     {
