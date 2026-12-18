@@ -25,6 +25,25 @@ public sealed class PedalTreadleProjectionTests
     }
 
     [Theory]
+    [InlineData(-20, 0.05227454813602762)]
+    [InlineData(0, 0)]
+    [InlineData(20, -0.05227454813602762)]
+    public void ConvertsSourcePixelOffsetToWorldSpace(double offsetPixels, double expected)
+    {
+        Assert.Equal(expected, PedalTreadleProjection.ToWorldOffsetY(offsetPixels), precision: 10);
+    }
+
+    [Theory]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    [InlineData(double.NegativeInfinity)]
+    public void RejectsNonFiniteSourcePixelOffsets(double offsetPixels)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => PedalTreadleProjection.ToWorldOffsetY(offsetPixels));
+    }
+
+    [Theory]
     [InlineData(-0.01)]
     [InlineData(1.01)]
     [InlineData(double.NaN)]
